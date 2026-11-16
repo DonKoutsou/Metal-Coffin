@@ -338,5 +338,5 @@ func AnimEnded() -> void:
 	Fin = true
 	AnimationFinished.emit()
 	queue_free()
-	print("Animation Finised Emitted")
+	#print("Animation Finised Emitted")
 	

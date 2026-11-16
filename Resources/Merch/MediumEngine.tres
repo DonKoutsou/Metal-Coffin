@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="MerchandiseInfo" format=3 uid="uid://cgtu2tdm70ksr"]
 
-[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://Scenes/TownShop/merchandise_info.gd" id="3_1ilmn"]
+[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://MetalEngineBase/Inventory/Scripts/merchandise_info.gd" id="3_1ilmn"]
 
 [resource]
 script = ExtResource("3_1ilmn")
 It = "res://Resources/Items/ShipParts/Engines/BaseEngineLineup/MediumEngine.tres"
+Cost = 6
+MaxAmmPerStage = 1
+DontGenerateBefore = 2

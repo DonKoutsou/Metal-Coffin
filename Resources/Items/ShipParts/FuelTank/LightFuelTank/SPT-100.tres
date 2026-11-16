@@ -11,37 +11,41 @@
 [sub_resource type="Resource" id="Resource_i41uq"]
 resource_local_to_scene = true
 script = ExtResource("6")
+UpgradeName = 0
 UpgradeAmmount = 100.0
+PenaltyAmmount = 0.0
 CurrentValue = 100.0
+Condition = 1.0
 
 [sub_resource type="Resource" id="Resource_u0ypt"]
 script = ExtResource("6")
 UpgradeName = 9
 UpgradeAmmount = 20.0
+PenaltyAmmount = 0.0
 CurrentValue = 20.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
-[sub_resource type="Resource" id="Resource_udr7u"]
-script = ExtResource("6")
-UpgradeName = 16
-UpgradeAmmount = 5.0
-CurrentValue = 5.0
+Condition = 1.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [sub_resource type="Resource" id="Resource_s5l3l"]
 script = ExtResource("6")
 UpgradeName = 4
 UpgradeAmmount = 30.0
+PenaltyAmmount = 0.0
 CurrentValue = 30.0
+Condition = 1.0
 
 [resource]
 script = ExtResource("7")
-Upgrades = Array[ExtResource("6")]([SubResource("Resource_i41uq"), SubResource("Resource_u0ypt"), SubResource("Resource_udr7u"), SubResource("Resource_s5l3l")])
+Upgrades = Array[ExtResource("6")]([SubResource("Resource_i41uq"), SubResource("Resource_u0ypt"), SubResource("Resource_s5l3l")])
 UpgradeVersion = ExtResource("5")
 UpgradeTime = 600.0
+disp = 0
+DispositionAmm = 0.1
 ItemName = "SPT-100"
 ItemDesc = "A light weight fuel tank with reduced size. Constructed from lightweight materials for reliability in combat operations. Finds its uses in smaller and more adgile ships."
 PartType = 3
 CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("4")])
 Cost = 7500
+Tier = 0
+MaxStackCount = 1
 CanTransfer = false

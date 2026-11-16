@@ -27,8 +27,8 @@ class_name MapShip
 #var SimulationSpeed : float = 1
 var CurrentPort : MapSpot
 
-var Altitude : float = 10000
-var TargetAltitude : float = 10000
+var Altitude : float = STAT_CONST.MAX_ALT
+var TargetAltitude : float = STAT_CONST.MAX_ALT
 
 var CurrentLandAltitude : float = 0
 var Command : MapShip
@@ -167,7 +167,7 @@ func Repair() -> float:
 		if (CurrentPort.HasRepair()):
 			TimeMulti = 0.10
 		
-		var biggestTimeLeft = (Cpt.Repair_Parts / TimeMulti / 6)
+		var biggestTimeLeft = (Cpt.Repair_Parts / TimeMulti / 4)
 
 		#ShipDockActions.emit("Repairing", true, roundi(timeleft))
 		
@@ -185,7 +185,7 @@ func Repair() -> float:
 			var partRepairAmm = min(repairAmm, shipPartToRepair.Repair_Parts)
 			shipPartToRepair.Repair(partRepairAmm)
 			shipPartToRepair.Repair_Parts -= partRepairAmm
-			var partRepairTime = (shipPartToRepair.Repair_Parts / TimeMulti / 6)
+			var partRepairTime = (shipPartToRepair.Repair_Parts / TimeMulti / 4)
 			if (partRepairTime > biggestTimeLeft):
 				biggestTimeLeft = partRepairTime
 		
@@ -307,14 +307,14 @@ func SetSpeed(Spd : float) -> void:
 
 func _HandleLanding(delta : float) -> void:
 	if (GetShipSpeedVec().length() > 0):
-		CurrentLandAltitude = TopographyMap.GetAltitudeAtGlobalPosition(global_position)
-	else:
 		CurrentLandAltitude = TopographyMap.GetAltitudeAtGlobalPosition(global_position) + 200
+	else:
+		CurrentLandAltitude = TopographyMap.GetAltitudeAtGlobalPosition(global_position)
 		
-	var NewAltitude = clamp(TargetAltitude, CurrentLandAltitude, 10000)
+	var NewAltitude = clamp(TargetAltitude, CurrentLandAltitude, STAT_CONST.MAX_ALT)
 
 	if (Altitude != NewAltitude):
-		UpdateAltitude(move_toward(Altitude, NewAltitude, delta * 1000))
+		UpdateAltitude(move_toward(Altitude, NewAltitude, delta * 100))
 		var landed = Landed()
 		if (landed):
 			OnLanded()
@@ -451,7 +451,7 @@ func IsDead() -> bool:
 	
 
 func UpdateTargetAltitude(NewTarget : float) -> void:
-	TargetAltitude = clamp(NewTarget, CurrentLandAltitude, 10000)
+	TargetAltitude = clamp(NewTarget, CurrentLandAltitude, STAT_CONST.MAX_ALT)
 	TargetAltitudeChanged.emit(TargetAltitude)
 
 func SetTargetAltitude(NewTarget : float) -> void:
@@ -472,15 +472,15 @@ func UpdateAltitude(NewAlt : float) -> void:
 	#ShipSprite.scale = Vector2(lerp(0.05, 0.1, Altitude / 10000.0), lerp(0.05, 0.1, Altitude / 10000.0))
 	
 	var Mat = ShipSprite.material as ShaderMaterial
-	Mat.set_shader_parameter("shadow_parallax_amount", lerp(0.0, ParalaxMulti, Altitude / 10000.0))
-	Mat.set_shader_parameter("ShipSize", lerp(0.001, 0.008, Altitude / 10000.0))
+	Mat.set_shader_parameter("shadow_parallax_amount", lerp(0.0, ParalaxMulti, Altitude / STAT_CONST.MAX_ALT))
+	Mat.set_shader_parameter("ShipSize", lerp(0.001, 0.008, Altitude / STAT_CONST.MAX_ALT))
 
 	for g in GetSquad():
 		g.TargetAltitude = TargetAltitude
 		g.UpdateAltitude(NewAlt)
 
 func GetShipParalaxPosition(CamPos : Vector2, Zoom : float) -> Vector2:
-	var offset = (CamPos - global_position) * Zoom * lerp(0.0, 0.88, Altitude / 10000.0) * 0.05
+	var offset = (CamPos - global_position) * Zoom * lerp(0.0, 0.88, Altitude / STAT_CONST.MAX_ALT) * 0.05
 	offset.x /= 1.65
 	return global_position - offset
 
@@ -725,7 +725,7 @@ func GetWindPenalty() -> float:
 func UpdateShipWindManipulationModifier() -> void:
 	var StormAffectedWind = WeatherManage.WindDirection + (WeatherManage.WindDirection * StormValue)
 	var WeightModifier = 1 - Cpt.GetStatFinalValue(STAT_CONST.STATS.WEIGHT) / STAT_CONST.GetStatMaxValue(STAT_CONST.STATS.WEIGHT)
-	var Height = 0.3 + 0.7 * (Altitude / 10000)
+	var Height = 0.3 + 0.7 * (Altitude / STAT_CONST.MAX_ALT)
 	var WindProt = TopographyMap.GetWindProtection(global_position ,Altitude)
 	WindVector = (StormAffectedWind * WeightModifier * Height) * WindProt
 	for g in GetSquad():

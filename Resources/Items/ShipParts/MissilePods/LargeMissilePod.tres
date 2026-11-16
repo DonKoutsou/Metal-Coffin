@@ -1,46 +1,39 @@
 [gd_resource type="Resource" script_class="WeaponShipPart" format=3 uid="uid://b30l72bpalbfy"]
 
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_x71d7"]
-[ext_resource type="Resource" uid="uid://ducl6q2qs8a4d" path="res://Resources/Cards/Missile/Missile.tres" id="2_7xojn"]
-[ext_resource type="Resource" uid="uid://b25yneeytw20f" path="res://Resources/Cards/Barrage/DrawRandomOffensive.tres" id="3_x71d7"]
-[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="3_y540g"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="6_g1ywd"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1"]
+[ext_resource type="Resource" uid="uid://ducl6q2qs8a4d" path="res://Resources/Cards/Missile/Missile.tres" id="2"]
+[ext_resource type="Resource" uid="uid://b25yneeytw20f" path="res://Resources/Cards/Barrage/DrawRandomOffensive.tres" id="3"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="4"]
+[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="5"]
 
 [sub_resource type="Resource" id="Resource_fmxhr"]
-script = ExtResource("6_g1ywd")
+script = ExtResource("4")
 UpgradeName = 3
 UpgradeAmmount = 3.0
 CurrentValue = 3.0
 
-[sub_resource type="Resource" id="Resource_x71d7"]
-script = ExtResource("6_g1ywd")
-UpgradeName = 16
-UpgradeAmmount = 20.0
-CurrentValue = 20.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
 [sub_resource type="Resource" id="Resource_gvpjr"]
-script = ExtResource("6_g1ywd")
+script = ExtResource("4")
 UpgradeName = 9
 UpgradeAmmount = 15.0
 CurrentValue = 15.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [sub_resource type="Resource" id="Resource_3pe7t"]
-script = ExtResource("6_g1ywd")
+script = ExtResource("4")
 UpgradeName = 4
 UpgradeAmmount = 30.0
 CurrentValue = 30.0
 
 [resource]
-script = ExtResource("3_y540g")
+script = ExtResource("5")
 WType = 2
-Upgrades = Array[ExtResource("6_g1ywd")]([SubResource("Resource_fmxhr"), SubResource("Resource_x71d7"), SubResource("Resource_gvpjr"), SubResource("Resource_3pe7t")])
+Upgrades = Array[ExtResource("4")]([SubResource("Resource_fmxhr"), SubResource("Resource_gvpjr"), SubResource("Resource_3pe7t")])
 UpgradeTime = 1600.0
 ItemName = "MP-9 \"Maelstrom\""
 ItemDesc = "Maelstrom represents the pinnacle of missile pod technology, offering advanced targeting algorithms and maximum payload flexibility. Capable of deploying a wide array of specialized missiles, Maelstrom delivers precise strikes against both single and multiple targets, making it indispensable for advanced combat operations."
 PartType = 4
-CardProviding = Array[ExtResource("1_x71d7")]([ExtResource("2_7xojn"), ExtResource("2_7xojn"), ExtResource("2_7xojn"), ExtResource("2_7xojn"), ExtResource("2_7xojn"), ExtResource("2_7xojn"), ExtResource("2_7xojn"), ExtResource("2_7xojn"), ExtResource("3_x71d7"), ExtResource("3_x71d7"), ExtResource("3_x71d7")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("3"), ExtResource("3")])
 Cost = 300000
 Tier = 2
 CanTransfer = false

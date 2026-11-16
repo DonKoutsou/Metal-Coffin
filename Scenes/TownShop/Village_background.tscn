@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://h6l78xy6duvo" path="res://MetalEngineBase/parallax_background.gd" id="1_vcb2a"]
 [ext_resource type="AudioStream" uid="uid://btfo5jthupm03" path="res://Assets/Sounds/Towns/WindSound.mp3" id="2_b7hnn"]
-[ext_resource type="Texture2D" uid="uid://dic62egg7dtn4" path="res://Assets/Particles/smoke_02.png" id="2_n0jph"]
 [ext_resource type="Material" uid="uid://bsqawqp83u5sx" path="res://Shaders/Blur/Blur14.tres" id="3_2hqst"]
 [ext_resource type="Texture2D" uid="uid://cjf0vmhy4dani" path="res://Assets/TownBackgrounds/VillageLayer-1.png" id="3_vcb2a"]
-[ext_resource type="Texture2D" uid="uid://de1cx0wwuxx0x" path="res://Assets/Particles/smoke_09.png" id="4_daw5n"]
 [ext_resource type="Texture2D" uid="uid://dnov545306pe8" path="res://Assets/TownBackgrounds/VillageLayer0.png" id="4_vcb2a"]
 [ext_resource type="Texture2D" uid="uid://b1bmabo625ov0" path="res://Assets/TownBackgrounds/VillageLayer1.png" id="5_vcb2a"]
 [ext_resource type="Material" uid="uid://d2ewn5jt0b25e" path="res://Shaders/Blur/Blur10.tres" id="6_hyy3i"]
+[ext_resource type="PackedScene" uid="uid://bbk6rfpbj6gpt" path="res://Scenes/TownShop/BackgroundClouds.tscn" id="7_iem75"]
 [ext_resource type="Texture2D" uid="uid://bxhipk08h52xs" path="res://Assets/TownBackgrounds/VillageLayer2.png" id="7_vcb2a"]
+[ext_resource type="Shader" uid="uid://cfj7sy1gwk7rx" path="res://Scenes/TownShop/ScrollingBg.gdshader" id="8_hyy3i"]
 [ext_resource type="Material" uid="uid://0u7e70ufido3" path="res://Shaders/Blur/Blur8.tres" id="8_iem75"]
 [ext_resource type="Texture2D" uid="uid://b3g3ju4xwuygm" path="res://Assets/UIPiecies/Light.png" id="12_hyy3i"]
 
@@ -18,33 +18,13 @@ bg_color = Color(0, 0, 0, 1)
 border_width_top = 375
 border_blend = true
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t75tb"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(1, 20, 1)
-angle_min = 1.07288e-05
-angle_max = 360.0
-direction = Vector3(-1, 0, 0)
-spread = 4.565
-initial_velocity_min = 73.57
-initial_velocity_max = 81.57
-angular_velocity_min = 2.99998
-angular_velocity_max = 2.99998
-gravity = Vector3(0, 0, 0)
-scale_min = 2.0
-scale_max = 3.0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hyy3i"]
+resource_local_to_scene = true
+shader = ExtResource("8_hyy3i")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gf58y"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(1, 400, 1)
-direction = Vector3(-1, 0, 0)
-spread = 4.565
-initial_velocity_min = 389.56
-initial_velocity_max = 393.57
-gravity = Vector3(0, 0, 0)
-scale_min = 0.1
-scale_max = 0.1
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iem75"]
+resource_local_to_scene = true
+shader = ExtResource("8_hyy3i")
 
 [node name="TownBackground" type="ParallaxBackground" unique_id=832065722 node_paths=PackedStringArray("Camera")]
 script = ExtResource("1_vcb2a")
@@ -88,26 +68,17 @@ texture = ExtResource("3_vcb2a")
 
 [node name="Parallax2D" type="Parallax2D" parent="ParallaxLayer4" unique_id=1329174425]
 
-[node name="GPUParticles2D3" type="GPUParticles2D" parent="ParallaxLayer4/Parallax2D" unique_id=1357514322]
-modulate = Color(1, 1, 1, 0.1)
-position = Vector2(1650, -18)
-amount = 20
-texture = ExtResource("4_daw5n")
-lifetime = 30.0
-preprocess = 10.0
-randomness = 1.0
-fixed_fps = 8
-interpolate = false
-visibility_rect = Rect2(-1920, 0, 1868.26, 800)
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_t75tb")
-
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer4/Parallax2D" unique_id=1297006715]
 texture_filter = 4
 material = ExtResource("6_hyy3i")
 position = Vector2(640, 180)
 scale = Vector2(2.66667, 2.66667)
 texture = ExtResource("4_vcb2a")
+
+[node name="Sprite2D2" parent="ParallaxLayer4/Parallax2D" unique_id=1767249420 instance=ExtResource("7_iem75")]
+material = SubResource("ShaderMaterial_hyy3i")
+instance_shader_parameters/offset = 0.0
+instance_shader_parameters/speed = 0.02999999932944
 
 [node name="ParallaxLayer2" type="ParallaxLayer" parent="." unique_id=713381755]
 motion_scale = Vector2(1.5, 1.5)
@@ -121,30 +92,10 @@ position = Vector2(640, 180)
 scale = Vector2(2.66667, 2.66667)
 texture = ExtResource("5_vcb2a")
 
-[node name="GPUParticles2D2" type="GPUParticles2D" parent="ParallaxLayer2/Parallax2D" unique_id=241672069]
-modulate = Color(1, 1, 1, 0.1)
-position = Vector2(1650, 99)
-amount = 20
-texture = ExtResource("4_daw5n")
-lifetime = 30.0
-preprocess = 10.0
-randomness = 1.0
-fixed_fps = 8
-interpolate = false
-visibility_rect = Rect2(-1920, -200, 1868.26, 800)
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_t75tb")
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="ParallaxLayer2/Parallax2D" unique_id=750292094]
-position = Vector2(1650, 316)
-amount = 40
-texture = ExtResource("2_n0jph")
-lifetime = 6.0
-fixed_fps = 8
-interpolate = false
-visibility_rect = Rect2(-1920, -400, 1868.26, 800)
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_gf58y")
+[node name="Sprite2D2" parent="ParallaxLayer2/Parallax2D" unique_id=789022788 instance=ExtResource("7_iem75")]
+material = SubResource("ShaderMaterial_iem75")
+instance_shader_parameters/offset = 6.20000009238744
+instance_shader_parameters/speed = 0.0499999988824
 
 [node name="ParallaxLayer3" type="ParallaxLayer" parent="." unique_id=1009742261]
 motion_scale = Vector2(2, 2)

@@ -1,50 +1,43 @@
 [gd_resource type="Resource" script_class="ShipPart" format=3 uid="uid://ycrdbo5lywoa"]
 
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_6lkpi"]
-[ext_resource type="Resource" uid="uid://b4y2rot7doyj3" path="res://Resources/Cards/ShieldOverCharge.tres" id="1_fj3gd"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="1_uxjth"]
-[ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="2_x5ol2"]
-[ext_resource type="Resource" uid="uid://dr3fmkjvlgj4l" path="res://Resources/Cards/ShieldOverChargeTeam.tres" id="3_r0q5s"]
-[ext_resource type="Resource" uid="uid://carmmqiu3rn2f" path="res://Resources/Items/ShipParts/Shield/SPK-50 Ship Barrier.tres" id="3_x0l6p"]
-[ext_resource type="Resource" uid="uid://vk7sx0tcr6u8" path="res://Resources/Cards/MaxShieldOverCharge.tres" id="4_wei8a"]
-[ext_resource type="Resource" uid="uid://c2xdu0g24g84o" path="res://Resources/Cards/DecelerationField.tres" id="5_6lkpi"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1"]
+[ext_resource type="Resource" uid="uid://b4y2rot7doyj3" path="res://Resources/Cards/ShieldOverCharge.tres" id="2"]
+[ext_resource type="Resource" uid="uid://dr3fmkjvlgj4l" path="res://Resources/Cards/ShieldOverChargeTeam.tres" id="3"]
+[ext_resource type="Resource" uid="uid://vk7sx0tcr6u8" path="res://Resources/Cards/MaxShieldOverCharge.tres" id="4"]
+[ext_resource type="Resource" uid="uid://c2xdu0g24g84o" path="res://Resources/Cards/DecelerationField.tres" id="5"]
+[ext_resource type="Resource" uid="uid://carmmqiu3rn2f" path="res://Resources/Items/ShipParts/Shield/SPK-50 Ship Barrier.tres" id="6"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="7"]
+[ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="8"]
 
 [sub_resource type="Resource" id="Resource_x1aim"]
-script = ExtResource("1_uxjth")
+script = ExtResource("7")
 UpgradeName = 4
 UpgradeAmmount = 200.0
 CurrentValue = 200.0
 
 [sub_resource type="Resource" id="Resource_6lkpi"]
-script = ExtResource("1_uxjth")
+script = ExtResource("7")
 UpgradeName = 15
 UpgradeAmmount = 100.0
 CurrentValue = 100.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
-[sub_resource type="Resource" id="Resource_jn2ke"]
-script = ExtResource("1_uxjth")
-UpgradeName = 16
-UpgradeAmmount = 20.0
-CurrentValue = 20.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
 [sub_resource type="Resource" id="Resource_ub1ol"]
-script = ExtResource("1_uxjth")
+script = ExtResource("7")
 UpgradeName = 9
 UpgradeAmmount = 20.0
 CurrentValue = 20.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [resource]
-script = ExtResource("2_x5ol2")
-Upgrades = Array[ExtResource("1_uxjth")]([SubResource("Resource_x1aim"), SubResource("Resource_6lkpi"), SubResource("Resource_jn2ke"), SubResource("Resource_ub1ol")])
-UpgradeVersion = ExtResource("3_x0l6p")
+script = ExtResource("8")
+Upgrades = Array[ExtResource("7")]([SubResource("Resource_x1aim"), SubResource("Resource_6lkpi"), SubResource("Resource_ub1ol")])
+UpgradeVersion = ExtResource("6")
 UpgradeTime = 800.0
 disp = 3
 ItemName = "SPK-25 Ship Barrier"
 ItemDesc = "A reliable entry-level barrier system designed to provide essential protection against incoming threats. Utilizing a compact energy field generator, it effectively neutralizes missiles and deflects heavy caliber rounds, offering robust frontline defense for smaller vessels engaged in skirmishes."
 PartType = 5
-CardProviding = Array[ExtResource("1_6lkpi")]([ExtResource("1_fj3gd"), ExtResource("3_r0q5s"), ExtResource("1_fj3gd"), ExtResource("3_r0q5s"), ExtResource("1_fj3gd"), ExtResource("3_r0q5s"), ExtResource("4_wei8a"), ExtResource("5_6lkpi")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("3"), ExtResource("2"), ExtResource("3"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5")])
 Cost = 35000
 CanTransfer = false

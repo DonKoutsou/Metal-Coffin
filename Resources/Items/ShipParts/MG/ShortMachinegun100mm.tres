@@ -1,47 +1,40 @@
 [gd_resource type="Resource" script_class="WeaponShipPart" format=3 uid="uid://css6e78uhfsfa"]
 
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_7gwi0"]
-[ext_resource type="Resource" uid="uid://b03hciwbxqb2s" path="res://Resources/Cards/Barrage/Barrage100mm.tres" id="2_4vvqw"]
-[ext_resource type="Resource" uid="uid://bl7mvgrw6tyes" path="res://Resources/Cards/Barrage/DrawRandomBarrage.tres" id="3_6b3vn"]
-[ext_resource type="Resource" uid="uid://hncmt3swcqbu" path="res://Resources/Items/ShipParts/MG/MediumMachinegun100mm.tres" id="4_o0tk6"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="5_sqkwa"]
-[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="6_1ught"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1"]
+[ext_resource type="Resource" uid="uid://b03hciwbxqb2s" path="res://Resources/Cards/Barrage/Barrage100mm.tres" id="2"]
+[ext_resource type="Resource" uid="uid://bl7mvgrw6tyes" path="res://Resources/Cards/Barrage/DrawRandomBarrage.tres" id="3"]
+[ext_resource type="Resource" uid="uid://hncmt3swcqbu" path="res://Resources/Items/ShipParts/MG/MediumMachinegun100mm.tres" id="4"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="5"]
+[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="6"]
 
 [sub_resource type="Resource" id="Resource_fmxhr"]
-script = ExtResource("5_sqkwa")
+script = ExtResource("5")
 UpgradeName = 3
 UpgradeAmmount = 1.0
 CurrentValue = 1.0
 
-[sub_resource type="Resource" id="Resource_7gwi0"]
-script = ExtResource("5_sqkwa")
-UpgradeName = 16
-UpgradeAmmount = 5.0
-CurrentValue = 5.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
 [sub_resource type="Resource" id="Resource_4vvqw"]
-script = ExtResource("5_sqkwa")
+script = ExtResource("5")
 UpgradeName = 9
 UpgradeAmmount = 4.0
 CurrentValue = 4.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [sub_resource type="Resource" id="Resource_notyd"]
-script = ExtResource("5_sqkwa")
+script = ExtResource("5")
 UpgradeName = 4
 UpgradeAmmount = 30.0
 CurrentValue = 30.0
 
 [resource]
-script = ExtResource("6_1ught")
+script = ExtResource("6")
 WType = 1
-Upgrades = Array[ExtResource("5_sqkwa")]([SubResource("Resource_fmxhr"), SubResource("Resource_7gwi0"), SubResource("Resource_4vvqw"), SubResource("Resource_notyd")])
-UpgradeVersion = ExtResource("4_o0tk6")
+Upgrades = Array[ExtResource("5")]([SubResource("Resource_fmxhr"), SubResource("Resource_4vvqw"), SubResource("Resource_notyd")])
+UpgradeVersion = ExtResource("4")
 UpgradeTime = 600.0
 ItemName = "MG-10 \"Squall\" 100mm"
 ItemDesc = "a basic machine gun turret designed for straightforward, high-rate-of-fire engagements. It offers standard round delivery with fundamental targeting precision, providing ships with an entry-level solution for close-range defense and suppression."
 PartType = 4
-CardProviding = Array[ExtResource("1_7gwi0")]([ExtResource("2_4vvqw"), ExtResource("2_4vvqw"), ExtResource("3_6b3vn"), ExtResource("2_4vvqw"), ExtResource("2_4vvqw")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("2"), ExtResource("2")])
 Cost = 15000
 CanTransfer = false

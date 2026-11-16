@@ -77,6 +77,7 @@ offset_bottom = -38.0
 grow_horizontal = 2
 grow_vertical = 2
 stretch = true
+mouse_target = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=147509232]
 disable_3d = true
@@ -87,7 +88,7 @@ canvas_item_default_texture_filter = 2
 audio_listener_enable_2d = true
 positional_shadow_atlas_size = 0
 positional_shadow_atlas_16_bits = false
-size = Vector2i(1847, 1286)
+size = Vector2i(1527, 1063)
 size_2d_override = Vector2i(925, 644)
 size_2d_override_stretch = true
 render_target_update_mode = 4

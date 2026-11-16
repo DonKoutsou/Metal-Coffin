@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cj6lgkawdqkd8" path="res://MetalEngineBase/Happenings/HappeningText.gd" id="4"]
 [ext_resource type="Resource" uid="uid://c75as8yglsqcy" path="res://Resources/Captains/PlayerCaptains/Gilian.tres" id="5"]
 [ext_resource type="Script" uid="uid://w3pbagqwci26" path="res://MetalEngineBase/Happenings/DroneHappeningOption.gd" id="6"]
-[ext_resource type="Script" uid="uid://dje5vrjyps8mt" path="res://MetalEngineBase/Happenings/Happening.gd" id="7"]
+[ext_resource type="Script" uid="uid://dje5vrjyps8mt" path="res://MetalEngineBase/Inventory/Happening.gd" id="7"]
 
 [sub_resource type="Resource" id="Resource_c131y"]
 script = ExtResource("3")

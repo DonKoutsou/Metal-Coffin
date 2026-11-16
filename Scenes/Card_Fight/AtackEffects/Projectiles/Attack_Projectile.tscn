@@ -7,8 +7,8 @@
 
 [node name="MissileThing" unique_id=1959528193 instance=ExtResource("1_0o86j")]
 ExplosionSound = ExtResource("2_kj3dv")
-startParticle = ExtResource("3_kj3dv")
 endParticle = ExtResource("2_4qfbj")
+startParticle = ExtResource("3_kj3dv")
 
 [node name="TrailLine" parent="." index="0" unique_id=1978868476]
 modulate = Color(1, 0.55, 0, 1)

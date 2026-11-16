@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="MerchandiseInfo" format=3 uid="uid://b2co8648ahlop"]
 
-[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://Scenes/TownShop/merchandise_info.gd" id="3_pgb2e"]
+[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://MetalEngineBase/Inventory/Scripts/merchandise_info.gd" id="3_pgb2e"]
 
 [resource]
 script = ExtResource("3_pgb2e")
 It = "res://Resources/Items/ShipParts/Coil/LargeCoil.tres"
+Cost = 4
+MaxAmmPerStage = 1
+DontGenerateBefore = 4

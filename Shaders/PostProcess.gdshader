@@ -1,5 +1,6 @@
 shader_type canvas_item;
 
+uniform bool Index;
 uniform int ColorAmm: hint_range(1, 256, 1) = 1;
 uniform sampler2D dither_texture : filter_nearest;
 uniform vec2 DitherRes;

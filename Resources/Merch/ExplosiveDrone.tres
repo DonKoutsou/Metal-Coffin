@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="MerchandiseInfo" format=3 uid="uid://0km40duhdlcp"]
 
-[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://Scenes/TownShop/merchandise_info.gd" id="3_6aqpa"]
+[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://MetalEngineBase/Inventory/Scripts/merchandise_info.gd" id="3_6aqpa"]
 
 [resource]
 script = ExtResource("3_6aqpa")
 It = "res://Resources/Items/Ammo/ExplosiveDrone.tres"
-Cost = 600
+Cost = 6
 MaxAmmPerStage = 4
 DontGenerateBefore = 4

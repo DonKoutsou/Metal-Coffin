@@ -1,41 +1,34 @@
 [gd_resource type="Resource" script_class="WeaponShipPart" format=3 uid="uid://ch5wc05kfabp5"]
 
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_0il23"]
-[ext_resource type="Resource" uid="uid://dyc7jktln3i74" path="res://Resources/Cards/Barrage/TeslaCoil.tres" id="2_yyojb"]
-[ext_resource type="Resource" uid="uid://yxu4yok1d0e" path="res://Resources/Cards/Barrage/DisCharge.tres" id="3_jfk13"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="4_cmn6p"]
-[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="5_mkyh2"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dyc7jktln3i74" path="res://Resources/Cards/Barrage/TeslaCoil.tres" id="2"]
+[ext_resource type="Resource" uid="uid://yxu4yok1d0e" path="res://Resources/Cards/Barrage/DisCharge.tres" id="3"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="4"]
+[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="5"]
 
 [sub_resource type="Resource" id="Resource_fmxhr"]
-script = ExtResource("4_cmn6p")
+script = ExtResource("4")
 UpgradeName = 3
 UpgradeAmmount = 3.0
 CurrentValue = 3.0
 
-[sub_resource type="Resource" id="Resource_0il23"]
-script = ExtResource("4_cmn6p")
-UpgradeName = 16
-UpgradeAmmount = 12.0
-CurrentValue = 12.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
 [sub_resource type="Resource" id="Resource_j2uv0"]
-script = ExtResource("4_cmn6p")
+script = ExtResource("4")
 UpgradeName = 4
 UpgradeAmmount = 30.0
 CurrentValue = 30.0
 
 [resource]
-script = ExtResource("5_mkyh2")
+script = ExtResource("5")
 WType = 3
-Upgrades = Array[ExtResource("4_cmn6p")]([SubResource("Resource_fmxhr"), SubResource("Resource_0il23"), SubResource("Resource_j2uv0")])
+Upgrades = Array[ExtResource("4")]([SubResource("Resource_fmxhr"), SubResource("Resource_j2uv0")])
 UpgradeTime = 600.0
 disp = 1
 DispositionAmm = 0.6
 ItemName = "Coil + 2"
 ItemDesc = "WIP"
 PartType = 4
-CardProviding = Array[ExtResource("1_0il23")]([ExtResource("2_yyojb"), ExtResource("2_yyojb"), ExtResource("3_jfk13")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3")])
 Cost = 200000
 Tier = 2
 CanTransfer = false

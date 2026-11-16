@@ -13,6 +13,8 @@ signal SteerForced(Value : float)
 signal ElevationSet(Value : float)
 signal ElevationForced(Value : float)
 
+signal TriDToggled(t : bool)
+
 signal WindCorrectionToggled(t : bool)
 
 signal LightToggled
@@ -75,6 +77,9 @@ signal ShipDamaged(DammageAmm : float)
 
 func OnWindCorrectionToggled(t : bool) -> void:
 	WindCorrectionToggled.emit(t)
+
+func OnThreeDToggled(t : bool) -> void:
+	TriDToggled.emit(t)
 
 func OnSpeedSet(Speed : float) -> void:
 	SpeedSet.emit(Speed)

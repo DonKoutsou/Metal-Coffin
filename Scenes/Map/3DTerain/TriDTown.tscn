@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ctrfrfcoujnb4"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1vivr"]
+top_radius = 1.0268555
+bottom_radius = 1.0268555
+height = 3.7163086
+
+[node name="TriDTown" type="Node3D" unique_id=1817730181]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=977585964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8581543, 0)
+mesh = SubResource("CylinderMesh_1vivr")

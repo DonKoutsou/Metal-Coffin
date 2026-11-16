@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dambs06xmyhgk" path="res://MetalEngineBase/Happenings/HappeningOption.gd" id="2_8a2hk"]
 [ext_resource type="Script" uid="uid://ii12ceb6fgif" path="res://MetalEngineBase/Happenings/StringHappeningOption.gd" id="3_y0x4t"]
 [ext_resource type="Script" uid="uid://c1epge81bse84" path="res://MetalEngineBase/Happenings/LockTownHappeningOption.gd" id="4_8a2hk"]
-[ext_resource type="Script" uid="uid://dje5vrjyps8mt" path="res://MetalEngineBase/Happenings/Happening.gd" id="4_p8xji"]
+[ext_resource type="Script" uid="uid://dje5vrjyps8mt" path="res://MetalEngineBase/Inventory/Happening.gd" id="4_p8xji"]
 [ext_resource type="Script" uid="uid://cj6lgkawdqkd8" path="res://MetalEngineBase/Happenings/HappeningText.gd" id="4_y0x4t"]
 
 [sub_resource type="Resource" id="Resource_juo3c"]

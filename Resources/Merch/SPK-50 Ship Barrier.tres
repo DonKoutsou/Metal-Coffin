@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="MerchandiseInfo" format=3 uid="uid://crebovxe0bgiv"]
 
-[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://Scenes/TownShop/merchandise_info.gd" id="3_4og5l"]
+[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://MetalEngineBase/Inventory/Scripts/merchandise_info.gd" id="3_4og5l"]
 
 [resource]
 script = ExtResource("3_4og5l")
 It = "res://Resources/Items/ShipParts/Shield/SPK-50 Ship Barrier.tres"
+Cost = 6
+MaxAmmPerStage = 1
+DontGenerateBefore = 2

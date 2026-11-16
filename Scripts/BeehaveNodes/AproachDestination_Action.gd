@@ -14,9 +14,9 @@ func tick(actor: Node, _blackboard: Blackboard) -> int:
 	if (MainShip.Landed() and MainShip.StormValue > 0.8):
 		return SUCCESS
 	
-	if (MainShip.Altitude != 10000):
+	if (MainShip.Altitude != STAT_CONST.MAX_ALT):
 		MainShip._HandleLanding(SimulationSpeed * TickRate * 0.01)
-		MainShip.UpdateTargetAltitude(10000)
+		MainShip.UpdateTargetAltitude(STAT_CONST.MAX_ALT)
 		#return SUCCESS
 		
 	if (Pos.distance_squared_to(DestinationPos) > 10):

@@ -50,30 +50,17 @@ func RefrshExistingItems() -> void:
 func AddMerchToLists(It : Item, FileName :String) -> void:
 	if (!FileAccess.file_exists("res://Resources/Merch/" + FileName)):
 		var MerInfo = MerchandiseInfo.new()
-		#var Mer = Merchandise.new()
-		#MerInfo.Merch = Mer
-		#Mer.It = It
 		MerInfo.It = It.resource_path
-		#ResourceSaver.save(Mer, "res://Resources/Merch/" + "M_" +FileName)
 		ResourceSaver.save(MerInfo, "res://Resources/Merch/" + FileName)
-		#MerInfo.Merch = ResourceLoader.load("res://Resources/Merch/" + "M_" +FileName)
+	else:
+		var wInfo = ResourceLoader.load("res://Resources/Merch/" + FileName)
+		wInfo.It = It.resource_path
+		ResourceSaver.save(wInfo, "res://Resources/Merch/" + FileName)
 		
 	if (It is ShipPart):
-		#var merchInfo : MerchandiseInfo = ResourceLoader.load("res://Resources/Merch/" + FileName)
-		#if (!FileAccess.file_exists(merchInfo.Merch.resource_path)):
-			#ResourceSaver.save(merchInfo.Merch, "res://Resources/Merch/" + "M_" +FileName)
-		#merchInfo.Merch = ResourceLoader.load("res://Resources/Merch/" + "M_" +FileName)
-		#merchInfo.It = merchInfo.Merch.It.resource_path
 		WorkshopFileList.append("res://Resources/Merch/" + FileName)
-		#ResourceSaver.save(merchInfo, "res://Resources/Merch/" + FileName)
 	else:
-		#var merchInfo : MerchandiseInfo = ResourceLoader.load("res://Resources/Merch/" + FileName)
-		#if (!FileAccess.file_exists(merchInfo.Merch.resource_path)):
-		#	ResourceSaver.save(merchInfo.Merch, "res://Resources/Merch/" + "M_" +FileName)
-		#merchInfo.Merch = ResourceLoader.load("res://Resources/Merch/" + "M_" +FileName)
-		#merchInfo.It = merchInfo.Merch.It.resource_path
 		MerchFileList.append("res://Resources/Merch/" + FileName)
-		#ResourceSaver.save(merchInfo, "res://Resources/Merch/" + FileName)
 
 func LoadAndSort() -> void:
 	# Sort CaptainList by cost descending to prioritize more powerful ships
@@ -227,7 +214,7 @@ func GetMerchPointsForPosition(YPos : float) -> int:
 
 #------------------------------------------------------------------------
 func GetWorkshopMerchPointsForPosition(YPos : float) -> int:
-	return roundi(max(20, YPos / 250.0))
+	return roundi(max(20, YPos / 500.0))
 
 #------------------------------------------------------------------------
 func GetRecruitPointsForPosition(YPos : float) -> int:

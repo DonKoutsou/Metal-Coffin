@@ -37,15 +37,13 @@ static func GetInstance() -> InventoryManager:
 
 #-------------------------------------------------------
 func _ready() -> void:
-	
 	MissileDockEventH.connect("MissileLaunched", OnMissileLaunched)
-	DroneDockEventH.connect("DroneAdded", DroneAdded)
+	DroneDockEventH.connect("DroneAdded", OnDroneAdded)
 	DroneDockEventH.DroneDocked.connect(OnDroneDocked)
 	DroneDockEventH.DroneUndocked.connect(OnDroneUnDocked)
 	ControlledEventH.OnControlledShipChanged.connect(ControllerChanged)
 	SimulationManager.GetInstance().SimulationToggled.connect(OnSimulationPaused)
 	controller = ControlledEventH.CurrentControlled
-	
 	
 	Instance = self
 
@@ -66,22 +64,7 @@ func ControllerChanged(NewController : MapShip) -> void:
 		inv.visible = g in squad
 
 #-------------------------------------------------------
-func OnDroneDocked(_Dr : MapShip, Target : MapShip) -> void:
-	if (Target == controller):
-		ControllerChanged(Target)
-
-#-------------------------------------------------------
-func OnDroneUnDocked(_Dr : MapShip, Target : MapShip) -> void:
-	if (Target == controller):
-		ControllerChanged(Target)
-
-#-------------------------------------------------------
-func GetCharacterInventory(Cha : Captain) -> CharacterInventory:
-	if (_CharacterInventories.has(Cha)):
-		return _CharacterInventories[Cha]
-	return null
-
-#-------------------------------------------------------
+##Returns the first character inventory that matches the provided name. Not case sensitive
 func GetCharacterInventoryByName(CharName : String) -> CharacterInventory:
 	for g in _CharacterInventories:
 		if (g.GetCaptainName().to_lower() == CharName.to_lower()):
@@ -89,20 +72,7 @@ func GetCharacterInventoryByName(CharName : String) -> CharacterInventory:
 	return null
 
 #-------------------------------------------------------
-func GetCharacterByName(CharName : String) -> Captain:
-	for g in _CharacterInventories:
-		if (g.GetCaptainName().to_lower() == CharName.to_lower()):
-			return g
-	return null
-
-#-------------------------------------------------------
-func OnMissileLaunched(Mis : Array[MissileItem], _Target : MapShip, _User : MapShip):
-	for g in Mis:
-		RemoveItemFromFleet(g, _User)
-	#var CharacterInv = _CharacterInventories[Target] as CharacterInventory
-	#CharacterInv.RemoveItem(Mis)
-
-#-------------------------------------------------------
+##Checks all of fleet member's inventories and removes the first occurance of provided item
 func RemoveItemFromFleet(It : Item, Command : MapShip) -> void:
 	var Captains : Array[Captain] = []
 	Captains.append(Command.Cpt)
@@ -110,24 +80,25 @@ func RemoveItemFromFleet(It : Item, Command : MapShip) -> void:
 		Captains.append(g.Cpt)
 	
 	for g in Captains:
-		var Inv = GetCharacterInventory(g)
-		if (Inv.HasItem(It)):
-			Inv.RemoveItem(It)
+		var Inv = g.GetCharacterInventory()
+		if (Inv.RemoveItem(It)):
 			return
 
 #-------------------------------------------------------
+##Check if the item can be placed anywhere in the fleet
 func FleetHasSpace(It : Item, Command : MapShip) -> bool:
 	var Captains : Array[Captain] = []
 	Captains.append(Command.Cpt)
 	for g in Command.GetDock().GetDockedShips():
 		Captains.append(g.Cpt)
 	for g in Captains:
-		var Inv = GetCharacterInventory(g)
+		var Inv = g.GetCharacterInventory()
 		if (Inv.HasSpaceForItem(It)):
 			return true
 	return false
 
 #-------------------------------------------------------
+##Checks each member of the fleet and adds it to the first member with space
 func AddItemToFleet(It : Item, Command : MapShip) -> void:
 	var Captains : Array[Captain] = []
 	Captains.append(Command.Cpt)
@@ -135,12 +106,13 @@ func AddItemToFleet(It : Item, Command : MapShip) -> void:
 		Captains.append(g.Cpt)
 	
 	for g in Captains:
-		var Inv = GetCharacterInventory(g)
+		var Inv = g.GetCharacterInventory()
 		if (Inv.HasSpaceForItem(It)):
 			Inv.AddItem(It)
 			return
 
 #-------------------------------------------------------
+##Returns an array containing all the items the fleet has
 func GetAllItemsInFleet(Command : MapShip) -> Array[Item]:
 	var Captains : Array[Captain] = []
 	Captains.append(Command.Cpt)
@@ -150,7 +122,7 @@ func GetAllItemsInFleet(Command : MapShip) -> Array[Item]:
 	var Items : Array[Item] = []
 	
 	for g in Captains:
-		var InvContents = GetCharacterInventory(g).GetInventoryContents()
+		var InvContents = g.GetCharacterInventory().GetInventoryContents()
 		for It in InvContents.keys():
 			for Am in InvContents[It]:
 				Items.append(It)
@@ -180,21 +152,15 @@ func BoxSelected(Box : Inventory_Box_Res, OwnerInventory : CharacterInventory) -
 	DescriptorPlace.add_child(CurrentDesc)
 	DescriptorPlace.move_child(CurrentDesc, 0)
 	CaptainStatsPlace.visible = false
-	#var cpt = GetBoxOwner(Box)
-	#var HasUp = false
-	#if (cpt.CurrentPort != ""):
-		#var cit = GetCity(cpt.CurrentPort)
-		#HasUp = cit.HasUpgrade()
+
 	var HasUp : bool = false
 	if (controller.CurrentPort):
 		HasUp = controller.CurrentPort.HasUpgrade()
 	CurrentDesc.SetData(Box, false, Box.GetContainedItem().CanTransfer, false, false, true, HasUp)
-	#Descriptor.connect("ItemUsed", UseItem)
 	CurrentDesc.ItemUpgraded.connect(OwnerInventory.UpgradeItem)
 	CurrentDesc.ItemDropped.connect(OwnerInventory.RemoveItemFromBox)
 	CurrentDesc.ItemTransf.connect(ItemTranfer)
 	CurrentDesc.ItemUpgradeCancel.connect(CancelUpgrade.bind(OwnerInventory))
-	#Descriptor.connect("ItemRepaired", RepairPart)
 
 #-------------------------------------------------------
 func RemoveDescriptor() -> void:
@@ -237,8 +203,7 @@ func ItemTranfer(Box : Inventory_Box_Res) -> void:
 	var OwnerInventory = _CharacterInventories[Cpt] as CharacterInventory
 	
 	var It = Box.GetContainedItem()
-	
-	#TODO figure out a better design for landing so i can implement transfering of ship parts only on cities
+
 	if (It is ShipPart and controller.CurrentPort != null and !controller.Landed()):
 		PopUpManager.GetInstance().DoFadeNotif("Land ship to city\nto be able to tranfer ship parts")
 		return
@@ -280,14 +245,13 @@ func GetBoxOwner(Box : Inventory_Box_Res) -> Captain:
 			return g
 	return null
 
-#-------------------------------------------------------
-func DroneAdded(Dr : MapShip, _Target : MapShip):
-	AddCharacter(Dr.Cpt)
 
+
+#-------------------------------------------------------
 func UpgradeFinished(from : Item, to : Item, Owner : Captain) -> void:
 	PopUpManager.GetInstance().DoFadeNotif("{0}'s {1}\nhas succsfully been upgraded to\n{2}".format([Owner.CaptainName, from.ItemName, to.ItemName]), null, 8)
 
-
+#-------------------------------------------------------
 func EquipFinished(it : Item, Owner : Captain) -> void:
 	PopUpManager.GetInstance().DoFadeNotif("{0}'s {1}\nhas succsfully been Installed".format([Owner.CaptainName, it.GetItemName()]), null, 8)
 
@@ -303,17 +267,13 @@ func AddCharacter(Cha : Captain) -> void:
 	
 	CharacterPlace.add_child(CharInv)
 	
-	
 	CharInv.BoxSelected.connect(BoxSelected)
 	CharInv.ItemUpgrade.connect(ItemUpdgrade)
 	CharInv.OnItemAdded.connect(OnItemAdded.bind(Cha))
 	CharInv.OnItemRemoved.connect(OnItemRemoved.bind(Cha))
 	
 	CharInv.OnCharacterInspectionPressed.connect(InspectCharacter.bind(Cha))
-	#CharInv.OnCharacterDeckInspectionPressed.connect(InspectCharacterDeck.bind(Cha))
-	#CharInv.OnCharacterInventoryInspectionPressed.connect(InspectCharacterInventory.bind(Cha))
-	#CharInv.OnCharacterDispositionInspectionPressed.connect(InspectCharacterDisposition.bind(Cha))
-	
+
 	for g in Cha.StartingItems:
 		if (g is ShipPart):
 			var Part = g.duplicate(true) as ShipPart
@@ -378,6 +338,24 @@ func LoadCharacter(Data : SD_CharacterInventory) -> void:
 		CharInv.ReStartEquip(Data.ItemBeingEquipped, Data.EquipTime)
 
 #-------------------------------------------------------
+func OnDroneDocked(_Dr : MapShip, Target : MapShip) -> void:
+	if (Target == controller):
+		ControllerChanged(Target)
+
+#-------------------------------------------------------
+func OnDroneUnDocked(_Dr : MapShip, Target : MapShip) -> void:
+	if (Target == controller):
+		ControllerChanged(Target)
+
+#-------------------------------------------------------
+func OnDroneAdded(Dr : MapShip, _Target : MapShip):
+	AddCharacter(Dr.Cpt)
+
+#-------------------------------------------------------
+func OnMissileLaunched(Mis : Array[MissileItem], _Target : MapShip, _User : MapShip):
+	for g in Mis:
+		RemoveItemFromFleet(g, _User)
+#-------------------------------------------------------
 func OnItemAdded(It : Item, Owner : Captain) -> void:
 	if (It is MissileItem):
 		MissileDockEventH.OnMissileAdded(It, Owner)
@@ -396,11 +374,8 @@ func OnItemRemoved(It : Item, Owner : Captain) -> void:
 func InspectCharacter(Cha : Captain) -> void:
 	CloseDescriptor()
 	CaptainStats.SetCaptain(Cha)
-	#CaptainStats.ShowStats()
-	#ShipStats.visible = true
-	#ShipDeck.visible = false
-
-
+	
+#-------------------------------------------------------
 func ShowStats() -> void:
 	CaptainStats.ShowStats()
 #-------------------------------------------------------
@@ -412,7 +387,7 @@ func ShowDeck() -> void:
 func ShowInventory() -> void:
 	CaptainStats.ShowInvetory()
 	
-
+#-------------------------------------------------------
 func ShowDisposition() -> void:
 	CaptainStats.ShowDisposition()
 	ActionTracker.OnActionCompleted(ActionTracker.Action.DISPOSITION)

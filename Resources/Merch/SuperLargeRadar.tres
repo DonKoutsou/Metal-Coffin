@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="MerchandiseInfo" format=3 uid="uid://dkyenptmoni41"]
 
-[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://Scenes/TownShop/merchandise_info.gd" id="3_3eq6e"]
+[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://MetalEngineBase/Inventory/Scripts/merchandise_info.gd" id="3_3eq6e"]
 
 [resource]
 script = ExtResource("3_3eq6e")
 It = "res://Resources/Items/ShipParts/Radar/SuperLargeRadar.tres"
+Cost = 12
+MaxAmmPerStage = 1
+DontGenerateBefore = 4

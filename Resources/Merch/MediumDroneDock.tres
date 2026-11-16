@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="MerchandiseInfo" format=3 uid="uid://ct2827d4e42y6"]
 
-[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://Scenes/TownShop/merchandise_info.gd" id="3_iyk6r"]
+[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://MetalEngineBase/Inventory/Scripts/merchandise_info.gd" id="3_iyk6r"]
 
 [resource]
 script = ExtResource("3_iyk6r")
 It = "res://Resources/Items/ShipParts/DroneDock/MediumDroneDock.tres"
+Cost = 6
+MaxAmmPerStage = 1
+DontGenerateBefore = 2

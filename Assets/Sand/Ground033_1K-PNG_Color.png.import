@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4g7x31f80h3k"
-path.bptc="res://.godot/imported/Ground033_1K-PNG_Color.png-2cf5b05134207f005546a1ccbff42bff.bptc.ctex"
-path.astc="res://.godot/imported/Ground033_1K-PNG_Color.png-2cf5b05134207f005546a1ccbff42bff.astc.ctex"
+path="res://.godot/imported/Ground033_1K-PNG_Color.png-2cf5b05134207f005546a1ccbff42bff.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://Assets/Sand/Ground033_1K-PNG_Color.png"
-dest_files=["res://.godot/imported/Ground033_1K-PNG_Color.png-2cf5b05134207f005546a1ccbff42bff.bptc.ctex", "res://.godot/imported/Ground033_1K-PNG_Color.png-2cf5b05134207f005546a1ccbff42bff.astc.ctex"]
+dest_files=["res://.godot/imported/Ground033_1K-PNG_Color.png-2cf5b05134207f005546a1ccbff42bff.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0

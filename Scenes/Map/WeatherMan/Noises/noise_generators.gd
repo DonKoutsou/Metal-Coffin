@@ -54,10 +54,11 @@ func GenerateTopologyTexture() -> void:
 	
 	var TopoData = TopographyDataNoise.get_image()
 	TopoData.resize(TopoDataNoiseSize, TopoDataNoiseSize ,Image.INTERPOLATE_NEAREST)
-	TopoData.clear_mipmaps()
+	#TopoData.clear_mipmaps()
 	#TopoData.convert(Image.FORMAT_RGBA8)
 	#var TopoDataError = TopoData.save_png("res://Noises/Topography/TEX_Topo_Noise_Data.png")
 	#print("Saving Topology Noise Data Map Resault : {0}".format([TopoDataError]))
+	TopoData.save_png("res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Data.png")
 	ResourceSaver.save(TopoData, "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Data.tres")
 
 func GenerateGroundVisualTexture() -> void:

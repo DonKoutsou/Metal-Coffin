@@ -22,6 +22,7 @@ class_name CardProjectile
 @export_group("Nodes")
 @export var SoundNode : AudioStreamPlayer2D
 @export var Trail : TrailLine
+@export var destination : Node2D
 
 signal Finished
 signal Reached
@@ -30,6 +31,7 @@ var Target : Node
 var Going = false
 var SpawnPos : Vector2 = Vector2.ZERO
 var counter : float = 0
+var randStart : float
 
 func _ready() -> void:
 	global_position = SpawnPos
@@ -60,8 +62,11 @@ func _ready() -> void:
 	var pos = Target.global_position
 	if (Target is Control): #if control center it
 		pos += Target.size / 2
-		
+	
+	#destination.position.y = speed
 	look_at(pos)
+	rotation += randf_range(-0.4, 0.4)
+	randStart = randf_range(-10, 10)
 	set_process(true)
 
 func _process(delta: float) -> void:
@@ -97,7 +102,7 @@ func _process(delta: float) -> void:
 		current_angle = lerp_angle(current_angle, target_angle, curve_intensity)
 
 		# Add wiggling effect
-		current_angle += sin(Time.get_ticks_msec() * wiggle_frequency) * deg_to_rad(wiggle_amplitude)
+		current_angle += sin((Time.get_ticks_msec() + randStart) * wiggle_frequency) * deg_to_rad(wiggle_amplitude) * min(1, (distance / 100))
 
 		# Update rotation
 		rotation = current_angle
@@ -106,7 +111,7 @@ func _process(delta: float) -> void:
 		
 		position += Vector2(cos(rotation), sin(rotation)) * speed * delta * 80
 	
-	if (global_position.distance_squared_to(pos) < 500 or counter > 1.5):
+	if (global_position.distance_squared_to(pos) < 1000 or counter > 1):
 		global_position = pos
 		var EndingParticle : BurstParticleGroup2D = endParticle.instantiate()
 		add_child(EndingParticle)

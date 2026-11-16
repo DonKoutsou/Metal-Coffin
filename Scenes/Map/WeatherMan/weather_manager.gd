@@ -91,11 +91,15 @@ func Update(delta: float) -> void:
 	var WindRotation = rand.RandFRange(0, 0.01) * WindDirectionOffset
 	WindDirection = WindDirection.rotated(WindRotation * (delta * 10))
 	
+	
+	
 	speedOffset += delta
 	var speedPos = Vector2(wrap(speedOffset, 0, DataTexture.get_width()), 0)
 	var speed = windSpeedTexture.get_pixelv(speedPos).r
 	WindSpeed = speed * MAX_WIND_SPEED
 	
+	DTerain.instance.ChangeWindRotation(WindDirection.angle())
+	DTerain.instance.ChangeWindSpeed(WindSpeed)
 	#Update noise
 	#CurrentOffset -= Vector2(WindDirection.x, WindDirection.y) * (delta * 0.01) * (WindSpeed * 0.005)
 	#Mat.set_shader_parameter("offset", CurrentOffset + CurrentCamOffset)
@@ -113,7 +117,7 @@ func Update(delta: float) -> void:
 			g.UpdateLight(L, viz)
 		g.StormValue = Storm
 		g.RadarShape.VisualRangePenalty = viz
-		g.RadarShape.StormPenalty = Helper.mapvalue(1 - Storm, 0.5, 1.0)
+		g.RadarShape.StormPenalty = Storm
 		g.RadarShape.UpdateVizRange()
 
 func OnShipTeleported(ship : MapShip) -> void:
@@ -124,8 +128,8 @@ func OnShipTeleported(ship : MapShip) -> void:
 		ship.UpdateLight(L, viz)
 	ship.StormValue = Storm
 	ship.RadarShape.VisualRangePenalty = viz
-	var stormPenalty = (ship.Altitude / 10000) * Storm
-	ship.RadarShape.StormPenalty = Helper.mapvalue(1 - stormPenalty, 0.5, 1.0)
+	var stormPenalty = (ship.Altitude / STAT_CONST.MAX_ALT) * Storm
+	ship.RadarShape.StormPenalty = stormPenalty
 	ship.RadarShape.UpdateVizRange()
 
 func NoiseChanged() -> void:

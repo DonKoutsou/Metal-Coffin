@@ -52,6 +52,27 @@ func _ready() -> void:
 	
 	ToggleScreenGlitches(SettingsPanel.GetGlitch())
 
+func Glitch() -> void:
+	var mat = Screen.material as ShaderMaterial
+	var tw = create_tween()
+	tw.set_ease(Tween.EASE_OUT)
+	tw.set_trans(Tween.TRANS_BOUNCE)
+	tw.tween_property(mat, "shader_parameter/color_offset_multiplier", 0.1, 0.4)
+	tw.set_parallel(true)
+	#tw.tween_property(mat, "shader_parameter/static_chromatic_aberration", 0.05, 0.4)
+	tw.tween_property(mat, "shader_parameter/scanlines_speed", 5.0, 0.4)
+	tw.tween_property(mat, "shader_parameter/skip", 1.0, 0.4)
+	tw.finished.connect(GlitchOver)
+
+func GlitchOver() -> void:
+	var mat = Screen.material as ShaderMaterial
+	var tw = create_tween()
+	tw.tween_property(mat, "shader_parameter/color_offset_multiplier", 0.003, 0.2)
+	tw.set_parallel(true)
+	#tw.tween_property(mat, "shader_parameter/static_chromatic_aberration", 0.001, 0.2)
+	tw.tween_property(mat, "shader_parameter/scanlines_speed", 0.4, 0.2)
+	tw.tween_property(mat, "shader_parameter/skip", 0.01, 0.2)
+
 func TopologyTriggered(t : bool) -> void:
 	AltitudeLabel.get_parent().visible = t
 

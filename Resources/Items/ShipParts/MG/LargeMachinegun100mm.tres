@@ -1,49 +1,42 @@
 [gd_resource type="Resource" script_class="WeaponShipPart" format=3 uid="uid://d3ll4cruuw7vf"]
 
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_w7x0r"]
-[ext_resource type="Resource" uid="uid://b03hciwbxqb2s" path="res://Resources/Cards/Barrage/Barrage100mm.tres" id="2_7no4a"]
-[ext_resource type="Resource" uid="uid://bl7mvgrw6tyes" path="res://Resources/Cards/Barrage/DrawRandomBarrage.tres" id="3_caxlu"]
-[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="4_7no4a"]
-[ext_resource type="Resource" uid="uid://b25yneeytw20f" path="res://Resources/Cards/Barrage/DrawRandomOffensive.tres" id="4_a1df5"]
-[ext_resource type="Resource" uid="uid://1n0lmrvfvrd2" path="res://Resources/Cards/Barrage/StackingBarrage100mm.tres" id="5_a1df5"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="6_oaj4l"]
-[ext_resource type="Resource" uid="uid://ts2dsdg3gbw8" path="res://Resources/Cards/Barrage/EngineShot.tres" id="6_w7x0r"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1"]
+[ext_resource type="Resource" uid="uid://b03hciwbxqb2s" path="res://Resources/Cards/Barrage/Barrage100mm.tres" id="2"]
+[ext_resource type="Resource" uid="uid://b25yneeytw20f" path="res://Resources/Cards/Barrage/DrawRandomOffensive.tres" id="3"]
+[ext_resource type="Resource" uid="uid://bl7mvgrw6tyes" path="res://Resources/Cards/Barrage/DrawRandomBarrage.tres" id="4"]
+[ext_resource type="Resource" uid="uid://1n0lmrvfvrd2" path="res://Resources/Cards/Barrage/StackingBarrage100mm.tres" id="5"]
+[ext_resource type="Resource" uid="uid://ts2dsdg3gbw8" path="res://Resources/Cards/Barrage/EngineShot.tres" id="6"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="7"]
+[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="8"]
 
 [sub_resource type="Resource" id="Resource_fmxhr"]
-script = ExtResource("6_oaj4l")
+script = ExtResource("7")
 UpgradeName = 3
 UpgradeAmmount = 1.5
 CurrentValue = 1.5
 
-[sub_resource type="Resource" id="Resource_l3wxu"]
-script = ExtResource("6_oaj4l")
-UpgradeName = 16
-UpgradeAmmount = 10.0
-CurrentValue = 10.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
 [sub_resource type="Resource" id="Resource_w7x0r"]
-script = ExtResource("6_oaj4l")
+script = ExtResource("7")
 UpgradeName = 9
 UpgradeAmmount = 8.0
 CurrentValue = 8.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [sub_resource type="Resource" id="Resource_32tci"]
-script = ExtResource("6_oaj4l")
+script = ExtResource("7")
 UpgradeName = 4
 UpgradeAmmount = 30.0
 CurrentValue = 30.0
 
 [resource]
-script = ExtResource("4_7no4a")
+script = ExtResource("8")
 WType = 1
-Upgrades = Array[ExtResource("6_oaj4l")]([SubResource("Resource_fmxhr"), SubResource("Resource_l3wxu"), SubResource("Resource_w7x0r"), SubResource("Resource_32tci")])
+Upgrades = Array[ExtResource("7")]([SubResource("Resource_fmxhr"), SubResource("Resource_w7x0r"), SubResource("Resource_32tci")])
 UpgradeTime = 1000.0
 ItemName = "MG-30 \"Tempest\" 100mm"
 ItemDesc = "the elite choice for those requiring ultimate firepower in critical scenarios. Featuring cutting-edge targeting and stabilization technology, 'Tempest' supports continuous and dynamic fire, overwhelming even the staunchest defenses with relentless precision and unmatched rate of fire."
 PartType = 4
-CardProviding = Array[ExtResource("1_w7x0r")]([ExtResource("2_7no4a"), ExtResource("2_7no4a"), ExtResource("2_7no4a"), ExtResource("4_a1df5"), ExtResource("3_caxlu"), ExtResource("4_a1df5"), ExtResource("5_a1df5"), ExtResource("6_w7x0r")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("3"), ExtResource("5"), ExtResource("6")])
 Cost = 62000
 Tier = 2
 CanTransfer = false

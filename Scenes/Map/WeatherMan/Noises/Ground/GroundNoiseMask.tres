@@ -3,8 +3,9 @@
 [ext_resource type="FastNoiseLite" uid="uid://f0bcp4v0xei2" path="res://Scenes/Map/WeatherMan/Noises/Ground/GroundNoise.tres" id="1_oopbl"]
 
 [sub_resource type="Gradient" id="Gradient_eb1s8"]
-offsets = PackedFloat32Array(0.52029, 0.5496009, 0.7, 0.705)
-colors = PackedColorArray(1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1)
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.19955654, 0.5496009, 0.705, 1)
+colors = PackedColorArray(1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1)
 
 [resource]
 width = 2048

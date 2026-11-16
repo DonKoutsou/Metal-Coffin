@@ -9,14 +9,15 @@ const GROUND_TEXTURE_RESOLUTION : int = 256
 ##Size of map
 const SIZE : Vector2 = Vector2(9000,9000)
 ##Data texture
-@export_file("*.tres") var DataTextureFile : String
+@export_file("*.png") var DataTextureFile : String
 
 static var DataTexture : Image
 var Mat : ShaderMaterial
 
 #-----------------------------------------------------------------------------------------------------------------
 func _ready() -> void:
-	DataTexture = ResourceLoader.load(DataTextureFile)
+	DataTexture = Image.new()
+	DataTexture.load(DataTextureFile)
 	Mat = material
 
 #-----------------------------------------------------------------------------------------------------------------
@@ -39,7 +40,7 @@ static func GetWindProtection(Pos : Vector2, Height : float) -> float:
 #-----------------------------------------------------------------------------------------------------------------
 static func GetWindAtPos(Pos : Vector2, Height : float) ->  float:
 	var prot = GetWindProtection(Pos, Height)
-	var HeightModifier = 0.3 + 0.7 * (Height / 10000)
+	var HeightModifier = 0.3 + 0.7 * (Height / STAT_CONST.MAX_ALT)
 	var WindVel = WeatherManage.WindSpeed
 	return (WindVel * HeightModifier) * prot
 

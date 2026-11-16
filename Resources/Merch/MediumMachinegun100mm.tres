@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="MerchandiseInfo" format=3 uid="uid://cfvoste8o4x4c"]
 
-[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://Scenes/TownShop/merchandise_info.gd" id="3_inkko"]
+[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://MetalEngineBase/Inventory/Scripts/merchandise_info.gd" id="3_inkko"]
 
 [resource]
 script = ExtResource("3_inkko")
 It = "res://Resources/Items/ShipParts/MG/MediumMachinegun100mm.tres"
+Cost = 6
+MaxAmmPerStage = 2
+DontGenerateBefore = 2

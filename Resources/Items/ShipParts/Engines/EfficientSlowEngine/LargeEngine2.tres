@@ -1,54 +1,47 @@
 [gd_resource type="Resource" script_class="ShipPart" format=3 uid="uid://77852w5u88sm"]
 
-[ext_resource type="Resource" uid="uid://sf8ron8y7g0l" path="res://Resources/Cards/Evasive.tres" id="1_2vnos"]
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_lv2ox"]
-[ext_resource type="Resource" uid="uid://bhlucco4xwaob" path="res://Resources/Cards/RevUp.tres" id="3_mybqa"]
-[ext_resource type="Resource" uid="uid://x7tg2mqpgqxm" path="res://Resources/Cards/Bash.tres" id="4_lv2ox"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="4_vcqkx"]
-[ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="5_kft5x"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1"]
+[ext_resource type="Resource" uid="uid://sf8ron8y7g0l" path="res://Resources/Cards/Evasive.tres" id="2"]
+[ext_resource type="Resource" uid="uid://bhlucco4xwaob" path="res://Resources/Cards/RevUp.tres" id="3"]
+[ext_resource type="Resource" uid="uid://x7tg2mqpgqxm" path="res://Resources/Cards/Bash.tres" id="4"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="5"]
+[ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="6"]
 
 [sub_resource type="Resource" id="Resource_y5vig"]
-script = ExtResource("4_vcqkx")
+script = ExtResource("5")
 UpgradeName = 1
 UpgradeAmmount = 26.0
 CurrentValue = 26.0
 
 [sub_resource type="Resource" id="Resource_05yu7"]
-script = ExtResource("4_vcqkx")
+script = ExtResource("5")
 UpgradeName = 2
 UpgradeAmmount = 20.0
 CurrentValue = 20.0
 
 [sub_resource type="Resource" id="Resource_lv2ox"]
-script = ExtResource("4_vcqkx")
+script = ExtResource("5")
 UpgradeName = 9
 UpgradeAmmount = 25.0
 CurrentValue = 25.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
-[sub_resource type="Resource" id="Resource_mybqa"]
-script = ExtResource("4_vcqkx")
-UpgradeName = 16
-UpgradeAmmount = 40.0
-CurrentValue = 40.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
 [sub_resource type="Resource" id="Resource_fe6tr"]
-script = ExtResource("4_vcqkx")
+script = ExtResource("5")
 UpgradeName = 4
 UpgradeAmmount = 30.0
 CurrentValue = 30.0
 
 [resource]
-script = ExtResource("5_kft5x")
-Upgrades = Array[ExtResource("4_vcqkx")]([SubResource("Resource_y5vig"), SubResource("Resource_05yu7"), SubResource("Resource_lv2ox"), SubResource("Resource_mybqa"), SubResource("Resource_fe6tr")])
+script = ExtResource("6")
+Upgrades = Array[ExtResource("5")]([SubResource("Resource_y5vig"), SubResource("Resource_05yu7"), SubResource("Resource_lv2ox"), SubResource("Resource_fe6tr")])
 UpgradeTime = 2000.0
 disp = 1
 DispositionAmm = 0.5
 ItemName = "EcoDrive-500 \"Preserve\""
 ItemDesc = "Preserve is the pinnacle of efficient propulsion technology, boasting exceptional fuel conservation for prolonged deployments. While it forgoes high-velocity capabilities, Preserve provides unparalleled range and endurance, making it the engine of choice for missions where resource management is critical."
 PartType = 1
-CardProviding = Array[ExtResource("1_lv2ox")]([ExtResource("1_2vnos"), ExtResource("1_2vnos"), ExtResource("3_mybqa"), ExtResource("4_lv2ox"), ExtResource("4_lv2ox")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("4")])
 Cost = 82000
 Tier = 2
 CanTransfer = false

@@ -19,9 +19,9 @@ func tick(actor: Node, _blackboard: Blackboard) -> int:
 	var DestinationPos = MainShip.RefuelSpot.global_position
 	
 	if (Pos.distance_squared_to(DestinationPos) > 100):
-		if (MainShip.Altitude != 10000):
+		if (MainShip.Altitude != STAT_CONST.MAX_ALT):
 			MainShip._HandleLanding(SimulationSpeed * TickRate * 0.04)
-			MainShip.UpdateTargetAltitude(10000)
+			MainShip.UpdateTargetAltitude(STAT_CONST.MAX_ALT)
 			#return RUNNING
 			
 		for g in MainShip.GetDock().GetDockedShips():

@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://cmx4d3kw0bqo5" path="res://Assets/TownBackgrounds/TownLayer0.png" id="5_0rigd"]
 [ext_resource type="Texture2D" uid="uid://bxlu7qfr0nme1" path="res://Assets/TownBackgrounds/TownAnimation/TownLayer-1_Frame2.5.png" id="5_7gruq"]
 [ext_resource type="Texture2D" uid="uid://daxjodai3thnm" path="res://Assets/TownBackgrounds/TownAnimation/TownLayer-1_Frame2.png" id="5_23crs"]
-[ext_resource type="Texture2D" uid="uid://de1cx0wwuxx0x" path="res://Assets/Particles/smoke_09.png" id="5_u7aao"]
 [ext_resource type="Texture2D" uid="uid://chem806g1ncdt" path="res://Assets/TownBackgrounds/TownAnimation/TownLayer-1_Frame3.png" id="6_eh2cq"]
 [ext_resource type="Texture2D" uid="uid://b6grma87uw02i" path="res://Assets/TownBackgrounds/TownLayer1.png" id="6_ly0hr"]
 [ext_resource type="Texture2D" uid="uid://ciibrgvvuerjb" path="res://Assets/TownBackgrounds/TownAnimation/TownLayer-1_Frame4.png" id="7_8gplc"]
@@ -21,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://cro2ryppy8tge" path="res://Assets/TownBackgrounds/TownAnimation/TownLayer-1_Frame6.5.png" id="13_x3e2u"]
 [ext_resource type="Material" uid="uid://d2ewn5jt0b25e" path="res://Shaders/Blur/Blur10.tres" id="17_x3e2u"]
 [ext_resource type="Material" uid="uid://0u7e70ufido3" path="res://Shaders/Blur/Blur8.tres" id="19_p78ya"]
+[ext_resource type="PackedScene" uid="uid://bbk6rfpbj6gpt" path="res://Scenes/TownShop/BackgroundClouds.tscn" id="21_p78ya"]
 [ext_resource type="Texture2D" uid="uid://b3g3ju4xwuygm" path="res://Assets/UIPiecies/Light.png" id="22_x3e2u"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gf58y"]
@@ -102,34 +102,6 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t75tb"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(1, 20, 1)
-angle_min = 1.07288e-05
-angle_max = 360.0
-direction = Vector3(-1, 0, 0)
-spread = 4.565
-initial_velocity_min = 73.57
-initial_velocity_max = 81.57
-angular_velocity_min = 2.99998
-angular_velocity_max = 2.99998
-gravity = Vector3(0, 0, 0)
-scale_min = 2.0
-scale_max = 3.0
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gf58y"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(1, 400, 1)
-direction = Vector3(-1, 0, 0)
-spread = 4.565
-initial_velocity_min = 389.56
-initial_velocity_max = 393.57
-gravity = Vector3(0, 0, 0)
-scale_min = 0.1
-scale_max = 0.1
-
 [node name="TownBackground" type="ParallaxBackground" unique_id=885435211 node_paths=PackedStringArray("Animated", "Camera")]
 script = ExtResource("1_0rigd")
 LimitTop = 1920.0
@@ -194,19 +166,8 @@ frame_progress = 0.543139
 
 [node name="Parallax2D" type="Parallax2D" parent="ParallaxLayer4" unique_id=2100417516]
 
-[node name="GPUParticles2D3" type="GPUParticles2D" parent="ParallaxLayer4/Parallax2D" unique_id=1267554698]
-modulate = Color(1, 1, 1, 0.1)
-position = Vector2(1650, -18)
-amount = 20
-texture = ExtResource("5_u7aao")
-lifetime = 30.0
-preprocess = 10.0
-randomness = 1.0
-fixed_fps = 8
-interpolate = false
-visibility_rect = Rect2(-1920, 0, 1868.26, 800)
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_t75tb")
+[node name="BackgroundClouds" parent="ParallaxLayer4/Parallax2D" unique_id=1767249420 instance=ExtResource("21_p78ya")]
+instance_shader_parameters/speed = 0.0499999988824
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer4/Parallax2D" unique_id=367474307]
 texture_filter = 4
@@ -227,30 +188,8 @@ position = Vector2(640, 180)
 scale = Vector2(2.66667, 2.66667)
 texture = ExtResource("6_ly0hr")
 
-[node name="GPUParticles2D2" type="GPUParticles2D" parent="ParallaxLayer2/Parallax2D" unique_id=1122987142]
-modulate = Color(1, 1, 1, 0.1)
-position = Vector2(1650, 99)
-amount = 20
-texture = ExtResource("5_u7aao")
-lifetime = 30.0
-preprocess = 10.0
-randomness = 1.0
-fixed_fps = 8
-interpolate = false
-visibility_rect = Rect2(-1920, -200, 1868.26, 800)
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_t75tb")
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="ParallaxLayer2/Parallax2D" unique_id=1858060150]
-position = Vector2(1650, 316)
-amount = 40
-texture = ExtResource("3_81jbw")
-lifetime = 6.0
-fixed_fps = 8
-interpolate = false
-visibility_rect = Rect2(-1920, -400, 1868.26, 800)
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_gf58y")
+[node name="BackgroundClouds" parent="ParallaxLayer2/Parallax2D" unique_id=559612364 instance=ExtResource("21_p78ya")]
+instance_shader_parameters/speed = 0.0999999977648
 
 [node name="ParallaxLayer3" type="ParallaxLayer" parent="." unique_id=334256862]
 motion_scale = Vector2(2, 2)

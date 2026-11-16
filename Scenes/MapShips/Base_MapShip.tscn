@@ -22,6 +22,10 @@ shader_parameter/color_T = 0.01
 [sub_resource type="CircleShape2D" id="CircleShape2D_jc744"]
 radius = 14.035668
 
+[sub_resource type="Curve" id="Curve_qvo35"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.6), -4.3688793, 0.0, 0, 0]
+point_count = 3
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_63pb3"]
 resource_local_to_scene = true
 radius = 150.0
@@ -65,6 +69,7 @@ shape = SubResource("CircleShape2D_jc744")
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("6_ubqfg")
+stormCurve = SubResource("Curve_qvo35")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Radar" unique_id=689109080]
 visible = false

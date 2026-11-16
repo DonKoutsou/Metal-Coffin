@@ -1,48 +1,50 @@
 [gd_resource type="Resource" script_class="ShipPart" format=3 uid="uid://bja0tfjegmyxx"]
 
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_qi5xg"]
-[ext_resource type="Resource" uid="uid://b4y2rot7doyj3" path="res://Resources/Cards/ShieldOverCharge.tres" id="2_qi5xg"]
-[ext_resource type="Resource" uid="uid://c2xdu0g24g84o" path="res://Resources/Cards/DecelerationField.tres" id="3_qi5xg"]
-[ext_resource type="Resource" uid="uid://cs6mrrxnafmbt" path="res://Resources/Items/ShipParts/Shield/SGP-2 Ship Barrier.tres" id="3_sh338"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="4_j87bq"]
-[ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="5_loqhs"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1"]
+[ext_resource type="Resource" uid="uid://b4y2rot7doyj3" path="res://Resources/Cards/ShieldOverCharge.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c2xdu0g24g84o" path="res://Resources/Cards/DecelerationField.tres" id="3"]
+[ext_resource type="Resource" uid="uid://cs6mrrxnafmbt" path="res://Resources/Items/ShipParts/Shield/SGP-2 Ship Barrier.tres" id="4"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="5"]
+[ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="6"]
 
 [sub_resource type="Resource" id="Resource_x1aim"]
-script = ExtResource("4_j87bq")
+script = ExtResource("5")
 UpgradeName = 4
 UpgradeAmmount = 50.0
+PenaltyAmmount = 0.0
 CurrentValue = 50.0
+Condition = 1.0
 
 [sub_resource type="Resource" id="Resource_qi5xg"]
-script = ExtResource("4_j87bq")
+script = ExtResource("5")
 UpgradeName = 15
 UpgradeAmmount = 50.0
+PenaltyAmmount = 0.0
 CurrentValue = 50.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
-[sub_resource type="Resource" id="Resource_xadnr"]
-script = ExtResource("4_j87bq")
-UpgradeName = 16
-UpgradeAmmount = 10.0
-CurrentValue = 10.0
+Condition = 1.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [sub_resource type="Resource" id="Resource_j87bq"]
-script = ExtResource("4_j87bq")
+script = ExtResource("5")
 UpgradeName = 9
 UpgradeAmmount = 10.0
+PenaltyAmmount = 0.0
 CurrentValue = 10.0
+Condition = 1.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [resource]
-script = ExtResource("5_loqhs")
-Upgrades = Array[ExtResource("4_j87bq")]([SubResource("Resource_x1aim"), SubResource("Resource_qi5xg"), SubResource("Resource_xadnr"), SubResource("Resource_j87bq")])
-UpgradeVersion = ExtResource("3_sh338")
+script = ExtResource("6")
+Upgrades = Array[ExtResource("5")]([SubResource("Resource_x1aim"), SubResource("Resource_qi5xg"), SubResource("Resource_j87bq")])
+UpgradeVersion = ExtResource("4")
 UpgradeTime = 120.0
 disp = 3
+DispositionAmm = 0.1
 ItemName = "SGP-1 Ship Barrier"
 ItemDesc = "A reliable entry-level barrier system designed to provide essential protection against incoming threats. Utilizing a compact energy field generator, it effectively neutralizes missiles and deflects heavy caliber rounds, offering robust frontline defense for smaller vessels engaged in skirmishes."
 PartType = 5
-CardProviding = Array[ExtResource("1_qi5xg")]([ExtResource("2_qi5xg"), ExtResource("2_qi5xg"), ExtResource("3_qi5xg")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3")])
 Cost = 20000
+Tier = 0
+MaxStackCount = 1
 CanTransfer = false

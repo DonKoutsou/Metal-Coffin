@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="MerchandiseInfo" format=3 uid="uid://c6kig306wf1hu"]
 
-[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://Scenes/TownShop/merchandise_info.gd" id="3_ek23b"]
+[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://MetalEngineBase/Inventory/Scripts/merchandise_info.gd" id="3_ek23b"]
 
 [resource]
 script = ExtResource("3_ek23b")
 It = "res://Resources/Items/ShipParts/MissilePods/LargeMissilePod.tres"
+Cost = 8
+MaxAmmPerStage = 1
+DontGenerateBefore = 4

@@ -19,6 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_k8d7n")
 script = ExtResource("1_0kodu")
+NoiseSize = 2048
 GroundVisualNoise = ExtResource("2_lbgf0")
 GroundVisualNoiseMask = ExtResource("3_iptyo")
 TopographyVisualNoise = ExtResource("4_3xvvx")

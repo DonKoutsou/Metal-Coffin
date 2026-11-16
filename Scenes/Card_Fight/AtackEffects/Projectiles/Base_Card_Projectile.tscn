@@ -24,9 +24,9 @@ point_count = 2
 rotation = -1.5708
 script = ExtResource("1_1j2pp")
 speed = 30
-base_curve_intensity = 0.2
-wiggle_amplitude = 0.0
-wiggle_frequency = 0.0
+base_curve_intensity = 0.5
+wiggle_amplitude = 10.0
+wiggle_frequency = 0.005
 ExplosionSound = ExtResource("2_i1h6c")
 FireSound = SubResource("AudioStreamRandomizer_uinv6")
 SoundNode = NodePath("MissileCruise")
@@ -55,3 +55,6 @@ pitch_scale = 0.8
 autoplay = true
 attenuation = 4.594792
 bus = &"Sounds"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1570334665]
+position = Vector2(0, 1)

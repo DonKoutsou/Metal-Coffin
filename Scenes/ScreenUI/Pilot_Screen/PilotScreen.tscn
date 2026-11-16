@@ -423,6 +423,27 @@ texture_click_mask = ExtResource("20_h6xln")
 ignore_texture_size = true
 stretch_mode = 5
 
+[node name="3D" type="TextureButton" parent="Pilot_Screen_Settings" unique_id=1872068016 groups=["Buttons2"]]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 986.0
+offset_top = 194.0
+offset_right = 1024.0
+offset_bottom = 266.6071
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+toggle_mode = true
+texture_normal = ExtResource("26_qqfhp")
+texture_pressed = ExtResource("27_h6xln")
+texture_click_mask = ExtResource("20_h6xln")
+ignore_texture_size = true
+stretch_mode = 5
+
 [node name="RadarButton" type="Button" parent="Pilot_Screen_Settings" unique_id=1811648738 groups=["Buttons2"]]
 layout_mode = 1
 anchors_preset = 3
@@ -578,6 +599,7 @@ phase_offset = 1.5
 [connection signal="toggled" from="Pilot_Screen_Settings/UI" to="Pilot_Screen_Settings" method="_on_zoom_level_button_toggled"]
 [connection signal="toggled" from="Pilot_Screen_Settings/GRID" to="Pilot_Screen_Settings" method="_on_grid_button_toggled"]
 [connection signal="toggled" from="Pilot_Screen_Settings/Topo" to="Pilot_Screen_Settings" method="_on_topo_button_toggled"]
+[connection signal="toggled" from="Pilot_Screen_Settings/3D" to="." method="_on_d_toggled"]
 [connection signal="toggled" from="Pilot_Screen_Settings/RadarButton" to="Pilot_Screen_Settings" method="_on_radar_button_toggled"]
 [connection signal="pressed" from="LandButton" to="." method="landPressed"]
 [connection signal="pressed" from="Pause" to="." method="pausePressed"]

@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="MerchandiseInfo" format=3 uid="uid://bhevqygxeb34e"]
 
-[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://Scenes/TownShop/merchandise_info.gd" id="3_pyh21"]
+[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://MetalEngineBase/Inventory/Scripts/merchandise_info.gd" id="3_pyh21"]
 
 [resource]
 script = ExtResource("3_pyh21")
 It = "res://Resources/Items/ShipParts/Shield/CompositeTitaniumPlates.tres"
+Cost = 3
+MaxAmmPerStage = 1

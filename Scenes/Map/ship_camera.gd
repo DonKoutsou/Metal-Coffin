@@ -2,6 +2,9 @@ extends Camera2D
 
 class_name ShipCamera
 
+@export var TwoDView : Node2D
+@export var ThreeDView : CanvasLayer
+
 @export var Background : Control
 @export var Grid : MapGrid
 @export var C : Cloud
@@ -13,7 +16,6 @@ class_name ShipCamera
 @export var ClickSound : AudioStreamPlayer
 @export var UIEventHandle : UIEventHandler
 @export var NoiseNormalTexture : NoiseTexture2D
-
 static var MinZoom = 0.1
 static var MaxZoom = 6.0
 static var ZoomSwitchStage = 0.8
@@ -31,6 +33,10 @@ var FocusedShip : MapShip
 var FocusingShipCD : float = 0.0
 # Called when the node enters the scene tree for the first time.
 
+func Toggle3DView(t : bool) -> void:
+	TwoDView.visible = !t
+	ThreeDView.visible = t
+	Ingame_UIManager.Instance.Glitch()
 #----------------------------------------------------
 func _ready() -> void:
 	Instance = self
@@ -50,6 +56,7 @@ func _ready() -> void:
 	UIEventHandle.YDialMoved.connect(MoveCameraY)
 	UIEventHandle.XDialMoved.connect(MoveCameraX)
 	UIEventHandle.TopoPressed.connect(ToggleTopo)
+	UIEventHandle.TriDToggled.connect(Toggle3DView)
 	call_deferred("ForceZoom", zoom)
 	
 
@@ -68,6 +75,11 @@ var ZoomTw : Tween
 var prevzoom = Vector2(1,1)
 
 func _HANDLE_ZOOM(zoomval : float, FromSelf : bool = true):
+	if (ThreeDView.visible):
+		$"3D_View/3dTerrain".UpdateZoom(zoomval)
+		if (FromSelf):
+			UIEventHandle.OnZoomChangedFromScreen(zoomval)
+		return
 	#prevzoom = zoom
 	if (is_instance_valid(ZoomTw)):
 		ZoomTw.kill()
@@ -205,6 +217,13 @@ func MoveCameraX(value : float) -> void:
 	UpdateCameraPos(Vector2(value, 0), true, false)
 
 func UpdateCameraPos(relativeMovement : Vector2, Unfocus : bool = true, FromSelf : bool = true):
+	if (Unfocus and ThreeDView.visible):
+		$"3D_View/3dTerrain".RotCam(relativeMovement)
+		if (FromSelf):
+			UIEventHandle.OnYChangedFromScreen(relativeMovement.y / 100)
+			UIEventHandle.OnXchangedFromScreen(relativeMovement.x / 100)
+		return
+		
 	if (Unfocus):
 		if (FocusingShipCD > 0):
 			return
@@ -225,8 +244,6 @@ func UpdateCameraPos(relativeMovement : Vector2, Unfocus : bool = true, FromSelf
 	
 	var actualmovement = newpos - position
 	
-	
-	
 	if (FromSelf):
 		UIEventHandle.OnYChangedFromScreen(actualmovement.y / 100)
 		UIEventHandle.OnXchangedFromScreen(actualmovement.x / 100)
@@ -243,6 +260,7 @@ func UpdateCameraPos(relativeMovement : Vector2, Unfocus : bool = true, FromSelf
 	WeatherMan.UpdateCameraOffset((global_position / 9000))
 	
 	get_tree().call_group("CameraPositionAffected", "UpdateCameraPosition", position)
+	#$"CanvasLayer/3dTerrain".UpdateCamPos(global_position, 0, 0)
 
 #var CloudTime = 0.0
 var CloudOffset = Vector2.ZERO

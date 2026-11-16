@@ -66,7 +66,7 @@ func SetMarkerDetails(Spot : MapSpot, PlayAnim : bool):
 	
 func SetSize(Spot : MapSpot) -> void:
 	var sizething = (Spot.Population / 150000.0) as float
-	CircleSize = lerp(30, 250, sizething)
+	CircleSize = lerp(10, 150, sizething)
 	DetailContainer.position.y = -DetailContainer.size.y - CircleSize
 	FuelLabel.position.y = FuelLabel.size.y + CircleSize
 	$Control.scale = Vector2(CircleSize, CircleSize) * 2

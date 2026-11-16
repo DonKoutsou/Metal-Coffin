@@ -3,7 +3,7 @@ extends Area2D
 class_name Radar
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
-
+@export var stormCurve : Curve
 var VisStat : ShipStat
 
 var Working : bool = true
@@ -28,10 +28,12 @@ func ToggleRadar(t : bool):
 
 func UpdateVizRange():
 	var NewRange : float
+	var stormP = stormCurve.sample(StormPenalty)
+	
 	if (!Working):
-		NewRange = MapShip.BASE_SHIP_VIZ * VisualRangePenalty * StormPenalty
+		NewRange = MapShip.BASE_SHIP_VIZ * VisualRangePenalty * stormP
 	else:
-		NewRange = max(MapShip.BASE_SHIP_VIZ * VisualRangePenalty, VisStat.GetCurrentValue(false)) * StormPenalty
+		NewRange = max(MapShip.BASE_SHIP_VIZ * VisualRangePenalty, VisStat.GetCurrentValue(false)) * stormP
 	NewRange = roundi(NewRange)
 	if (NewRange == CurrentVisualRange):
 		return

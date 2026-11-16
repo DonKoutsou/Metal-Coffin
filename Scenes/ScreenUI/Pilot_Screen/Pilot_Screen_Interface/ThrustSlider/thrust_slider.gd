@@ -42,7 +42,7 @@ func _onControlledShipUpdated(newController: PlayerDrivenShip) -> void:
 	super(newController)
 	match controlType:
 		ThrustControl.ELEVATION:
-			forceValue(controller.TargetAltitude / 10000)  # Assume altitude scaling
+			forceValue(controller.TargetAltitude / STAT_CONST.MAX_ALT)  # Assume altitude scaling
 		ThrustControl.SPEED:
 			var accell = controller.GetCurrentAcceleration() * 360
 			if (accell == 0):

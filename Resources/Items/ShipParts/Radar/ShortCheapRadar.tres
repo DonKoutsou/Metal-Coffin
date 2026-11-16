@@ -1,45 +1,49 @@
 [gd_resource type="Resource" script_class="ShipPart" format=3 uid="uid://bv1syjs12hg14"]
 
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_0rxww"]
-[ext_resource type="Resource" uid="uid://fc28s5epe4ye" path="res://Resources/Cards/RadarBuffSingle.tres" id="3_dxt6t"]
-[ext_resource type="Resource" uid="uid://cnet3bjwptmp7" path="res://Resources/Cards/VitalSpot.tres" id="4_jg2as"]
-[ext_resource type="Resource" uid="uid://dn2krxo3cw830" path="res://Resources/Items/ShipParts/Radar/MediumCheapRadar.tres" id="5_jg2as"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="7_2t8pf"]
-[ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="8_jwtns"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1"]
+[ext_resource type="Resource" uid="uid://fc28s5epe4ye" path="res://Resources/Cards/RadarBuffSingle.tres" id="2"]
+[ext_resource type="Resource" uid="uid://cnet3bjwptmp7" path="res://Resources/Cards/VitalSpot.tres" id="3"]
+[ext_resource type="Resource" uid="uid://dn2krxo3cw830" path="res://Resources/Items/ShipParts/Radar/MediumCheapRadar.tres" id="4"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="5"]
+[ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="6"]
 
 [sub_resource type="Resource" id="Resource_fmxhr"]
-script = ExtResource("7_2t8pf")
+script = ExtResource("5")
 UpgradeName = 6
 UpgradeAmmount = 180.0
+PenaltyAmmount = 0.0
 CurrentValue = 180.0
-
-[sub_resource type="Resource" id="Resource_pqt5y"]
-script = ExtResource("7_2t8pf")
-UpgradeName = 16
-UpgradeAmmount = 10.0
-CurrentValue = 10.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
+Condition = 1.0
 
 [sub_resource type="Resource" id="Resource_0rxww"]
-script = ExtResource("7_2t8pf")
+script = ExtResource("5")
 UpgradeName = 9
 UpgradeAmmount = 5.0
+PenaltyAmmount = 0.0
 CurrentValue = 5.0
+Condition = 1.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [sub_resource type="Resource" id="Resource_un83j"]
-script = ExtResource("7_2t8pf")
+script = ExtResource("5")
 UpgradeName = 4
 UpgradeAmmount = 30.0
+PenaltyAmmount = 0.0
 CurrentValue = 30.0
+Condition = 1.0
 
 [resource]
-script = ExtResource("8_jwtns")
-Upgrades = Array[ExtResource("7_2t8pf")]([SubResource("Resource_fmxhr"), SubResource("Resource_pqt5y"), SubResource("Resource_0rxww"), SubResource("Resource_un83j")])
-UpgradeVersion = ExtResource("5_jg2as")
+script = ExtResource("6")
+Upgrades = Array[ExtResource("5")]([SubResource("Resource_fmxhr"), SubResource("Resource_0rxww"), SubResource("Resource_un83j")])
+UpgradeVersion = ExtResource("4")
 UpgradeTime = 600.0
+disp = 0
+DispositionAmm = 0.1
 ItemName = "BT-1"
 ItemDesc = "A fundamental radar system offering basic detection capabilities. Ideal for identifying nearby low-profile threats in standard operational conditions."
 PartType = 2
-CardProviding = Array[ExtResource("1_0rxww")]([ExtResource("3_dxt6t"), ExtResource("3_dxt6t"), ExtResource("4_jg2as"), ExtResource("4_jg2as")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("3")])
 Cost = 50000
+Tier = 0
+MaxStackCount = 1
+CanTransfer = true

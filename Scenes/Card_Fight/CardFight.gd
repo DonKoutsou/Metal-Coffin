@@ -1688,7 +1688,7 @@ func HandleDrawCard(Performer : BattleShipStats, ConsumeEnergy : bool = false) -
 #//////////////////////////////////////////////////////////////////////
 ##----------------------------------------------------------------------##
 func BurnSound() -> void:
-	print("Burn")
+	#print("Burn")
 	var S = DeletableSoundGlobal.new()
 	S.stream = RemoveCardSound
 	S.autoplay = true
@@ -1696,7 +1696,7 @@ func BurnSound() -> void:
 
 ##----------------------------------------------------------------------##
 func DoCardAnim(Action : CardStats, Data : Array[AnimationData], Performer : BattleShipStats, FriendShip : bool) -> void:
-	print("Starting Def Anim")
+	#print("Starting Def Anim")
 	var ActionAnim : PackedScene = ResourceLoader.load(ActionAnimFile)
 	var anim = ActionAnim.instantiate() as CardOffensiveAnimation
 	AnimationPlecement.add_child(anim)
@@ -1712,7 +1712,7 @@ func DoCardAnim(Action : CardStats, Data : Array[AnimationData], Performer : Bat
 				C.call()
 	
 	await anim.AnimationFinished
-	print("finished anim")
+	#finished anim")
 	anim.visible = false
 	anim.queue_free()
 	

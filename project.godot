@@ -277,3 +277,10 @@ environment/glow/upscale_mode=0
 environment/volumetric_fog/use_filter=0
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 driver/default_filters/anisotropic_filtering_level=2
+
+[shader_globals]
+
+DoGlitch={
+"type": "bool",
+"value": true
+}

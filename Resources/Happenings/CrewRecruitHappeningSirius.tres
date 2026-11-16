@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dambs06xmyhgk" path="res://MetalEngineBase/Happenings/HappeningOption.gd" id="2_qxlg6"]
 [ext_resource type="Script" uid="uid://d4i4t1fv5kyee" path="res://MetalEngineBase/Happenings/HappeningStage.gd" id="5_4f4vk"]
-[ext_resource type="Script" uid="uid://dje5vrjyps8mt" path="res://MetalEngineBase/Happenings/Happening.gd" id="5_4w1x8"]
+[ext_resource type="Script" uid="uid://dje5vrjyps8mt" path="res://MetalEngineBase/Inventory/Happening.gd" id="5_4w1x8"]
 
 [resource]
 script = ExtResource("5_4w1x8")

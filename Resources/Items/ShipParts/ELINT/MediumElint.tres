@@ -1,41 +1,34 @@
 [gd_resource type="Resource" script_class="ShipPart" format=3 uid="uid://p0sngnrp8hgi"]
 
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_g2oyd"]
-[ext_resource type="Resource" uid="uid://cuhyegxnhjaq4" path="res://Resources/Cards/DrawDiscard.tres" id="2_g2oyd"]
-[ext_resource type="Resource" uid="uid://bohupsgl50ar7" path="res://Resources/Cards/EmergencyRepairs.tres" id="3_g2oyd"]
-[ext_resource type="Resource" uid="uid://22w1h832bsxa" path="res://Resources/Items/ShipParts/ELINT/LargeElint.tres" id="5_n5pci"]
-[ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="6_2djwj"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="6_bgqm5"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1"]
+[ext_resource type="Resource" uid="uid://cuhyegxnhjaq4" path="res://Resources/Cards/DrawDiscard.tres" id="2"]
+[ext_resource type="Resource" uid="uid://bohupsgl50ar7" path="res://Resources/Cards/EmergencyRepairs.tres" id="3"]
+[ext_resource type="Resource" uid="uid://22w1h832bsxa" path="res://Resources/Items/ShipParts/ELINT/LargeElint.tres" id="4"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="5"]
+[ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="6"]
 
 [sub_resource type="Resource" id="Resource_55hsq"]
-script = ExtResource("6_bgqm5")
+script = ExtResource("5")
 UpgradeName = 7
 UpgradeAmmount = 1500.0
 CurrentValue = 1500.0
 
-[sub_resource type="Resource" id="Resource_g2oyd"]
-script = ExtResource("6_bgqm5")
-UpgradeName = 16
-UpgradeAmmount = 20.0
-CurrentValue = 20.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
 [sub_resource type="Resource" id="Resource_xv57s"]
-script = ExtResource("6_bgqm5")
+script = ExtResource("5")
 UpgradeName = 4
 UpgradeAmmount = 30.0
 CurrentValue = 30.0
 
 [resource]
-script = ExtResource("6_2djwj")
-Upgrades = Array[ExtResource("6_bgqm5")]([SubResource("Resource_55hsq"), SubResource("Resource_g2oyd"), SubResource("Resource_xv57s")])
-UpgradeVersion = ExtResource("5_n5pci")
+script = ExtResource("6")
+Upgrades = Array[ExtResource("5")]([SubResource("Resource_55hsq"), SubResource("Resource_xv57s")])
+UpgradeVersion = ExtResource("4")
 UpgradeTime = 1200.0
 disp = 3
 DispositionAmm = 0.4
 ItemName = "ELINT-50 \"Watcher"
 ItemDesc = "Watcher offers a significant upgrade in sensitivity and processing power, capable of discerning radar signatures from greater distances and with improved accuracy. Equipped with advanced signal filtering algorithms, 'Watcher' reduces noise interference, delivering clearer insights into enemy radar activity. This makes it a valuable asset for strategic operations in moderately hostile regions."
 PartType = 2
-CardProviding = Array[ExtResource("1_g2oyd")]([ExtResource("2_g2oyd"), ExtResource("2_g2oyd"), ExtResource("3_g2oyd"), ExtResource("3_g2oyd")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("3")])
 Cost = 150000
 Tier = 1

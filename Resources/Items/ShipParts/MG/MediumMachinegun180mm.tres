@@ -1,50 +1,43 @@
 [gd_resource type="Resource" script_class="WeaponShipPart" format=3 uid="uid://ckmgfamc421e2"]
 
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_diqh2"]
-[ext_resource type="Resource" uid="uid://dynb44dpvv7bf" path="res://Resources/Cards/Barrage/Barrage180mm.tres" id="2_diqh2"]
-[ext_resource type="Resource" uid="uid://b25yneeytw20f" path="res://Resources/Cards/Barrage/DrawRandomOffensive.tres" id="3_7vyp2"]
-[ext_resource type="Resource" uid="uid://bvqg5vwgfx247" path="res://Resources/Cards/Barrage/DrawRandomBarrage180.tres" id="4_diqh2"]
-[ext_resource type="Resource" uid="uid://ts2dsdg3gbw8" path="res://Resources/Cards/Barrage/EngineShot.tres" id="5_diqh2"]
-[ext_resource type="Resource" uid="uid://b38opwgqmdpro" path="res://Resources/Items/ShipParts/MG/LargeMachinegun180mm.tres" id="6_diqh2"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="7_gd467"]
-[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="8_7ajd8"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dynb44dpvv7bf" path="res://Resources/Cards/Barrage/Barrage180mm.tres" id="2"]
+[ext_resource type="Resource" uid="uid://b25yneeytw20f" path="res://Resources/Cards/Barrage/DrawRandomOffensive.tres" id="3"]
+[ext_resource type="Resource" uid="uid://bvqg5vwgfx247" path="res://Resources/Cards/Barrage/DrawRandomBarrage180.tres" id="4"]
+[ext_resource type="Resource" uid="uid://ts2dsdg3gbw8" path="res://Resources/Cards/Barrage/EngineShot.tres" id="5"]
+[ext_resource type="Resource" uid="uid://b38opwgqmdpro" path="res://Resources/Items/ShipParts/MG/LargeMachinegun180mm.tres" id="6"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="7"]
+[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="8"]
 
 [sub_resource type="Resource" id="Resource_fmxhr"]
-script = ExtResource("7_gd467")
+script = ExtResource("7")
 UpgradeName = 3
 UpgradeAmmount = 1.25
 CurrentValue = 1.25
 
-[sub_resource type="Resource" id="Resource_diqh2"]
-script = ExtResource("7_gd467")
-UpgradeName = 16
-UpgradeAmmount = 10.0
-CurrentValue = 10.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
 [sub_resource type="Resource" id="Resource_4lyxp"]
-script = ExtResource("7_gd467")
+script = ExtResource("7")
 UpgradeName = 9
 UpgradeAmmount = 10.0
 CurrentValue = 10.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [sub_resource type="Resource" id="Resource_rrwwr"]
-script = ExtResource("7_gd467")
+script = ExtResource("7")
 UpgradeName = 4
 UpgradeAmmount = 30.0
 CurrentValue = 30.0
 
 [resource]
-script = ExtResource("8_7ajd8")
+script = ExtResource("8")
 WType = 4
-Upgrades = Array[ExtResource("7_gd467")]([SubResource("Resource_fmxhr"), SubResource("Resource_diqh2"), SubResource("Resource_4lyxp"), SubResource("Resource_rrwwr")])
-UpgradeVersion = ExtResource("6_diqh2")
+Upgrades = Array[ExtResource("7")]([SubResource("Resource_fmxhr"), SubResource("Resource_4lyxp"), SubResource("Resource_rrwwr")])
+UpgradeVersion = ExtResource("6")
 UpgradeTime = 800.0
 ItemName = "KPH -04 \"Pharo\" 180mm"
 ItemDesc = "Fury builds upon its predecessor with enhanced rate of fire and targeting accuracy. Its reinforced stabilization system supports more prolonged engagements, delivering sustained barrages that can repel determined attacks or suppress enemy positions with greater efficacy."
 PartType = 4
-CardProviding = Array[ExtResource("1_diqh2")]([ExtResource("2_diqh2"), ExtResource("2_diqh2"), ExtResource("2_diqh2"), ExtResource("2_diqh2"), ExtResource("3_7vyp2"), ExtResource("3_7vyp2"), ExtResource("4_diqh2"), ExtResource("4_diqh2"), ExtResource("5_diqh2"), ExtResource("5_diqh2")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("3"), ExtResource("4"), ExtResource("4"), ExtResource("5"), ExtResource("5")])
 Cost = 46000
 Tier = 1
 CanTransfer = false

@@ -112,7 +112,7 @@ func InitPopulation() -> void:
 func SetSize() -> void:
 	var sizething = (Population / 150000.0) as float
 	var collider = $AreaNotif/CollisionShape2D.shape as CircleShape2D
-	collider.radius = lerp(30, 250, sizething)
+	collider.radius = lerp(10, 150, sizething)
 
 #---------------------------------------------------------
 func GetSpotName() -> String:

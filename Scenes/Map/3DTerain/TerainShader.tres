@@ -1,0 +1,51 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bf55jfbtq8dwk"]
+
+[ext_resource type="Shader" uid="uid://dwpjb1dhje12t" path="res://Scenes/Map/3DTerain/3DTerrain.gdshader" id="1_siobw"]
+[ext_resource type="Texture2D" uid="uid://bibx4kf5ern4i" path="res://Assets/Sand/Ground055S_1K-PNG_NormalGL.png" id="2_0goy8"]
+[ext_resource type="Texture2D" uid="uid://blyc50aydat54" path="res://Assets/Sand/Ice002_1K-PNG_NormalGL.png" id="3_my31p"]
+[ext_resource type="Texture2D" uid="uid://cuyopb6vo0rnu" path="res://Assets/Sand/Rock062_1K-PNG_NormalGL.png" id="4_hm7bf"]
+[ext_resource type="Texture2D" uid="uid://cw03v1o7v0lpp" path="res://Assets/Sand/Rock062_1K-PNG_Color.png" id="5_3tssw"]
+[ext_resource type="Texture2D" uid="uid://4g7x31f80h3k" path="res://Assets/Sand/Ground033_1K-PNG_Color.png" id="6_qit02"]
+[ext_resource type="Texture2D" uid="uid://da35h3bxjt6kx" path="res://Assets/Sand/Ice002_1K-PNG_Color.png" id="7_kjylh"]
+[ext_resource type="Texture2D" uid="uid://ct7m62wgvc8g5" path="res://Assets/Sand/Snow008A_1K-PNG_Color.png" id="8_s4l8x"]
+[ext_resource type="Texture2D" uid="uid://lrmhiq146558" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual.png" id="9_3r5a8"]
+[ext_resource type="Texture2D" uid="uid://bih6x8swa3dhe" path="res://Scenes/Map/WeatherMan/Noises/Ground/TEX_GroundVisualNoiseMask.png" id="10_r12mi"]
+[ext_resource type="Gradient" uid="uid://dhwvlder62dkh" path="res://Scenes/Map/WeatherMan/Noises/Topography/3D_Tex_Grad.tres" id="11_eus13"]
+[ext_resource type="Texture2D" uid="uid://cgv0gmhv2v36u" path="res://Assets/Sand/Rock062_1K-PNG_AmbientOcclusion.png" id="12_k78xa"]
+[ext_resource type="Texture2D" uid="uid://bv6n2q8gcrwnh" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Data.png" id="13_0goy8"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_st4gk"]
+gradient = ExtResource("11_eus13")
+width = 1024
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_siobw")
+shader_parameter/GroundTexture = ExtResource("5_3tssw")
+shader_parameter/GroundTexture2 = ExtResource("6_qit02")
+shader_parameter/GroundTexture3 = ExtResource("7_kjylh")
+shader_parameter/GroundTexture4 = ExtResource("8_s4l8x")
+shader_parameter/MapTex = ExtResource("9_3r5a8")
+shader_parameter/t = false
+shader_parameter/ground_dip = ExtResource("12_k78xa")
+shader_parameter/NoiseTexture = ExtResource("10_r12mi")
+shader_parameter/GroundNormalTexture = ExtResource("4_hm7bf")
+shader_parameter/GroundNormal2Texture = ExtResource("2_0goy8")
+shader_parameter/GroundNormal3Texture = ExtResource("3_my31p")
+shader_parameter/FADE_DISTANCE_START = 349.9000052139299
+shader_parameter/FADE_DISTANCE_END = 536.2000079900234
+shader_parameter/gr = SubResource("GradientTexture1D_st4gk")
+shader_parameter/heightMap = ExtResource("13_0goy8")
+shader_parameter/H = Vector2(100, 1)
+shader_parameter/Light = 2.79
+shader_parameter/startingLOD = 20.0
+shader_parameter/LOD = 0.105
+shader_parameter/maskLOD = 0.01
+shader_parameter/HeightLOD = 0.0
+shader_parameter/offset = Vector2(3.194, 0)
+shader_parameter/NormalD = 1.0
+shader_parameter/NoiseScale = Vector2(0.25, 0.25)
+shader_parameter/Scale1 = Vector2(50, 50)
+shader_parameter/Scale2 = Vector2(100, 100)
+shader_parameter/Scale3 = Vector2(200, 200)
+shader_parameter/Scale4 = Vector2(0, 0)

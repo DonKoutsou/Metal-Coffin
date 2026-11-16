@@ -266,6 +266,7 @@ custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
 [node name="TargetSelect" type="PanelContainer" parent="." unique_id=1032550551 node_paths=PackedStringArray("ShipVizContainer")]
+visible = false
 z_index = 2
 layout_mode = 1
 anchors_preset = 8
@@ -287,7 +288,6 @@ ShipVizScene = ExtResource("3_n2sfr")
 ShipVizContainer = NodePath("VBoxContainer/HBoxContainer")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TargetSelect" unique_id=835310415]
-visible = false
 layout_mode = 2
 
 [node name="Label" type="Label" parent="TargetSelect/VBoxContainer" unique_id=69944086]

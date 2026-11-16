@@ -175,14 +175,26 @@ func OnItemBought(It : Item) -> void:
 		if (!inv.HasSpaceForItem(It)):
 			continue
 			
-		if (It is AmmoItem and inv.HasWeapon(It.WType)):
-			possibleReceivers.append(g)
+		if (It is AmmoItem):
+			if (inv.HasWeapon(It.WType)):
+				possibleReceivers.append(g)
 
-		else : if (It is MissileItem and inv.HasWeapon(CardStats.WeaponType.ML)):
+		else : if (It is MissileItem):
+			if (inv.HasWeapon(CardStats.WeaponType.ML)):
+				possibleReceivers.append(g)
+		
+		else:
 			possibleReceivers.append(g)
 
 	if (possibleReceivers.size() > 0):
-		var receiver = possibleReceivers.pick_random()
+		var receiver : MapShip
+		var owned : int = 1000
+		for g in possibleReceivers:
+			var amm = g.Cpt.GetCharacterInventory().GetItemAmmount(It)
+			if (amm < owned):
+				receiver = g
+				owned = amm
+				
 		var inv = receiver.Cpt.GetCharacterInventory()
 		
 		if (It is ShipPart):

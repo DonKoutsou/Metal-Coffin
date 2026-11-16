@@ -12,10 +12,12 @@ func _ready() -> void:
 
 func UpdateVizRange():
 	var NewRange : float
+	var stormP = clamp(stormCurve.sample(StormPenalty), 0, 1)
+	
 	if (!Working):
-		NewRange = MapShip.BASE_SHIP_VIZ * VisualRangePenalty * StormPenalty
+		NewRange = MapShip.BASE_SHIP_VIZ * VisualRangePenalty * stormP
 	else:
-		NewRange = max(MapShip.BASE_SHIP_VIZ * VisualRangePenalty, VisStat.GetCurrentValue(true)) * StormPenalty
+		NewRange = max(MapShip.BASE_SHIP_VIZ * VisualRangePenalty, VisStat.GetCurrentValue(true)) * stormP
 	NewRange = roundi(NewRange)
 	if (NewRange == CurrentVisualRange):
 		return
@@ -39,7 +41,7 @@ func EvaluateRadarrPoint(Altitude : float) -> void:
 		var Dir = GetPointInCircle(CurrentRadarPointToEvaluate, 80)
 		var MaxPoint = Dir * CurrentVisualRange
 		var GlobalPoint = global_position + MaxPoint
-		var traceData : TraceData = TopographyMap.Trace(global_position, Altitude, GlobalPoint, 10000)
+		var traceData : TraceData = TopographyMap.Trace(global_position, Altitude, GlobalPoint, STAT_CONST.MAX_ALT)
 		
 		RadarCircle[CurrentRadarPointToEvaluate] = traceData.CollisionPos - global_position
 		CurrentRadarPointToEvaluate = wrap(CurrentRadarPointToEvaluate + 1, 0, RadarCircle.size())

@@ -5,6 +5,8 @@ uniform vec2 res = vec2(864, 486);
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, repeat_disable, filter_nearest;
 uniform int mask_type : hint_range(0, 2) = 0;
 
+global uniform bool DoGlitch;
+
 group_uniforms Vignette;
 uniform float vignette_strength : hint_range(0., 10., 0.01) = 1.;
 uniform float vignette_spread : hint_range(0.0, 1.0, 0.01) = 0.45;
@@ -27,11 +29,16 @@ uniform vec2 warp = vec2(64.0, 24.0);
 uniform float maskDark : hint_range(0.0, 1.0) = 0.5;
 uniform float maskLight : hint_range(1.0, 2.0) = 1.5;
 
-uniform float scanlines_opacity: hint_range(0., 2., .01) = 1.;
+uniform float scanlines_opacity: hint_range(0., 2., .001) = 1.;
 uniform float scanlines_speed: hint_range(0., 5., .01) = 1.;
 uniform float scanline_thickness: hint_range(0., .6, .01) = 0.5;
 uniform float scanlines_spacing: hint_range(0.3, 3., .01) = 1.;
 uniform float static_chromatic_aberration : hint_range(0.0, 1.0) = 0.1;
+
+uniform float scanline_glitch_strength : hint_range(0.0, 0.1, 0.001) = 0.015;
+uniform float scanline_glitch_speed : hint_range(0.0, 20.0, 0.1) = 5.0;
+uniform float scanline_glitch_frequency : hint_range(0.0, 100.0, 0.1) = 20.0;
+uniform float scanline_glitch_randomness : hint_range(0.0, 1.0, 0.01) = 0.5;
 
 
 float ToLinear(float c)
@@ -70,9 +77,23 @@ float ramp(float y, float start, float end)
 
 float stripes(vec2 uv)
 {
-	float noi = scanlines_opacity;
-	return ramp(mod(uv.y * 4. * scanlines_spacing + TIME * scanlines_speed / (2. * scanlines_spacing) + sin(TIME * scanlines_speed + sin(TIME * scanlines_speed * 0.63 * scanlines_spacing)), 1.), scanline_thickness, .6) * noi;
+	return ramp(mod(uv.y * 4. * scanlines_spacing + TIME * scanlines_speed / (2. * scanlines_spacing) + sin(TIME * scanlines_speed + sin(TIME * scanlines_speed * 0.63 * scanlines_spacing)), 1.), scanline_thickness, .6);
 }
+
+float flat_stripes(vec2 uv)
+{
+    float line = mod(
+        uv.y * 4.0 * scanlines_spacing
+        + TIME * scanlines_speed / (2.0 * scanlines_spacing)
+        + sin(TIME * scanlines_speed
+        + sin(TIME * scanlines_speed * 0.63 * scanlines_spacing)),
+        1.0
+    );
+
+    return step(scanline_thickness, line);
+}
+
+
 
 //vec3 to_indexed_palette(vec3 color) {
 	//vec3 quant = floor(color * ColorAmm + 0.5) / ColorAmm;
@@ -191,6 +212,25 @@ float noise(vec2 uv, float offset) {
 	return (fract(sin(dot(uv * offset, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 2.0;
 }
 
+float scanline_glitch(vec2 uv) {
+    // Identify the current scanline.
+    float line = floor(uv.y * res.y);
+
+    // Give each scanline its own random value.
+    float random_offset = noise(vec2(line, floor(TIME * scanline_glitch_speed)), 1.0);
+
+    // Animate the displacement.
+    float wave = sin(line * scanline_glitch_frequency + TIME * scanline_glitch_speed);
+
+    // Mix random and wave-based distortion.
+    float distortion = mix(wave, random_offset, scanline_glitch_randomness);
+
+    // Only activate occasionally, creating irregular sync instability.
+    float activation = step(0.7, fract(sin(floor(TIME * scanline_glitch_speed) * 12.9898) * 43758.5453));
+
+    return distortion * activation * scanline_glitch_strength;
+}
+
 vec3 rgb_to_yuv(vec3 rgb) {
 	const mat3 RGB_TO_YUV = mat3(
 		vec3(0.299, 0.587, 0.114),
@@ -259,37 +299,55 @@ void fragment(){
 		COLOR = vec4(0.0, 0.0, 0.0, 1.0);
 	}
 	else{
-		//vec2 mask_pos = floor(pos * res);
-		//COLOR.rgb = Tri(pos) * Mask(mask_pos);
-		COLOR.rgb = Tri(pos);
+		vec2 mask_pos = floor(pos * res);
+		COLOR.rgb = Tri(pos) * Mask(mask_pos);
+		//COLOR.rgb = Tri(pos);
 		vec2 look = pos;
+		float scanline_mask = stripes(pos);
+		COLOR.rgb += scanline_mask * scanlines_opacity;
 		
-		//Storing value to multiply by self instead of doing (pow(value, 2.0)
-		float w = look.y - mod(TIME / 4.0, 1.0);
-		float window = 1.0 / (1.0 + 20.0 * w * w) * image_flicker;
-		look.x += sin(look.y * 10.0 + TIME) / 50.0 * onOff(4.0, 4.0, 0.3) * (1.0 + cos(TIME * 80.0)) * window;
-		
-		//Storing value to multiply by self instead of doing (pow(value, 2.0)
-		float s = sin(TIME) * sin(TIME * 20.0) + (0.5 + 0.1 * sin(TIME * 200.0) * cos(TIME));
-		float vShift = 0.4 * onOff(2.0, 3.0, 0.9) * (s * s) * skip;
-		look.y = mod(look.y + vShift, 1.0);
+		if (DoGlitch)
+		{
+			// Generate horizontal sync distortion.
+			float scanline_offset = scanline_glitch(pos);
 
-		float aberration_amount = 0.005 * window * 5.0;
-		vec2 red_offset = vec2(-aberration_amount, 0.0);
-		vec2 blue_offset = vec2(aberration_amount, 0.0);
-		
-		COLOR.rgb += stripes(pos);
+			// Apply distortion primarily to bright scanlines.
+			look.x += scanline_offset * scanline_mask;
+			
+			//Storing value to multiply by self instead of doing (pow(value, 2.0)
+			float w = look.y - mod(TIME / 4.0, 1.0);
+			float window = 1.0 / (1.0 + 20.0 * w * w) * image_flicker;
+			look.x += sin(look.y * 10.0 + TIME) / 50.0 * onOff(4.0, 4.0, 0.3) * (1.0 + cos(TIME * 80.0)) * window;
+			
+			//Storing value to multiply by self instead of doing (pow(value, 2.0)
+			float s = sin(TIME) * sin(TIME * 20.0) + (0.5 + 0.1 * sin(TIME * 200.0) * cos(TIME));
+			float on = onOff(2.0, 3.0, 0.9);
+			float vShift = 0.4 * on * (s * s) * skip;
+			look.y = mod(look.y + vShift, 1.0);
 
-		vec2 x_offset = vec2(
-			noise(vec2(floor(UV.y * 487.0), fract(UV.y * 487.0)), TIME) * color_offset_multiplier,
-			0.0
-		);
+			float aberration_amount = 0.005 * window * 5.0;
+			vec2 red_offset = vec2(-aberration_amount, 0.0);
+			vec2 blue_offset = vec2(aberration_amount, 0.0);
+			
+			float col = max(w *  color_offset_multiplier,on * color_offset_multiplier);
+			vec2 x_offset = vec2(
+				noise(vec2(floor(UV.y * 487.0), fract(UV.y * 487.0)), TIME) * col,
+				0.0
+			);
+			
+			vec2 static_ca = vec2(static_chromatic_aberration, 0.0);
 
-		vec2 static_ca = vec2(static_chromatic_aberration, 0.0);
-
-		COLOR.r = mix(COLOR.r, texture(SCREEN_TEXTURE, look + x_offset + red_offset - static_ca).r, 0.5);
-		COLOR.g = mix(COLOR.g, texture(SCREEN_TEXTURE, look + x_offset).g, 0.5);
-		COLOR.b = mix(COLOR.b, texture(SCREEN_TEXTURE, look + x_offset + blue_offset + static_ca).b, 0.5);
+			COLOR.r = mix(COLOR.r, texture(SCREEN_TEXTURE, look + x_offset + red_offset - static_ca).r, 0.5);
+			COLOR.g = mix(COLOR.g, texture(SCREEN_TEXTURE, look + x_offset).g, 0.5);
+			COLOR.b = mix(COLOR.b, texture(SCREEN_TEXTURE, look + x_offset + blue_offset + static_ca).b, 0.5);
+		}
+		else
+		{
+			vec2 static_ca = vec2(static_chromatic_aberration, 0.0);
+			COLOR.r = mix(COLOR.r, texture(SCREEN_TEXTURE, look - static_ca).r, 0.5);
+			COLOR.g = mix(COLOR.g, texture(SCREEN_TEXTURE, look).g, 0.5);
+			COLOR.b = mix(COLOR.b, texture(SCREEN_TEXTURE, look + static_ca).b, 0.5);
+		}
 
 		COLOR.rgb *= ScreenShapeVignette(pos);
 		COLOR.rgb = ToSrgb(COLOR.rgb);

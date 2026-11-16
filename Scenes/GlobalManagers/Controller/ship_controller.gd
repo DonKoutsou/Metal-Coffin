@@ -62,6 +62,8 @@ func Update() -> void:
 	if (ControlledShip.StormValue >= 0.9):
 		UIEventH.OnStorm((ControlledShip.StormValue - 0.9) * 10)
 	UpdatePlayerInfo()
+	DTerain.instance.UpdateCamPos(ControlledShip.global_position, ControlledShip.Altitude, ControlledShip.rotation)
+	DTerain.instance.ChangeRainAmm(ControlledShip.StormValue)
 
 
 static func GetInstance() -> ShipContoller:
@@ -140,7 +142,7 @@ func SetControlledShipSpeed(value: float) -> void:
 		ControlledShip.AccelerationChanged(value, false)
 
 func SetControlledShipElevation(value: float) -> void:
-	var newalt = Helper.mapvalue(value, -1000, 10000)
+	var newalt = Helper.mapvalue(value, -1000, STAT_CONST.MAX_ALT)
 	if (ControlledShip.Docked):
 		ControlledShip.Command.SetTargetAltitude(newalt)
 	else:
@@ -166,10 +168,10 @@ func OnControlledShipSteerForced(NewSteer : float) -> void:
 	UIEventH.OnSteerForced(NewSteer)
 
 func OnControlledShipElevationChanged(NewElevation : float) -> void:
-	UIEventH.OnElevationSet(NewElevation / 10000)
+	UIEventH.OnElevationSet(NewElevation / STAT_CONST.MAX_ALT)
 
 func OnControlledShipElevationForced(NewElevation : float) -> void:
-	UIEventH.OnElevationForced(NewElevation / 10000)
+	UIEventH.OnElevationForced(NewElevation / STAT_CONST.MAX_ALT)
 
 #Called from steering wheel to change tragectory of currently controlled ship
 func SteerChanged(value: float) -> void:

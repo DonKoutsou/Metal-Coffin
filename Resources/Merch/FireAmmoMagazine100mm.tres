@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="MerchandiseInfo" format=3 uid="uid://b2v5jwe0vywxa"]
 
-[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://Scenes/TownShop/merchandise_info.gd" id="3_cl433"]
+[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://MetalEngineBase/Inventory/Scripts/merchandise_info.gd" id="3_cl433"]
 
 [resource]
 script = ExtResource("3_cl433")

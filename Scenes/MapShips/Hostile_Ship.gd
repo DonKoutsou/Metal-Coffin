@@ -55,8 +55,7 @@ signal ShipSpawned
 signal ShipWrecked
 signal Alarmed
 
-#var SavedParent : Node
-
+#------------------------------------------
 func SetLOD(lod : int) -> void:
 	currentLOD = lod
 	if (lod < 2):
@@ -64,6 +63,7 @@ func SetLOD(lod : int) -> void:
 	else:
 		ToggleLod(true)
 
+#------------------------------------------
 func ToggleLod(t : bool) -> void:
 	if (Lodded == t):
 		return
@@ -72,7 +72,8 @@ func ToggleLod(t : bool) -> void:
 		WeatherManage.RegisterShip(self)
 	else:
 		WeatherManage.UnregisterShip(self)
-	
+
+#------------------------------------------	
 func  _ready() -> void:
 	BodyShape.connect("area_entered", BodyEnteredBody)
 	BodyShape.connect("area_exited", BodyLeftBody)
@@ -97,9 +98,11 @@ func  _ready() -> void:
 		UpdateAltitude(CurrentLandAltitude)
 		RadarShape.Landed = true
 
+#------------------------------------------
 func _exit_tree() -> void:
 	WeatherManage.UnregisterShip(self)
 
+#------------------------------------------
 func InitialiseShip() -> void:
 	Spawned = true
 	ShipSpawned.emit()
@@ -130,6 +133,7 @@ func InitialiseShip() -> void:
 	RadarShape.UpdateVizRange()
 	#TogglePause(SimulationManager.IsPaused())
 
+#------------------------------------------
 #Update function called by Commander class. Updating only ships that are not lodded
 func _Update(delta: float) -> void:
 	ElintShape.UpdateElint(delta)
@@ -158,10 +162,11 @@ func _Update(delta: float) -> void:
 	else: if (BTree != null):
 		BTree.tick()
 		
-
+#------------------------------------------
 func DoAlarmVisual() -> void:
 	Alarmed.emit()
 
+#------------------------------------------
 func LaunchMissile(Mis : Array[MissileItem], Pos : Vector2, alt : float) -> void:
 	var MissileScene : PackedScene = ResourceLoader.load(Mis[0].MissileFile)
 	var missile = MissileScene.instantiate() as Missile
@@ -181,6 +186,7 @@ func LaunchMissile(Mis : Array[MissileItem], Pos : Vector2, alt : float) -> void
 	
 	Reloading = 2
 
+#------------------------------------------
 func Steer(Rotation : float) -> void:
 	while rotation_degrees > 180:
 		rotation -= 180
@@ -194,6 +200,7 @@ func Steer(Rotation : float) -> void:
 	for g in GetDock().GetDockedShips():
 		g.ForceSteer(rotation)
 
+#------------------------------------------
 func GetFuelRange() -> float:
 	var Weight = Cpt.GetStatFinalValue(STAT_CONST.STATS.WEIGHT)
 	var fuel = Cpt.GetStatCurrentValue(STAT_CONST.STATS.FUEL_TANK)
@@ -217,18 +224,21 @@ func GetFuelRange() -> float:
 	# Calculate average efficiency for the group
 	return total_fuel * effective_efficiency / fleetsize
 
+#------------------------------------------
 func IsFuelFull() -> bool:
 	for g in GetDock().GetDockedShips():
 		if (!g.IsFuelFull()):
 			return false
 	return Cpt.IsResourceFull(STAT_CONST.STATS.FUEL_TANK)
 
+#------------------------------------------
 func NeedsReload() -> bool:
 	for g in GetDock().GetDockedShips():
 		if (g.NeedsReload()):
 			return true
 	return !Cpt.IsResourceFull(STAT_CONST.STATS.MISSILE_SPACE)
 
+#------------------------------------------
 func TogglePause(_t : bool):
 	pass
 	

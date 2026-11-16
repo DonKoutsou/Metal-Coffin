@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://cl03ayn238giq" path="res://Resources/Funds/PlayerWallet.tres" id="3_t244x"]
 [ext_resource type="PackedScene" uid="uid://cdocsye77jsgy" path="res://Scenes/TownShop/RrecruitSHop/Tavern.tscn" id="7_box5h"]
 [ext_resource type="FontFile" uid="uid://deh3dur6dnr3v" path="res://MetalEngineBase/Fonts/DOTMBold.TTF" id="8_2uwot"]
+[ext_resource type="PackedScene" uid="uid://bhcsc4won0txa" path="res://Scenes/TownShop/RrecruitSHop/RecruitShop.tscn" id="8_baphb"]
 [ext_resource type="PackedScene" uid="uid://b3igywymiutks" path="res://Minigames/MissileCommand/MissileCommandMain.tscn" id="8_plrk5"]
 [ext_resource type="Texture2D" uid="uid://d1yk65ppopgv7" path="res://Assets/Items/Fuel.png" id="11_7xkt0"]
 [ext_resource type="Texture2D" uid="uid://c7wkqvg4osdjt" path="res://Assets/UIPiecies/UI_Icons/cardboard-box.png" id="12_0uykb"]
@@ -53,6 +54,7 @@ MerchShopScene = ExtResource("17_vaeb3")
 FuelStorageScene = ExtResource("18_u4st4")
 WorkshopScene = ExtResource("17_t244x")
 TavernScene = ExtResource("7_box5h")
+RecruitShopScene = ExtResource("8_baphb")
 MinigameScene = ExtResource("8_plrk5")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1803057310]
@@ -73,7 +75,7 @@ canvas_item_default_texture_filter = 2
 gui_disable_input = true
 gui_snap_controls_to_pixels = false
 oversampling = false
-size = Vector2i(2112, 1189)
+size = Vector2i(6629, 3729)
 size_2d_override = Vector2i(1280, 720)
 size_2d_override_stretch = true
 render_target_update_mode = 4

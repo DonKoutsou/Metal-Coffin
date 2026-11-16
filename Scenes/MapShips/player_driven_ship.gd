@@ -202,7 +202,7 @@ func Update(delta: float, _unaffectedDelta : float) -> void:
 		var DroneFuelConsumtion = (Acceleration.position.x + droneCorrectionExtra) / droneEfficiency
 		
 		if (StormValue > 0.9):
-			var alt = Altitude / 10000
+			var alt = Altitude / STAT_CONST.MAX_ALT
 			if (alt > 2000):
 				ActionTracker.OnActionCompleted(ActionTracker.Action.STORM_FUEL)
 			var extraConsumption = (DroneFuelConsumtion * 0.3) * alt
@@ -422,8 +422,11 @@ func Damage(amm : float, ShowVisuals : bool = true) -> void:
 			if (damageAmm == 0):
 				shipParts.remove_at(index)
 			else:
-				shipPartToDamage.Damage(damageAmm)
-				shipPartWeights[index] -= damageAmm
+				if (shipPartToDamage.Damage(damageAmm)):
+					shipParts.remove_at(index)
+					Cpt.GetCharacterInventory().RemoveItem(shipPartToDamage)
+				else:
+					shipPartWeights[index] -= damageAmm
 				remainingDamage -= damageAmm
 	
 	OnShipDamaged.emit(amm, ShowVisuals)

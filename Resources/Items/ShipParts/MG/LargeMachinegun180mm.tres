@@ -1,48 +1,41 @@
 [gd_resource type="Resource" script_class="WeaponShipPart" format=3 uid="uid://b38opwgqmdpro"]
 
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_ycg0w"]
-[ext_resource type="Resource" uid="uid://dynb44dpvv7bf" path="res://Resources/Cards/Barrage/Barrage180mm.tres" id="2_ycg0w"]
-[ext_resource type="Resource" uid="uid://b25yneeytw20f" path="res://Resources/Cards/Barrage/DrawRandomOffensive.tres" id="3_f7oqs"]
-[ext_resource type="Resource" uid="uid://bvqg5vwgfx247" path="res://Resources/Cards/Barrage/DrawRandomBarrage180.tres" id="4_ycg0w"]
-[ext_resource type="Resource" uid="uid://ts2dsdg3gbw8" path="res://Resources/Cards/Barrage/EngineShot.tres" id="5_ycg0w"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="6_e766p"]
-[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="7_3u26k"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dynb44dpvv7bf" path="res://Resources/Cards/Barrage/Barrage180mm.tres" id="2"]
+[ext_resource type="Resource" uid="uid://b25yneeytw20f" path="res://Resources/Cards/Barrage/DrawRandomOffensive.tres" id="3"]
+[ext_resource type="Resource" uid="uid://bvqg5vwgfx247" path="res://Resources/Cards/Barrage/DrawRandomBarrage180.tres" id="4"]
+[ext_resource type="Resource" uid="uid://ts2dsdg3gbw8" path="res://Resources/Cards/Barrage/EngineShot.tres" id="5"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="6"]
+[ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="7"]
 
 [sub_resource type="Resource" id="Resource_fmxhr"]
-script = ExtResource("6_e766p")
+script = ExtResource("6")
 UpgradeName = 3
 UpgradeAmmount = 1.5
 CurrentValue = 1.5
 
-[sub_resource type="Resource" id="Resource_ycg0w"]
-script = ExtResource("6_e766p")
-UpgradeName = 16
-UpgradeAmmount = 15.0
-CurrentValue = 15.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
 [sub_resource type="Resource" id="Resource_30lwi"]
-script = ExtResource("6_e766p")
+script = ExtResource("6")
 UpgradeName = 9
 UpgradeAmmount = 12.0
 CurrentValue = 12.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [sub_resource type="Resource" id="Resource_4fjvg"]
-script = ExtResource("6_e766p")
+script = ExtResource("6")
 UpgradeName = 4
 UpgradeAmmount = 30.0
 CurrentValue = 30.0
 
 [resource]
-script = ExtResource("7_3u26k")
+script = ExtResource("7")
 WType = 4
-Upgrades = Array[ExtResource("6_e766p")]([SubResource("Resource_fmxhr"), SubResource("Resource_ycg0w"), SubResource("Resource_30lwi"), SubResource("Resource_4fjvg")])
+Upgrades = Array[ExtResource("6")]([SubResource("Resource_fmxhr"), SubResource("Resource_30lwi"), SubResource("Resource_4fjvg")])
 UpgradeTime = 1000.0
 ItemName = "KPH -06 \"Garpa\" 100mm"
 ItemDesc = "the elite choice for those requiring ultimate firepower in critical scenarios. Featuring cutting-edge targeting and stabilization technology, 'Tempest' supports continuous and dynamic fire, overwhelming even the staunchest defenses with relentless precision and unmatched rate of fire."
 PartType = 4
-CardProviding = Array[ExtResource("1_ycg0w")]([ExtResource("2_ycg0w"), ExtResource("2_ycg0w"), ExtResource("2_ycg0w"), ExtResource("2_ycg0w"), ExtResource("3_f7oqs"), ExtResource("4_ycg0w"), ExtResource("4_ycg0w"), ExtResource("3_f7oqs"), ExtResource("5_ycg0w"), ExtResource("5_ycg0w")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("4"), ExtResource("3"), ExtResource("5"), ExtResource("5")])
 Cost = 70000
 Tier = 2
 CanTransfer = false

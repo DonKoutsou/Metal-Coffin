@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="MerchandiseInfo" format=3 uid="uid://1oh54dj10nam"]
 
-[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://Scenes/TownShop/merchandise_info.gd" id="3_7hok3"]
+[ext_resource type="Script" uid="uid://bpenulp2lk361" path="res://MetalEngineBase/Inventory/Scripts/merchandise_info.gd" id="1_8epa5"]
 
 [resource]
-script = ExtResource("3_7hok3")
+script = ExtResource("1_8epa5")
 It = "res://Resources/Items/ShipParts/ELINT/LargeElint.tres"
+Cost = 8
+MaxAmmPerStage = 1
+DontGenerateBefore = 3

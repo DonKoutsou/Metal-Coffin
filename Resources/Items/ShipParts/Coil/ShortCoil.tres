@@ -7,13 +7,6 @@
 [ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="5"]
 [ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="6"]
 
-[sub_resource type="Resource" id="Resource_j17v7"]
-script = ExtResource("5")
-UpgradeName = 16
-UpgradeAmmount = 8.0
-CurrentValue = 8.0
-metadata/_custom_type_script = "uid://dfaauelrksdv8"
-
 [sub_resource type="Resource" id="Resource_fmxhr"]
 script = ExtResource("5")
 UpgradeName = 3
@@ -29,7 +22,7 @@ CurrentValue = 30.0
 [resource]
 script = ExtResource("6")
 WType = 3
-Upgrades = Array[ExtResource("5")]([SubResource("Resource_j17v7"), SubResource("Resource_fmxhr"), SubResource("Resource_j7mm8")])
+Upgrades = Array[ExtResource("5")]([SubResource("Resource_fmxhr"), SubResource("Resource_j7mm8")])
 UpgradeVersion = ExtResource("4")
 UpgradeTime = 600.0
 disp = 1

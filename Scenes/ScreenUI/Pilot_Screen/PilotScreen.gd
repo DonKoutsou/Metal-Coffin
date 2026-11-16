@@ -172,3 +172,7 @@ func _on_topo_button_toggled(toggledOn: bool) -> void:
 #-----------------------------------------------------------------------------------
 func _on_wind_correction_toggled(t: bool) -> void:
 	uiEventHandler.OnWindCorrectionToggled(t)
+
+
+func _on_d_toggled(toggled_on: bool) -> void:
+	uiEventHandler.OnThreeDToggled(toggled_on)
