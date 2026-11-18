@@ -37,24 +37,45 @@ func _DrawMapLines(SpotLocs : PackedVector2Array) -> void:
 	
 	#If road randomise them a bit to look more organic
 	if (RoadLines):
+		var max_offset = 150.0
+		var max_offset_change = 25.0
+
 		for l in Lines:
 			var Line = l as Array
 			var point1 = Line[0]
 			var point2 = Line[1]
 			Line.remove_at(1)
-			#l.remove_point(1)
-			
+
 			var dir = point1.direction_to(point2)
-			
+			var perpendicular = dir.orthogonal()
+
 			var dist = point1.distance_to(point2)
-			var pointamm = roundi(dist / 20)
-			var offsetperpoint = dist/pointamm
-			for g in pointamm:
-				
-				var offs = (dir * (offsetperpoint * g)) + Vector2(Rand.InstanceRandom.RandFRange(-20, 20) * dir.x, Rand.InstanceRandom.RandFRange(-20, 20) * dir.y)
-				#Mut.lock()
-				Line.append(point1 + offs)
-				#Mut.unlock()
+			var pointamm = maxi(1, roundi(dist / 60.0))
+			var offsetperpoint = dist / pointamm
+
+			var previous_offset = 0.0
+
+			for g in range(1, pointamm):
+				var forward_offset = dir * (offsetperpoint * g)
+
+				# Generate offset relative to previous point
+				var offset_change = Rand.InstanceRandom.RandFRange(
+					-max_offset_change,
+					max_offset_change
+				)
+
+				var current_offset = clampf(
+					previous_offset + offset_change,
+					-max_offset,
+					max_offset
+				)
+
+				var sideways_offset = perpendicular * current_offset
+
+				Line.append(point1 + forward_offset + sideways_offset)
+
+				previous_offset = current_offset
+
 			Line.append(point2)
 		
 		
@@ -65,18 +86,12 @@ func _DrawMapLines(SpotLocs : PackedVector2Array) -> void:
 
 func GenerationFinished() -> void:
 	GenerationThread.wait_to_finish()
+
+	PathsGenerated.emit(Lines)
 	
-	if (RoadLines):
-		pass
-		#for g in Lines:
-			#var l = g as Array[Vector2]
-			#g[0] += (l[0].direction_to(l[l.size() - 1]) * 42)
-			#g[l.size() - 1] += (l[l.size() - 1].direction_to(l[0]) * 42)
-	else:
-		PathsGenerated.emit(Lines)
-		
-	DrawLines()
-	UpdateCameraZoom(ShipCamera.Instance.zoom.x)
+	if (!RoadLines):
+		DrawLines()
+		UpdateCameraZoom(ShipCamera.Instance.zoom.x)
 
 func DrawLines() -> void:
 	for g in get_children():

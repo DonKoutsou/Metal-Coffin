@@ -124,6 +124,8 @@ func AddShip(Ship : Node2D, Friend : bool, notify : bool = false) -> ShipMarker:
 		
 	marker.Init(Ship)
 	
+	DTerain.instance.UIM.AddShip(Ship, Friend, notify)
+	
 	return marker
 
 func AddSpot(Spot : MapSpot, PlayAnim : bool) -> void:
@@ -153,6 +155,7 @@ func RemoveShip(Ship : Node2D) -> void:
 	_ShipMarkers.remove_at(index)
 	Ship.tree_exited.disconnect(RemoveShip.bind(Ship))
 	Ships.remove_at(index)
+	DTerain.instance.UIM.RemoveShip(Ship)
 
 func FixMarkerClipping() -> void:
 	var ShipMarkers = get_tree().get_nodes_in_group("MapShipVizualiser")
@@ -217,8 +220,11 @@ func _process(delta: float) -> void:
 			#else:
 				#Radius = 110 * visibility
 		
-		
+		#if (ShipCamera.IsTriD):
+			#_ShipMarkers[g].Update3D(Ship == ControlledShip, d)
+		#else:
 		_ShipMarkers[g].Update(Ship == ControlledShip, CamPos, d)
+		
 	CircleDr.UpdatePolygons(hulls)
 	FixLabelClipping()
 	FixMarkerClipping()

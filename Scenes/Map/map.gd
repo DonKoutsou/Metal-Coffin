@@ -315,6 +315,8 @@ func _MAP_INPUT(event: InputEvent) -> void:
 	if (GetMapMarkerEditor().visible and GetMapMarkerEditor().IsDrawingText()):
 		return
 	
+	
+	
 	if (CommandLine.Typing):
 		return
 	
@@ -347,6 +349,8 @@ func _MAP_INPUT(event: InputEvent) -> void:
 		_InScreenUI.MousePointer.SwitchMouse(InScreenCursor.MouseMode.NORMAL)
 		#_InScreenUI.MousePosChanged(event.position)
 	else : if (event is InputEventMouseButton):
+		if (ShipCamera.IsTriD):
+			return
 		if (event.button_index == MOUSE_BUTTON_RIGHT and event.pressed):
 			if (GetMapMarkerEditor().visible):
 				GetMapMarkerEditor()._on_drone_button_pressed()
@@ -900,17 +904,33 @@ func GenerateRoads() -> void:
 	Road.Generate(cityloc2)
 	MapLine.Generate(cityloc)
 	
+	Road.PathsGenerated.connect(RoadsGenerated)
 	MapLine.PathsGenerated.connect(GeneratePathsFromLines)
 	#Regiont = Thread.new()
 	#Regiont.start(_DrawBorders.bind(Spots2))
 	
+func RoadsGenerated(Lines : Array):
+	var image = Image.create(
+		2048, 2048, false, Image.FORMAT_RGBA8
+	)
+
+	image.fill(Color.BLACK)
+	
+	for Line in Lines:
+		#DTerain.instance.AddPath(Line)
+		Helper.DrawPathOnImage(image, Line, 0.5, Color.RED)
+	
+	image.generate_mipmaps()
+	var tx : ImageTexture = ImageTexture.create_from_image(image)
+	DTerain.instance.ConfigurePathTexture(tx)
+	image.save_png("res://road_mask.png")
 
 func GeneratePathsFromLines(Lines : Array):
 	GenerationFinished.emit()
 	var time = Time.get_ticks_msec()
 	if (OS.is_debug_build()):
 		print("Connecting neighboring cities based on generated paths")
-		
+	
 	var SpotGroups = ["CAPITAL", "CITY_CENTER"]
 	var Cits : Array
 	for g in SpotGroups:

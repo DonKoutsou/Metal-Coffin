@@ -22,7 +22,7 @@ static var ZoomSwitchStage = 0.8
 
 static var Instance : ShipCamera
 static var WorldBounds : Vector2
-
+static var IsTriD : bool
 #signal ZoomChanged(NewVal : float)
 #signal PositionChanged(NewVal : Vector2)
 
@@ -37,6 +37,7 @@ func Toggle3DView(t : bool) -> void:
 	TwoDView.visible = !t
 	ThreeDView.visible = t
 	Ingame_UIManager.Instance.Glitch()
+	IsTriD = t
 #----------------------------------------------------
 func _ready() -> void:
 	Instance = self

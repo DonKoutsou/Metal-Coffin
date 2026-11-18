@@ -1,0 +1,16 @@
+[gd_resource type="ORMMaterial3D" format=3 uid="uid://de3m4xynf88wi"]
+
+[ext_resource type="Texture2D" uid="uid://dec41v4a5454m" path="res://Assets/Compass/Compass_Low_Compass_BaseColor.png" id="1_sull0"]
+[ext_resource type="Texture2D" uid="uid://cpc8nnpjlk8lg" path="res://Assets/Compass/Compass_Low_Compass_Normal.png" id="2_f61v4"]
+[ext_resource type="Texture2D" uid="uid://7p1gy623htsj" path="res://Assets/Compass/Compass_Low_Compass_OcclusionRoughnessMetallic.png" id="3_gmos7"]
+
+[resource]
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_sull0")
+orm_texture = ExtResource("3_gmos7")
+normal_enabled = true
+normal_texture = ExtResource("2_f61v4")
+use_z_clip_scale = true
+z_clip_scale = 0.01
+use_fov_override = true
+fov_override = 40.0

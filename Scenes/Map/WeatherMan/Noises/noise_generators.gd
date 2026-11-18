@@ -12,6 +12,7 @@ extends TextureRect
 @export var TopographyVisualNoise2 : NoiseTexture2D
 @export var TopographyDataNoise : NoiseTexture2D
 @export var TopoDataNoiseSize : int = 256
+@export var TopoDataNoiseTerainSize : int = 256
 @export_tool_button("Generate Topology Texture") var TopologyRegenAction = GenerateTopologyTexture
 @export_group("Weather")
 @export var WeatherDataNoise : NoiseTexture2D
@@ -53,6 +54,8 @@ func GenerateTopologyTexture() -> void:
 	TopoVisual2.save_png("res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual2.png")
 	
 	var TopoData = TopographyDataNoise.get_image()
+	TopoData.resize(TopoDataNoiseTerainSize, TopoDataNoiseTerainSize ,Image.INTERPOLATE_NEAREST)
+	TopoData.save_png("res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual_Data.png")
 	TopoData.resize(TopoDataNoiseSize, TopoDataNoiseSize ,Image.INTERPOLATE_NEAREST)
 	#TopoData.clear_mipmaps()
 	#TopoData.convert(Image.FORMAT_RGBA8)

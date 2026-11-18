@@ -39,6 +39,7 @@ var Fuel_Range : float
 
 var CurrentShip : Node2D
 var SavedPosition : Vector2
+var isTriD : bool = false
 
 signal ShipSelected
 signal ShipTargetSelected(Marker : ShipMarker)
@@ -122,61 +123,110 @@ func VisualCountountStarted(Value : float) -> void:
 	VisualContactCountdown.size.x = Value * 4
 
 func _draw() -> void:
+	if (!visible ):
+		return
 	#var f = load("res://Fonts/Bank Gothic Light Regular.otf")
 	
 	var distancetotravel : float = 0.0
 	
 	var fontsize = 15.0 / CurrentZoom
 	var f = load("res://MetalEngineBase/Fonts/Bank Gothic Light Regular.otf")
-	var LinesToDraw : Array[Array]
+	#var LinesToDraw : Array[Array]
 	if (TargetShip != null):
-		var origin = to_local(CurrentShip.global_position)
-		var topos = to_local(TargetShipPos)
-		
-		var disttopos = origin.distance_to(topos)
-		distancetotravel += disttopos
-		LinesToDraw.append([origin, topos])
-		
-		var Col = Color(1,1,1)
-		
-		if (distancetotravel > Fuel_Range):
-			Col = (Color(1,0,0))
+		if (ShipCamera.IsTriD):
+			var triDTarget = Vector3(TargetShipPos.x + 450, 0, TargetShipPos.y + 450) / 4.5 + Vector3(900, (TargetShip.Altitude / 8000.0)  * 100.0, 900)
+			var disttopos = CurrentShip.global_position.distance_to(TargetShipPos)
+			distancetotravel += disttopos
+			var origin = Vector2.ZERO
+			var topos = to_local(DTerain.Get3DCam().unproject_position(triDTarget))
+			#LinesToDraw.append([origin, topos])
 			
-		draw_dashed_line(origin, topos, Col, 1 / CurrentZoom, 10 / CurrentZoom)
-		
-		#var TimeToDest = Helper.FromMinutesToStringShort((disttopos / CurrentShip.GetAffectedSpeed()* 60))
-		#var string = "{0} km\n{1}".format([roundi(disttopos), TimeToDest])
-		#var pos = origin + (origin.direction_to(topos) * (disttopos / 2.0)) - Vector2((TimeToDest.length() / CurrentZoom * 5.0), 0)
-		##pos.x -= string.length() / 2 * fontsize
-		#
-		#draw_multiline_string(f, pos, string, HORIZONTAL_ALIGNMENT_CENTER, -1, fontsize, -1, Col)
+			var Col = Color(1,1,1)
+			
+			if (distancetotravel > Fuel_Range):
+				Col = (Color(1,0,0))
+				
+			draw_dashed_line(origin, topos, Col, 1, 10)
+		else:
+			var origin = Vector2.ZERO
+			var topos = to_local(TargetShipPos)
+			
+			var disttopos = origin.distance_to(topos)
+			distancetotravel += disttopos
+			#LinesToDraw.append([origin, topos])
+			
+			var Col = Color(1,1,1)
+			
+			if (distancetotravel > Fuel_Range):
+				Col = (Color(1,0,0))
+				
+			draw_dashed_line(origin, topos, Col, 1 / CurrentZoom, 10 / CurrentZoom)
+			
+			#var TimeToDest = Helper.FromMinutesToStringShort((disttopos / CurrentShip.GetAffectedSpeed()* 60))
+			#var string = "{0} km\n{1}".format([roundi(disttopos), TimeToDest])
+			#var pos = origin + (origin.direction_to(topos) * (disttopos / 2.0)) - Vector2((TimeToDest.length() / CurrentZoom * 5.0), 0)
+			##pos.x -= string.length() / 2 * fontsize
+			#
+			#draw_multiline_string(f, pos, string, HORIZONTAL_ALIGNMENT_CENTER, -1, fontsize, -1, Col)
 
 	for g in TargetLocations.size():
-		var origin = to_local(CurrentShip.global_position)
-		var LineOrigin = Vector2.ZERO
-		var topos = to_local(TargetLocations[g])
-		if (g > 0):
-			origin = to_local(TargetLocations[g - 1])
-			LineOrigin = to_local(TargetLocations[g - 1])
-		
-		var disttopos = origin.distance_to(topos)
-		distancetotravel += disttopos
-		LinesToDraw.append([origin, topos])
-		
-		var Col = Color(1,1,1)
-		
-		if (distancetotravel > Fuel_Range):
-			Col = (Color(1,0,0))
-		
-		draw_dashed_line(LineOrigin, topos, Col, 1 / CurrentZoom, 10 / CurrentZoom)
-		
-		#var TimeToDest = Helper.FromMinutesToStringShort((disttopos / CurrentShip.GetAffectedSpeed()* 60))
-		#var pos = origin + (origin.direction_to(topos) * (disttopos / 2.0))
-		#var string = "{0} km\n{1}".format([roundi(disttopos), TimeToDest])
-		#var pos = origin + (origin.direction_to(topos) * (disttopos / 2.0)) - Vector2((TimeToDest.length() / CurrentZoom * 3.0), 0)
-		#pos.x -= string.length() / 2 * fontsize
-		
-		#draw_multiline_string(f, pos, string, HORIZONTAL_ALIGNMENT_CENTER, -1, fontsize, -1, Col)
+		if (ShipCamera.IsTriD):
+			#var triDOrigin = Vector2.ZERO
+			var triDTarget = Vector3(TargetLocations[g].x + 450, 0, TargetLocations[g].y + 450) / 4.5 + Vector3(900, (TopographyMap.GetAltitudeAtGlobalPosition(TargetLocations[g]) / 8000.0)  * 100.0, 900)
+			var LineOrigin = Vector2.ZERO
+			var disttopos
+			if (g > 0):
+				#triDOrigin = Vector3(CurrentShip.global_position.x + 450, 0, CurrentShip.global_position.y + 450) / 4.5 + Vector3(900, ((CurrentShip.Altitude) / 8000.0)  * 100.0, 900)
+				LineOrigin = DTerain.Get3DCam().unproject_position(Vector3(TargetLocations[g - 1].x + 450, 0, TargetLocations[g - 1].y + 450) / 4.5 + Vector3(900, 0, 900))
+				LineOrigin = to_local(LineOrigin)
+				disttopos = TargetLocations[g].distance_to(TargetLocations[g - 1])
+			else:
+				disttopos = CurrentShip.global_position.distance_to(TargetLocations[g])
+				#triDOrigin = Vector3(CurrentShip.global_position.x + 450, 0, CurrentShip.global_position.y + 450) / 4.5 + Vector3(900, ((CurrentShip.Altitude) / 8000.0)  * 100.0, 900)
+
+			var topos
+			#var origin = to_local(DTerain.Get3DCam().unproject_position(triDOrigin))
+			if (DTerain.Get3DCam().is_position_behind(triDTarget)):
+				topos = Vector2.ZERO
+			else:
+				topos = to_local(DTerain.Get3DCam().unproject_position(triDTarget))
+
+			distancetotravel += disttopos
+			#LinesToDraw.append([origin, topos])
+			
+			var Col = Color(1,1,1)
+			
+			if (distancetotravel > Fuel_Range):
+				Col = (Color(1,0,0))
+			
+			draw_dashed_line(LineOrigin, topos, Col, 1, 10)
+			
+		else:
+			var origin = Vector2.ZERO
+			var LineOrigin = Vector2.ZERO
+			var topos = to_local(TargetLocations[g])
+			if (g > 0):
+				origin = to_local(TargetLocations[g - 1])
+				LineOrigin = to_local(TargetLocations[g - 1])
+			
+			var disttopos = origin.distance_to(topos)
+			distancetotravel += disttopos
+			#LinesToDraw.append([origin, topos])
+			
+			var Col = Color(1,1,1)
+			
+			if (distancetotravel > Fuel_Range):
+				Col = (Color(1,0,0))
+			
+			draw_dashed_line(LineOrigin, topos, Col, 1 / CurrentZoom, 10 / CurrentZoom)
+			
+			#var TimeToDest = Helper.FromMinutesToStringShort((disttopos / CurrentShip.GetAffectedSpeed()* 60))
+			#var pos = origin + (origin.direction_to(topos) * (disttopos / 2.0))
+			#var string = "{0} km\n{1}".format([roundi(disttopos), TimeToDest])
+			#var pos = origin + (origin.direction_to(topos) * (disttopos / 2.0)) - Vector2((TimeToDest.length() / CurrentZoom * 3.0), 0)
+			#pos.x -= string.length() / 2 * fontsize
+			
+			#draw_multiline_string(f, pos, string, HORIZONTAL_ALIGNMENT_CENTER, -1, fontsize, -1, Col)
 	
 	var canreach = distancetotravel < Fuel_Range
 	if (TargetLocations.size() == 0):
@@ -193,7 +243,7 @@ func _draw() -> void:
 
 func Update(IsControlled : bool, CamPos : Vector2, delta : float) -> void:
 	queue_redraw()
-	
+
 	AltitudeChangeCooldown = max(0, AltitudeChangeCooldown - delta)
 	if (AltitudeChangeCooldown == 0 and LandingNotif != null):
 		LandingNotif.queue_free()
@@ -300,6 +350,148 @@ func Update(IsControlled : bool, CamPos : Vector2, delta : float) -> void:
 		if (CurrentShip.Friendly or CurrentShip.VisibleBy.size() > 0):
 			RadarRange.rotation = CurrentShip.rotation
 			global_position = CurrentShip.global_position
+			SavedPosition = global_position
+			if (LandingNotif != null):
+				#OnLandingStarted()
+				UpdateAltitude(CurrentShip.Altitude)
+			visible = true
+			ClearTime()
+			UpdateTrajectory(CurrentShip.global_rotation)
+			UpdateSpeed(CurrentShip.GetAffectedSpeed())
+			ClearTime()
+			SetTime()
+		else :
+			modulate.a = 0.5
+			var timepast = Clock.GetHoursSince(TimeLastSeen)
+			if (timepast > 2):
+				RemoveSelf.emit()
+			else:
+				UpdateTime(timepast)
+				global_position = SavedPosition
+	
+	
+	UpdateTexts()
+
+func Update3D(IsControlled : bool, delta : float) -> void:
+	queue_redraw()
+	
+	AltitudeChangeCooldown = max(0, AltitudeChangeCooldown - delta)
+	if (AltitudeChangeCooldown == 0 and LandingNotif != null):
+		LandingNotif.queue_free()
+	
+	var triD = Vector3(CurrentShip.global_position.x + 450, 0, CurrentShip.global_position.y + 450) / 4.5 + Vector3(900, ((CurrentShip.Altitude) / 8000.0)  * 100.0, 900)
+	if (CurrentShip is MapShip):	
+		if (!CurrentShip.Friendly()):
+			if (CurrentShip.Docked or DTerain.Get3DCam().is_position_behind(triD)):
+				visible = false
+				return
+			else:
+				visible = true
+			ToggleShipDetails(!CurrentShip.Docked)
+			ToggleVisualContactProgress(CurrentShip.RadarShape.VisualContactCountdown < 20)
+			if (CurrentShip.RadarShape.VisualContactCountdown < 20):
+				UpdateVisualContactProgress(CurrentShip.RadarShape.VisualContactCountdown)
+			#if (EnemyDebug):
+				#global_position = ship.GetShipParalaxPosition(CamPos, Zoom)
+				#UpdateSpeed(ship.GetShipSpeed())
+				#
+				#Marker.ClearTime()
+				#var fuelstats
+				#if (ship.Docked):
+					#fuelstats = ship.Command.GetFuelStats()
+				#else:
+					#fuelstats = ship.GetFuelStats()
+				#Marker.UpdateDroneFuel(roundi(fuelstats["CurrentFuel"]), fuelstats["MaxFuel"])
+				#Marker.UpdateTrajectory(ship.global_rotation)
+			#else:
+			ClearFuel()
+			modulate.a = 1
+			if (CurrentShip.Destroyed):
+				SetMarkerDetails("Ship Debris", "" ,0)
+				global_position = SavedPosition
+			else: if (CurrentShip.VisibleBy.size() > 0 or Helper.ENEMY_DEBUG):
+				#if (ship.StormValue > 0.9):
+					#var newpos = ship.GetShipParalaxPosition(CamPos, CurrentZoom)
+					#newpos += Vector2(randf_range(20, -20), randf_range(20, -20))
+					#global_position = newpos
+					#UpdateTrajectory(randf_range(PI * 2, PI * -2))
+				#else:
+				if (Helper.ENEMY_DEBUG):
+					OnCaptainNameChanged(CurrentShip.ShipName + " LOD : {0}".format([CurrentShip.currentLOD]))
+				
+				global_position = DTerain.Get3DCam().unproject_position(triD)
+				SavedPosition = global_position
+				if (Helper.ENEMY_DEBUG):
+					if (LandingNotif != null):
+						UpdateAltitude(CurrentShip.Altitude)
+				
+				if (CurrentShip.ExposedValue > 4 or Helper.ENEMY_DEBUG):
+					UpdateSpeed(CurrentShip.GetShipSpeed())
+				else:
+					SetSpeedUnknown()
+					
+				if (CurrentShip.ExposedValue > 2 or Helper.ENEMY_DEBUG):
+					UpdateTrajectory(CurrentShip.global_rotation)
+				else:
+					HideTrajectory()
+					
+				ClearTime()
+				SetTime()
+			else :
+				modulate.a = 0.5
+				var timepast = Clock.GetHoursSince(TimeLastSeen)
+				if (timepast > 24):
+					RemoveSelf.emit()
+				else:
+					UpdateTime(timepast)
+					global_position = SavedPosition
+		else:
+			var isControlled = ShipContoller.GetInstance().ControlledShip == CurrentShip
+			if (CurrentShip.Docked or (DTerain.Get3DCam().is_position_behind(triD) and !isControlled)):
+				visible = false
+				return
+			else:
+				visible = true
+			
+			
+			
+			TargetLocations = CurrentShip.TargetLocations
+			TargetShip = CurrentShip.TargetShip
+			TargetShipPos = CurrentShip.TargetShipPos
+			Fuel_Range = CurrentShip.GetFuelRange()
+			
+			if (isControlled):
+				position = Vector2(get_viewport_rect().size.x / 2.0, get_viewport_rect().size.y + 80)
+			else:
+				global_position = DTerain.Get3DCam().unproject_position(triD)
+				var dir = triD + Vector3(CurrentShip.LastRecordedOffset.x, (CurrentShip.TargetAltitude - CurrentShip.Altitude) * 0.00001, CurrentShip.LastRecordedOffset.y)
+				if (!DTerain.Get3DCam().is_position_behind(dir)):
+					var dirLoc = DTerain.Get3DCam().unproject_position(dir)
+					UpdateTrajectory(global_position.direction_to(dirLoc).angle())
+			SavedPosition = global_position
+			
+				
+			ToggleShipDetails(IsControlled)
+			#if (!ShipContoller.AutoCorrectWind):
+			UpdateSpeed(CurrentShip.GetShipSpeed())
+			#else:
+				#UpdateSpeed(CurrentShip.GetShipSpeed())
+			
+			#if (CurrentShip.Landing or CurrentShip.TakingOff or CurrentShip.MatchingAltitude):
+				#TODO find proper fix
+			if (LandingNotif != null):
+				#OnLandingStarted()
+				UpdateAltitude(CurrentShip.Altitude)
+			
+			#if (!IsControlled):
+				#return
+			var fuelstats = CurrentShip.GetFuelStats()
+			UpdateDroneFuel(roundi(fuelstats["CurrentFuel"]), fuelstats["MaxFuel"])
+
+	else : if (CurrentShip is Missile):
+		if (CurrentShip.Friendly or CurrentShip.VisibleBy.size() > 0):
+			RadarRange.rotation = CurrentShip.rotation
+			global_position = DTerain.Get3DCam().unproject_position(triD)
 			SavedPosition = global_position
 			if (LandingNotif != null):
 				#OnLandingStarted()
@@ -443,6 +635,8 @@ func SetMarkerDetails(ShipName : String, ShipCasllSign : String, ShipSpeed : flo
 	
 func UpdateCameraZoom(NewZoom : float) -> void:
 	#scale = Vector2(1.0,1.0) / NewZoom
+	if (isTriD):
+		return
 	DetailPanel.scale = Vector2(1.0,1.0) / NewZoom
 	ShipIcon.scale = (Vector2(0.7,0.7) / NewZoom)
 	#$ShipSymbol.scale = Vector2(1,1) / camera.zoom
@@ -452,9 +646,15 @@ func UpdateCameraZoom(NewZoom : float) -> void:
 	queue_redraw()
 
 func UpdateLine(Zoom : float)-> void:
+	var scaleBefor = scale
+	scale = Vector2(1.0,1.0)
 	var locp = get_closest_point_on_rect(ShipDetailLabel.get_global_rect(), DetailPanel.global_position)
 	Line.set_point_position(1, locp - Line.global_position)
-	Line.set_point_position(0, global_position.direction_to(locp) * 20 / (Zoom))
+	if (isTriD):
+		Line.set_point_position(0, global_position.direction_to(locp) * 20)
+	else:
+		Line.set_point_position(0, global_position.direction_to(locp) * 20 / (Zoom))
+	scale = scaleBefor
 	
 func UpdateAltitude(Alt : float):
 	LandingNotif.SetText("ALT : " + var_to_str(roundi(Alt)))
@@ -477,7 +677,10 @@ func UpdateSignRotation() -> void:
 	$Control/PanelContainer.rotation -= 0.01
 	var locp = get_closest_point_on_rect(ShipDetailLabel.get_global_rect(), DetailPanel.global_position)
 	Line.set_point_position(1, locp - Line.global_position)
-	Line.set_point_position(0, global_position.direction_to(locp) * 30 / (CurrentZoom))
+	if (isTriD):
+		Line.set_point_position(0, global_position.direction_to(locp) * 30)
+	else:
+		Line.set_point_position(0, global_position.direction_to(locp) * 30 / (CurrentZoom))
 
 func OnHostileShipDestroyed() -> void:
 	modulate = Color(1,1,1)

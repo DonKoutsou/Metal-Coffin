@@ -59,6 +59,10 @@ func _ready() -> void:
 	if (SpotType.VisibleOnStart):
 		OnSpotSeen(false)
 
+	call_deferred("Register")
+
+func Register() -> void:
+	DTerain.instance.AddTown(global_position, SpotName, Population)
 #---------------------------------------------------------
 func Update(delta: float) -> void:
 	if (EnemyCity and !AlarmRaised and VisitingShips.size() > 0):

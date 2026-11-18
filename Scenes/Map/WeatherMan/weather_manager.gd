@@ -150,6 +150,8 @@ static func StormValueInPosition(pos : Vector2) -> float:
 	return value
 
 static func GetLightAmm() -> float:
+	if (!LighAmm):
+		return 1
 	var t = Clock.GetHours()
 	return LighAmm.sample(t)
 

@@ -26,6 +26,7 @@ TopographyVisualNoise = ExtResource("4_3xvvx")
 TopoVisualNoiseSize = 2048
 TopographyVisualNoise2 = ExtResource("6_5761p")
 TopographyDataNoise = ExtResource("5_xqntd")
+TopoDataNoiseTerainSize = 1024
 WeatherDataNoise = ExtResource("6_0m7in")
 WeatherDataNoiseSize = 256
 WeatherVisualNoise = ExtResource("7_duapv")

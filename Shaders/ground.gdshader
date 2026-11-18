@@ -7,6 +7,8 @@ uniform sampler2D GroundTexture2: repeat_enable, filter_linear_mipmap;
 uniform sampler2D GroundTexture3: repeat_enable, filter_linear_mipmap;
 uniform sampler2D GroundTexture4: repeat_enable, filter_linear_mipmap;
 
+uniform sampler2D pathMap : repeat_enable, filter_linear_mipmap;
+
 uniform sampler2D ground_dip: repeat_enable, filter_linear_mipmap;
 
 // Noise texture
@@ -20,6 +22,7 @@ uniform sampler2D GroundNormal4Texture: hint_normal, filter_linear_mipmap, repea
 uniform float NormalD = 1.0;
 uniform float Light = 1.0;
 uniform float LOD = 10.0;
+uniform float Path_LOD = 10.0;
 // Custom offset for camera movement
 uniform vec2 offset;
 uniform vec2 Scale1;
@@ -62,11 +65,14 @@ void fragment() {
 	//texNormal1.b = clamp(texNormal1.b + patternNoise, 0, 1);
 	//texNormal2.b = clamp(texNormal2.b + patternNoise, 0, 1);
 	// Blend colors based on sampled noise
-	vec4 fincol = mix(texColor1, texColor2, min(1,ground_dip_mask.r + patternNoise.g));
+	vec4 p = textureLod(pathMap, uvnoise, Path_LOD);
+	float path = min(1.0, p.r + p.g);
+	
+	vec4 fincol = mix(texColor1, texColor2, min(1,ground_dip_mask.r + patternNoise.g + path));
 	fincol = mix(fincol, texColor3, patternNoise.b);
 	fincol = mix(fincol, texColor4, patternNoise.r);
 	
-	vec3 finNorm = mix(texNormal1, texNormal2, patternNoise.g);
+	vec3 finNorm = mix(texNormal1, texNormal2, patternNoise.g + path);
 	finNorm = mix(finNorm, texNormal3, patternNoise.b);
 	
 	COLOR.rgb = fincol.rgb;

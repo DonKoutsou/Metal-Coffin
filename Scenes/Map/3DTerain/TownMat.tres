@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d00ekp45r8bx1"]
+
+[ext_resource type="Shader" uid="uid://6p3ltlqga14h" path="res://Scenes/Map/3DTerain/TriDTown.gdshader" id="1_wam34"]
+[ext_resource type="Texture2D" uid="uid://88h3cailwhnn" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual_Data.png" id="2_wam34"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wam34")
+shader_parameter/NoiseScale = 0.125
+shader_parameter/heightMap = ExtResource("2_wam34")
+shader_parameter/H = Vector2(100, 1)
+shader_parameter/Blend = 1.575
+shader_parameter/BlendOffset = -0.19
+shader_parameter/startingLOD = 20.0
+shader_parameter/LOD = 0.105
+shader_parameter/TXScale = 100.0
+shader_parameter/TerainScale = 25.0
+shader_parameter/maskLOD = 0.025
+shader_parameter/BlendLod = 10.0
+shader_parameter/blend_width = 0.25
+shader_parameter/blend_strength = 1.0

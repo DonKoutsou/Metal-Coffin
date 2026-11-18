@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://ctrfrfcoujnb4"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_1vivr"]
-top_radius = 1.0268555
-bottom_radius = 1.0268555
-height = 3.7163086
+[ext_resource type="Script" uid="uid://cx4se701rbsnc" path="res://Scenes/Map/3DTerain/tri_d_town.gd" id="1_5kpx4"]
+[ext_resource type="ArrayMesh" uid="uid://cteiwnynxi2ya" path="res://Scenes/Map/3DTerain/Town.tres" id="2_s85u5"]
+[ext_resource type="Material" uid="uid://d00ekp45r8bx1" path="res://Scenes/Map/3DTerain/TownMat.tres" id="3_s85u5"]
+[ext_resource type="Material" uid="uid://dckopht84ga26" path="res://Scenes/Map/3DTerain/Town_SandMat.tres" id="4_7g1it"]
 
 [node name="TriDTown" type="Node3D" unique_id=1817730181]
+script = ExtResource("1_5kpx4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=977585964]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8581543, 0)
-mesh = SubResource("CylinderMesh_1vivr")
+cast_shadow = 0
+extra_cull_margin = 100.0
+mesh = ExtResource("2_s85u5")
+surface_material_override/0 = ExtResource("3_s85u5")
+surface_material_override/1 = ExtResource("4_7g1it")
