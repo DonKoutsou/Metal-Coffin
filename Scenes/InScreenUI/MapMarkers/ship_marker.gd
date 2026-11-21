@@ -133,7 +133,7 @@ func _draw() -> void:
 	var f = load("res://MetalEngineBase/Fonts/Bank Gothic Light Regular.otf")
 	#var LinesToDraw : Array[Array]
 	if (TargetShip != null):
-		if (ShipCamera.IsTriD):
+		if (Map.IsTriD):
 			var triDTarget = Vector3(TargetShipPos.x + 450, 0, TargetShipPos.y + 450) / 4.5 + Vector3(900, (TargetShip.Altitude / 8000.0)  * 100.0, 900)
 			var disttopos = CurrentShip.global_position.distance_to(TargetShipPos)
 			distancetotravel += disttopos
@@ -170,14 +170,15 @@ func _draw() -> void:
 			#draw_multiline_string(f, pos, string, HORIZONTAL_ALIGNMENT_CENTER, -1, fontsize, -1, Col)
 
 	for g in TargetLocations.size():
-		if (ShipCamera.IsTriD):
+		if (Map.IsTriD):
 			#var triDOrigin = Vector2.ZERO
 			var triDTarget = Vector3(TargetLocations[g].x + 450, 0, TargetLocations[g].y + 450) / 4.5 + Vector3(900, (TopographyMap.GetAltitudeAtGlobalPosition(TargetLocations[g]) / 8000.0)  * 100.0, 900)
 			var LineOrigin = Vector2.ZERO
 			var disttopos
 			if (g > 0):
 				#triDOrigin = Vector3(CurrentShip.global_position.x + 450, 0, CurrentShip.global_position.y + 450) / 4.5 + Vector3(900, ((CurrentShip.Altitude) / 8000.0)  * 100.0, 900)
-				LineOrigin = DTerain.Get3DCam().unproject_position(Vector3(TargetLocations[g - 1].x + 450, 0, TargetLocations[g - 1].y + 450) / 4.5 + Vector3(900, 0, 900))
+				var originAlt = (TopographyMap.GetAltitudeAtGlobalPosition(TargetLocations[g - 1]) / 8000.0)  * 100.0
+				LineOrigin = DTerain.Get3DCam().unproject_position(Vector3(TargetLocations[g - 1].x + 450, 0, TargetLocations[g - 1].y + 450) / 4.5 + Vector3(900, originAlt, 900))
 				LineOrigin = to_local(LineOrigin)
 				disttopos = TargetLocations[g].distance_to(TargetLocations[g - 1])
 			else:
@@ -380,7 +381,7 @@ func Update3D(IsControlled : bool, delta : float) -> void:
 		LandingNotif.queue_free()
 	
 	var triD = Vector3(CurrentShip.global_position.x + 450, 0, CurrentShip.global_position.y + 450) / 4.5 + Vector3(900, ((CurrentShip.Altitude) / 8000.0)  * 100.0, 900)
-	if (CurrentShip is MapShip):	
+	if (CurrentShip is MapShip):
 		if (!CurrentShip.Friendly()):
 			if (CurrentShip.Docked or DTerain.Get3DCam().is_position_behind(triD)):
 				visible = false
@@ -444,7 +445,8 @@ func Update3D(IsControlled : bool, delta : float) -> void:
 					RemoveSelf.emit()
 				else:
 					UpdateTime(timepast)
-					global_position = SavedPosition
+					var lastSeenTriD = Vector3(CurrentShip.LastSeenPos.x + 450, 0, CurrentShip.LastSeenPos.z + 450) / 4.5 + Vector3(900, ((CurrentShip.LastSeenPos.y) / 8000.0)  * 100.0, 900)
+					global_position = DTerain.Get3DCam().unproject_position(lastSeenTriD)
 		else:
 			var isControlled = ShipContoller.GetInstance().ControlledShip == CurrentShip
 			if (CurrentShip.Docked or (DTerain.Get3DCam().is_position_behind(triD) and !isControlled)):
@@ -534,6 +536,7 @@ func PlayHostileShipNotif(text : String) -> void:
 	if (is_instance_valid(hostileNotif)):
 		return
 	hostileNotif = NotificationScene.instantiate() as ShipMarkerNotif
+	hostileNotif.IsTriD = isTriD
 	hostileNotif.SetText(text)
 	RadioSpeaker.AddSoundToQueue(RadioSpeaker.RadioSound.RADAR_DETECTED)
 	add_child(hostileNotif)
@@ -545,6 +548,7 @@ func PlayCounterWindNotif(windAmm : float) -> void:
 	if (actualWind < 30):
 		return
 	windNotif = NotificationScene.instantiate() as ShipMarkerNotif
+	windNotif.IsTriD = isTriD
 	var text : String = "Cross Wind"
 	if (actualWind > 80):
 		text = "Strong Cross Wind"
@@ -576,6 +580,7 @@ func ToggleShowRefuel(Stats : String, t : bool, timel : float = 0):
 		return
 	if (t):
 		ResuplyNotif = ResuplyNotificationScene.instantiate() as ResuplyNotification
+		ResuplyNotif.IsTriD = isTriD
 		ResuplyNotif.ToggleStat(Stats, t, timel)
 		#connect("ShipDeparted", ResuplyNotif.OnShipDeparted)
 		add_child(ResuplyNotif)
@@ -591,6 +596,7 @@ func ToggleShowElint( t : bool, ElingLevel : int, ElintDirection : float):
 			return
 	if (t):
 		ElintNotif = NotificationScene.instantiate() as ShipMarkerNotif
+		ElintNotif.IsTriD = isTriD
 		ElintNotif.SetText("ELINT : {0} \nDirection : {1}".format([var_to_str(ElingLevel), Helper.AngleToDirection(ElintDirection)]))
 		ElintNotif.Blink = true
 		ElintNotif.Fast = true
@@ -607,6 +613,7 @@ func AltitudeChanged(_NewAlt : float) -> void:
 	if (is_instance_valid(LandingNotif)):
 		return
 	LandingNotif = NotificationScene.instantiate() as ShipMarkerNotif
+	LandingNotif.IsTriD = isTriD
 	LandingNotif.Blink = false
 	add_child(LandingNotif)
 
@@ -635,12 +642,13 @@ func SetMarkerDetails(ShipName : String, ShipCasllSign : String, ShipSpeed : flo
 	
 func UpdateCameraZoom(NewZoom : float) -> void:
 	#scale = Vector2(1.0,1.0) / NewZoom
+	UpdateLine(NewZoom)
 	if (isTriD):
 		return
 	DetailPanel.scale = Vector2(1.0,1.0) / NewZoom
 	ShipIcon.scale = (Vector2(0.7,0.7) / NewZoom)
 	#$ShipSymbol.scale = Vector2(1,1) / camera.zoom
-	UpdateLine(NewZoom)
+	
 	Line.width =  1.5 / NewZoom
 	CurrentZoom = NewZoom
 	queue_redraw()

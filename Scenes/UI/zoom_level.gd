@@ -10,12 +10,18 @@ const NUMBER_OFFSET : int = 10
 var TEXT_COLOR : Color = Color(100, 0.764, 0.081)
 
 var CurrentZoom : float = 0.5
+var triDZoom : float = 1.0
 var Working : bool = true
 
 
 func UpdateCameraZoom(NewZoom : float) -> void:
 	if (Working):
 		CurrentZoom = NewZoom
+		queue_redraw()
+
+func UpdateTriDCameraZoom(NewZoom : float) -> void:
+	if (Working):
+		triDZoom = NewZoom
 		queue_redraw()
 
 func Toggle(t) -> void:
@@ -26,13 +32,23 @@ func zoom_to_ui(zoom_value: float) -> float:
 	var t = (log(zoom_value / ShipCamera.MinZoom) / log(ShipCamera.MaxZoom / ShipCamera.MinZoom))
 	return lerp(ShipCamera.MinZoom, ShipCamera.MaxZoom, t)
 
+func TriD_zoom_to_ui(zoom_value : float) -> float:
+	var t = (log(zoom_value / 10.0) / log(75.0 / 10.0))
+	return lerp(10, 75, t)
+
 func _draw() -> void:
 	TEXT_COLOR = ColorManager.GetCurrentColor()
 	#Size of UI element
 	var ContainerSize = size.y
-
+	var Z
 	#Normalised value of current zoom
-	var Z = Helper.normalize_value(zoom_to_ui(CurrentZoom), ShipCamera.MinZoom, ShipCamera.MaxZoom)
+	if (Map.IsTriD):
+		var z = TriD_zoom_to_ui(DTerain.instance.zoom)
+		
+		Z = Helper.normalize_value(z, 10, 75)
+	else:
+		var z = zoom_to_ui(CurrentZoom)
+		Z = Helper.normalize_value(z, ShipCamera.MinZoom, ShipCamera.MaxZoom)
 
 	#Text sting
 	var T = "{0}".format([snapped(Z * MaxStep, 0.1)])

@@ -15,8 +15,8 @@ class_name DTerain
 @export var camPivot : Node3D
 @export var windRotationPivot : Node3D
 @export var UIM : TriDUiMan
-
-@export var mats : Array[ShaderMaterial]
+@export var TopoColor : Color
+@export var ControllerEvH : ShipControllerEventHandler
 
 static var instance : DTerain
 
@@ -30,15 +30,80 @@ var shipRot : float
 var paths : Array[Array]
 var spawnedPaths : Dictionary[Array, MapRoad]
 var pathlabels : Array[Label]
+var isTopo : bool
+
+var terainSize = Vector2(1800, 1800)
+var terainRes = Vector2(1000,1000)
+
+var zoom : float = 45
 
 func _ready() -> void:
 	instance = self
+	SimulationManager.GetInstance().SpeedChanged.connect(SimulationSpeedChanged)
+	UpdateZoom(0)
 
 static func Get3DCam() -> Camera3D:
 	return instance.cam
 
+func SetTerainSize(newSize : Vector2) -> void:
+	terainSize = newSize
+	GetTerainShape().size = terainSize
+	GetTerainShape().center_offset = Vector3(terainSize.x / 2.0, 0, terainSize.y / 2.0)
+
+func ToggleSimulation(t : bool) -> void:
+	if (!t):
+		$SubViewport/CamPivor/WindRotPivot/GPUParticles3D.speed_scale = SimulationManager.SimSpeed() * 5.0
+		$SubViewport/CamPivor/WindRotPivot/GPUParticles3D2.speed_scale = SimulationManager.SimSpeed() * 5.0
+		$SubViewport/CamPivor/GPUParticles3D3.speed_scale = SimulationManager.SimSpeed() * 5.0
+	else:
+		$SubViewport/CamPivor/WindRotPivot/GPUParticles3D.speed_scale = 0
+		$SubViewport/CamPivor/WindRotPivot/GPUParticles3D2.speed_scale = 0
+		$SubViewport/CamPivor/GPUParticles3D3.speed_scale = 0
+
+func SimulationSpeedChanged(_t : bool) -> void:
+	if (SimulationManager.IsPaused()):
+		return
+	$SubViewport/CamPivor/WindRotPivot/GPUParticles3D.speed_scale = SimulationManager.SimSpeed() * 5.0
+	$SubViewport/CamPivor/WindRotPivot/GPUParticles3D2.speed_scale = SimulationManager.SimSpeed() * 5.0
+	$SubViewport/CamPivor/GPUParticles3D3.speed_scale = SimulationManager.SimSpeed() * 5.0
+
+func _input(event: InputEvent) -> void:
+	if (event is InputEventMouseButton):
+		if (event.button_index == MOUSE_BUTTON_RIGHT and event.pressed):
+			var wPos = get_mouse_world_position()
+			var twoDW = ToTwoD(wPos)
+			if (Input.is_action_pressed("Cnt")):
+				ControllerEvH.OnTargetPositionAdded(twoDW)
+				PopUpManager.GetInstance().DoFadeNotif("Updating Course")
+			else:
+				ControllerEvH.OnTargetPositionPicked(twoDW)
+				PopUpManager.GetInstance().DoFadeNotif("Updating Course")
+
+func get_mouse_world_position() -> Vector3:
+	var mouse = $SubViewport.get_mouse_position()
+
+	var origin = cam.project_ray_origin(mouse)
+	var direction = cam.project_ray_normal(mouse)
+
+	var max_distance = 10000.0
+	var step = 10.0
+
+	var distance = 0.0
+
+	while distance < max_distance:
+		var pos = origin + direction * distance
+
+		var height = ((TopographyMap.GetAltitudeAtGlobalPosition(Vector2(pos.x, pos.z)) + 500) / STAT_CONST.MAX_ALT) * 100.0
+
+		if pos.y <= height:
+			return Vector3(pos.x, height, pos.z)
+
+		distance += step
+
+	return Vector3.INF
+
 func _physics_process(delta: float) -> void:
-	terain.position = Vector3(snapped(camPivot.position.x - 450, 900 / 100.0),0,snapped(camPivot.position.z - 450, 900 / 100.0))
+	terain.position = Vector3(snapped(camPivot.position.x - terainSize.x / 2.0, terainSize.x / terainRes.x),0,snapped(camPivot.position.z - terainSize.y / 2.0, terainSize.y / terainRes.y))
 	
 	var movedY = storedSteer.x * delta * 4
 	var movedX = storedSteer.y * delta * 4
@@ -51,19 +116,45 @@ func _physics_process(delta: float) -> void:
 	compassBody.global_rotation.y = -(shipRot - (PI/2.0)) + PI
 	compassNeedle.global_rotation.y = 0
 	
-	var l = WeatherManage.GetLightAmm()
-	var mappedLight = Helper.mapf(l, 0.6, 1, 0.4, 0.9)
-	var col = Color(0.51, 0.478, 0.384) * mappedLight
-	dirLight.light_color = col
-	env.fog_light_color = col
-	env.background_color = col
-	env.ambient_light_color = col
-	spotLight.visible = l < 0.75
+	
+	if (isTopo):
+		dirLight.light_color = TopoColor
+		env.background_color = TopoColor
+		env.ambient_light_color = Color(1,1,1)
+		spotLight.visible = false
+	else:
+		var l = WeatherManage.GetLightAmm()
+		var mappedLight = Helper.mapf(l, 0.6, 1, 0.4, 0.9)
+		var col = Color(0.51, 0.478, 0.384) * mappedLight
+		dirLight.light_color = col
+		env.fog_light_color = col
+		env.background_color = col
+		env.ambient_light_color = col
+		spotLight.visible = l < 0.75
 	
 func RotCam(rot : Vector2) -> void:
 	storedSteer += Vector2(rot.x * 0.002, rot.y * 0.0015)
 	#cam.rotation.y = wrapf(cam.rotation.y + (rot.x * 0.002), -PI, PI)
 	#cam.rotation.x = clamp(cam.rotation.x + (rot.y * 0.0015), -PI/2, 0)
+
+func ToggleTopographicalView(t : bool) -> void:
+	Ingame_UIManager.GetInstance().Glitch()
+	#var mat : ShaderMaterial = material
+	if (t):
+		#SetTerainSize(Vector2(1800, 1800))
+		env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+		#mat.set_shader_parameter("Transparency", 0)
+	else:
+		#SetTerainSize(Vector2(900, 900))
+		env.tonemap_mode = Environment.TONE_MAPPER_AGX
+		#mat.set_shader_parameter("Transparency", -0.165)
+	RenderingServer.global_shader_parameter_set("TriDTopography", t)
+	$SubViewport/CamPivor/CamRotPivot/Camera3D/MeshInstance3D2.visible = !t
+	$SubViewport/CamPivor/WindRotPivot/GPUParticles3D.visible = !t
+	$SubViewport/CamPivor/WindRotPivot/GPUParticles3D2.visible = !t
+	$SubViewport/CamPivor/GPUParticles3D3.visible = !t
+	env.fog_enabled = !t
+	isTopo = t
 
 func ChangeWindRotation(rot : float) -> void:
 	windRotationPivot.rotation.y = -(rot - (PI/2.0)) + PI
@@ -94,33 +185,33 @@ func ChangeRainAmm(amm : float) -> void:
 	$SubViewport/CamPivor/GPUParticles3D3.amount_ratio = amm
 
 func UpdateZoom(z : float) -> void:
-	cam.fov = clamp(cam.fov - (z * 10), 10, 75)
+	zoom = clamp(zoom * (1 - z), 10, 75)
+	cam.fov = zoom
+	get_tree().call_group("ZoomAffected3D", "UpdateTriDCameraZoom", zoom)
 	#print(cam.rotation)
 	
 func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 	#print(pos)
 	#$SubViewport/CamPivor.rotation.y = -(rot - (PI/2.0)) + PI
-	var norm = (H) / 8000.0
+	var norm = (H + 500) / 8000.0
 	#camRotationPivot.rotation.y = -(rot - (PI/2.0)) + PI
 	camPivot.position.y = norm * 100.0
-	camPivot.position.z = (pos.y + 450) / 4.5 + 900
-	camPivot.position.x = (pos.x + 450) / 4.5 + 900
+	camPivot.position.z = (pos.y) / 4.5
+	camPivot.position.x = (pos.x) / 4.5
 	#var p =(pos / 9000)
 	#print(p)
 	#GetTerainMat().set_shader_parameter("offset", p)
 	shipRot = rot
-	
-	var newCenter = terain.position + Vector3(450, 0, 450)
-	
+
 	for g in range(spawnedTowns.size() - 1, -1, -1):
 		var townLoc = spawnedTowns.keys()[g]
 		var town = spawnedTowns[townLoc]
-		if (townLoc.distance_to(pos) > 2500):
+		if (townLoc.distance_to(pos) > 5000):
 			town.queue_free()
 			spawnedTowns.erase(townLoc)
 			UIM.RemoveTown(town.global_position)
 	
-	var newPos = Vector3(pos.x + 450, 0, pos.y + 450) / 4.5 + Vector3(900, 0, 900)
+	var newPos = Vector3(pos.x, 0, pos.y) / 4.5
 	
 	for g in range(spawnedPaths.size() - 1, -1, -1):
 		var key = spawnedPaths.keys()[g]
@@ -152,9 +243,9 @@ func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 			spawnedPaths[path] = mapPath
 	
 	for g in townPosition:
-		if (g.distance_to(pos) < 2500 and !spawnedTowns.has(g)):
+		if (g.distance_to(pos) < 5000 and !spawnedTowns.has(g)):
 			var newTown : TriDTown = townScene.instantiate()
-			newTown.position = Vector3(g.x + 450, 0, g.y + 450) / 4.5 + Vector3(900, (TopographyMap.GetAltitudeAtGlobalPosition(g) / 8000.0)  * 100.0, 900)
+			newTown.position = Vector3(g.x, 0, g.y) / 4.5 + Vector3(0, (TopographyMap.GetAltitudeAtGlobalPosition(g) / 8000.0)  * 100.0, 0)
 			$SubViewport.add_child(newTown)
 			
 			spawnedTowns[g] = newTown
@@ -162,18 +253,16 @@ func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 			UIM.AddTown(newTown.position ,townPosition[g].townName)
 
 func ToTriD(pos : Vector2) -> Vector3:
-	return Vector3(pos[0] + 450, 0, pos[1] + 450) / 4.5 + Vector3(900, 0, 900)
-	
+	return Vector3(pos[0], 0, pos[1]) / 4.5
+
+func ToTwoD(pos: Vector3) -> Vector2:
+	return Vector2(pos.x ,pos.z) * 4.5
+
 func AddTown(pos : Vector2, townName : String, pop : float) -> void:
 	var newData = TownData.new()
 	newData.pop = pop
 	newData.townName = townName
 	townPosition[pos] = newData
-	
-
-func ConfigurePathTexture(tx : ImageTexture) -> void:
-	for g in mats:
-		g.set_shader_parameter("pathMap", tx)
 
 func AddPath(pathPoints : Array) -> void:
 	if (pathPoints[0] == pathPoints[1]):
@@ -182,3 +271,6 @@ func AddPath(pathPoints : Array) -> void:
 
 func GetTerainMat() -> ShaderMaterial:
 	return terain.get_surface_override_material(0)
+
+func GetTerainShape() -> PlaneMesh:
+	return terain.mesh

@@ -139,6 +139,7 @@ position = Vector2(166.5, 38)
 scale = Vector2(0.6406249, 0.5264063)
 
 [node name="PanelContainer2" type="TextureRect" parent="." unique_id=587480914]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -155,9 +156,9 @@ offset_left = -6.5
 offset_top = -106.0
 offset_right = 33.5
 offset_bottom = -66.0
-rotation = 0.0029723502
+rotation = 0.0025554202
 frequency = 15.0
-phase_offset = 3.511120511447303
+phase_offset = 3.7493967378113395
 
 [connection signal="toggled" from="Mode" to="." method="_on_mode_toggled"]
 [connection signal="RangeSnappedChanged" from="DroneGas" to="." method="_on_gein_control_range_snapped_changed"]

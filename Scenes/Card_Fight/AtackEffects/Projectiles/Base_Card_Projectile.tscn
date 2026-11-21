@@ -2,23 +2,31 @@
 
 [ext_resource type="Script" uid="uid://d0hiwp6l4fyyy" path="res://Scenes/Card_Fight/AtackEffects/Card_Projectile.gd" id="1_1j2pp"]
 [ext_resource type="AudioStream" uid="uid://dtvbu1dtsfivv" path="res://Assets/Sounds/Shield.mp3" id="2_i1h6c"]
-[ext_resource type="AudioStream" uid="uid://clfevsm44irty" path="res://Assets/Sounds/MetalCoffin_RevUp_01.wav" id="3_dfmix"]
-[ext_resource type="AudioStream" uid="uid://bqfiuoggahfqd" path="res://Assets/Sounds/MetalCoffin_RevUp_01(2).wav" id="4_vc0ep"]
-[ext_resource type="AudioStream" uid="uid://xsjcpcjbyevp" path="res://Assets/Sounds/MetalCoffin_RevUp_01(3).wav" id="5_5mcf7"]
+[ext_resource type="AudioStream" uid="uid://cnukrgyghb1iw" path="res://Assets/Sounds/MetalCoffin_RevUp_01.mp3" id="3_vc0ep"]
+[ext_resource type="AudioStream" uid="uid://pf73gl2iuu35" path="res://Assets/Sounds/MetalCoffin_RevUp_01(2).mp3" id="4_5mcf7"]
 [ext_resource type="Gradient" uid="uid://d4miprpqrdwuy" path="res://Scenes/Card_Fight/AtackEffects/Trail.tres" id="5_d0go3"]
+[ext_resource type="AudioStream" uid="uid://dcqtjt7dw573j" path="res://Assets/Sounds/MetalCoffin_RevUp_01(3).mp3" id="5_mnq7x"]
 [ext_resource type="Texture2D" uid="uid://bjngt28xdoq47" path="res://Assets/Particles/Zoin's Flame Trail 5.png" id="6_ml670"]
 [ext_resource type="Script" uid="uid://cmkc6lix20rjb" path="res://Scenes/MapShips/Trail_Line/trail_line.gd" id="7_hf0d6"]
-[ext_resource type="AudioStream" uid="uid://drpu3d0pjexug" path="res://Assets/Sounds/MissileCruise.mp3" id="9_047ox"]
+[ext_resource type="AudioStream" uid="uid://b4y3uhw4ml0ef" path="res://Assets/Sounds/MetalCoffin_Shoot_01.mp3" id="9_vc0ep"]
+[ext_resource type="AudioStream" uid="uid://bpawlpw8gd32w" path="res://Assets/Sounds/MetalCoffin_Shoot_02.mp3" id="10_5mcf7"]
+[ext_resource type="AudioStream" uid="uid://bjxh2cloj4nlm" path="res://Assets/Sounds/MetalCoffin_Shoot_03.mp3" id="11_mnq7x"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_uinv6"]
 streams_count = 3
-stream_0/stream = ExtResource("3_dfmix")
-stream_1/stream = ExtResource("4_vc0ep")
-stream_2/stream = ExtResource("5_5mcf7")
+stream_0/stream = ExtResource("3_vc0ep")
+stream_1/stream = ExtResource("4_5mcf7")
+stream_2/stream = ExtResource("5_mnq7x")
 
 [sub_resource type="Curve" id="Curve_5lbu3"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3t061"]
+streams_count = 3
+stream_0/stream = ExtResource("9_vc0ep")
+stream_1/stream = ExtResource("10_5mcf7")
+stream_2/stream = ExtResource("11_mnq7x")
 
 [node name="MissileThing" type="Node2D" unique_id=1959528193 node_paths=PackedStringArray("SoundNode", "Trail")]
 rotation = -1.5708
@@ -49,11 +57,9 @@ ManualInit = true
 metadata/_custom_type_script = "uid://cmkc6lix20rjb"
 
 [node name="MissileCruise" type="AudioStreamPlayer2D" parent="." unique_id=1439822007]
-stream = ExtResource("9_047ox")
+stream = SubResource("AudioStreamRandomizer_3t061")
 volume_db = 5.0
 pitch_scale = 0.8
-autoplay = true
-attenuation = 4.594792
 bus = &"Sounds"
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1570334665]

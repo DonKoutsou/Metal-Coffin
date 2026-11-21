@@ -4,7 +4,7 @@ class_name Airplane
 
 @export var Speed : float
 
-func Init(PossibleTargets : Array[Desctructable]) -> void:
+func Init(_PossibleTargets : Array[Desctructable]) -> void:
 	global_position = Vector2(-10, randf_range(get_viewport_rect().size.y / 4, (get_viewport_rect().size.y / 4) * 3))
 
 func _physics_process(delta: float) -> void:

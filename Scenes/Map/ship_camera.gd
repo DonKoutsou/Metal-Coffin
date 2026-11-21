@@ -2,8 +2,6 @@ extends Camera2D
 
 class_name ShipCamera
 
-@export var TwoDView : Node2D
-@export var ThreeDView : CanvasLayer
 
 @export var Background : Control
 @export var Grid : MapGrid
@@ -22,7 +20,8 @@ static var ZoomSwitchStage = 0.8
 
 static var Instance : ShipCamera
 static var WorldBounds : Vector2
-static var IsTriD : bool
+static var WorldSpawnOffset : Vector2
+
 #signal ZoomChanged(NewVal : float)
 #signal PositionChanged(NewVal : Vector2)
 
@@ -31,13 +30,7 @@ var GroundMat : ShaderMaterial
 var heightMat : ShaderMaterial
 var FocusedShip : MapShip
 var FocusingShipCD : float = 0.0
-# Called when the node enters the scene tree for the first time.
 
-func Toggle3DView(t : bool) -> void:
-	TwoDView.visible = !t
-	ThreeDView.visible = t
-	Ingame_UIManager.Instance.Glitch()
-	IsTriD = t
 #----------------------------------------------------
 func _ready() -> void:
 	Instance = self
@@ -57,7 +50,6 @@ func _ready() -> void:
 	UIEventHandle.YDialMoved.connect(MoveCameraY)
 	UIEventHandle.XDialMoved.connect(MoveCameraX)
 	UIEventHandle.TopoPressed.connect(ToggleTopo)
-	UIEventHandle.TriDToggled.connect(Toggle3DView)
 	call_deferred("ForceZoom", zoom)
 	
 
@@ -76,11 +68,6 @@ var ZoomTw : Tween
 var prevzoom = Vector2(1,1)
 
 func _HANDLE_ZOOM(zoomval : float, FromSelf : bool = true):
-	if (ThreeDView.visible):
-		$"3D_View/3dTerrain".UpdateZoom(zoomval)
-		if (FromSelf):
-			UIEventHandle.OnZoomChangedFromScreen(zoomval)
-		return
 	#prevzoom = zoom
 	if (is_instance_valid(ZoomTw)):
 		ZoomTw.kill()
@@ -218,8 +205,8 @@ func MoveCameraX(value : float) -> void:
 	UpdateCameraPos(Vector2(value, 0), true, false)
 
 func UpdateCameraPos(relativeMovement : Vector2, Unfocus : bool = true, FromSelf : bool = true):
-	if (Unfocus and ThreeDView.visible):
-		$"3D_View/3dTerrain".RotCam(relativeMovement)
+	if (Unfocus and Map.IsTriD):
+		DTerain.instance.RotCam(relativeMovement)
 		if (FromSelf):
 			UIEventHandle.OnYChangedFromScreen(relativeMovement.y / 100)
 			UIEventHandle.OnXchangedFromScreen(relativeMovement.x / 100)
@@ -234,9 +221,11 @@ func UpdateCameraPos(relativeMovement : Vector2, Unfocus : bool = true, FromSelf
 	
 	var extent = get_viewport_rect().size / 2 / zoom.x
 	
-	var maxposY = Vector2(3000 - extent.y, WorldBounds.y - 3000 + extent.y)
-	var maxposX = Vector2(-((WorldBounds.x + 3000) / 2 - extent.x) - 1000, ((WorldBounds.x + 3000) / 2 - extent.x) + 1000)
-
+	var maxposY : Vector2 = Vector2(3000 - extent.y, WorldBounds.y - 3000 + extent.y)
+	var maxposX : Vector2 = Vector2(-((WorldBounds.x + 3000) / 2 - extent.x) - 1000, ((WorldBounds.x + 3000) / 2 - extent.x) + 1000)
+	maxposY += Vector2(WorldSpawnOffset.y, WorldSpawnOffset.y)
+	maxposX += Vector2(WorldSpawnOffset.x, WorldSpawnOffset.x)
+	
 	var rel = relativeMovement / zoom
 	var newpos = Vector2(clamp(position.x - rel.x, maxposX.x, maxposX.y) ,clamp(position.y - rel.y, maxposY.y, maxposY.x) )
 	
@@ -346,8 +335,10 @@ func FrameCamToShip(Ship : MapShip, _OverrideTime : float = 1, _Unzoom : bool = 
 func ForceCamPosition(Pos : Vector2) -> void:
 	var extent = get_viewport_rect().size / 2 / zoom.x
 	
-	var maxposY = Vector2(3000 - extent.y, WorldBounds.y - 3000 + extent.y)
-	var maxposX = Vector2(-((WorldBounds.x + 3000) / 2 - extent.x) - 1000, ((WorldBounds.x + 3000) / 2 - extent.x) + 1000)
+	var maxposY : Vector2 = Vector2(3000 - extent.y, WorldBounds.y - 3000 + extent.y)
+	var maxposX : Vector2 = Vector2(-((WorldBounds.x + 3000) / 2 - extent.x) - 1000, ((WorldBounds.x + 3000) / 2 - extent.x) + 1000)
+	maxposY += Vector2(WorldSpawnOffset.y, WorldSpawnOffset.y)
+	maxposX += Vector2(WorldSpawnOffset.x, WorldSpawnOffset.x)
 	
 	var newpos = Vector2(clamp(Pos.x, maxposX.x, maxposX.y) ,clamp(Pos.y, maxposY.y, maxposY.x) )
 	var relativeMovement = newpos - global_position

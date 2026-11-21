@@ -52,16 +52,19 @@ func _ready() -> void:
 	
 	ToggleScreenGlitches(SettingsPanel.GetGlitch())
 
+func ThreeDViewToggled(t : bool) -> void:
+	Glitch()
+	ZoomUI.queue_redraw()
+
 func Glitch() -> void:
 	var mat = Screen.material as ShaderMaterial
 	var tw = create_tween()
 	tw.set_ease(Tween.EASE_OUT)
 	tw.set_trans(Tween.TRANS_BOUNCE)
-	tw.tween_property(mat, "shader_parameter/color_offset_multiplier", 0.1, 0.4)
-	tw.set_parallel(true)
 	#tw.tween_property(mat, "shader_parameter/static_chromatic_aberration", 0.05, 0.4)
-	tw.tween_property(mat, "shader_parameter/scanlines_speed", 5.0, 0.4)
-	tw.tween_property(mat, "shader_parameter/skip", 1.0, 0.4)
+	tw.tween_property(mat, "shader_parameter/scanlines_speed", 5.0, 0.2)
+	mat.set_shader_parameter("skip", 10.0)
+	mat.set_shader_parameter("color_offset_multiplier", 0.1)
 	tw.finished.connect(GlitchOver)
 
 func GlitchOver() -> void:

@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://bgtbe464jbb7e" path="res://Scenes/Map/clouds.tscn" id="5_ph7p1"]
 [ext_resource type="Material" uid="uid://d2ti0qbbb8k8k" path="res://Shaders/Ground/GroundBlur.tres" id="6_5ixku"]
 [ext_resource type="PackedScene" uid="uid://ch28kdo2pv6ta" path="res://Scenes/Map/WeatherMan/weather_manager.tscn" id="7_ph7p1"]
-[ext_resource type="PackedScene" uid="uid://ckp8y8sojai4s" path="res://Scenes/Map/3DTerain/3DTerrain.tscn" id="12_6fxrg"]
 [ext_resource type="PackedScene" uid="uid://caawadxe1hjwo" path="res://Scenes/Map/topography_map.tscn" id="16_w5jc1"]
 [ext_resource type="PackedScene" uid="uid://boe0re3ai5qdj" path="res://Scenes/Map/dark_blue_background.tscn" id="22_5m85t"]
 [ext_resource type="AudioStream" uid="uid://bw32ea80qadx8" path="res://Assets/Sounds/MetalClick.mp3" id="23_aktxw"]
@@ -16,22 +15,20 @@
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tk0jd"]
 light_mode = 1
 
-[node name="ShipCamera" type="Camera2D" unique_id=1015760443 node_paths=PackedStringArray("TwoDView", "ThreeDView", "Background", "Grid", "C", "Ground", "heightBlud", "GroundMap", "WeatherMan", "ClickSound") groups=["Clock"]]
+[node name="ShipCamera" type="Camera2D" unique_id=1015760443 node_paths=PackedStringArray("Background", "Grid", "C", "Ground", "heightBlud", "GroundMap", "WeatherMan", "ClickSound") groups=["Clock"]]
 zoom = Vector2(0.1, 0.1)
 process_callback = 0
 position_smoothing_speed = 20.0
 editor_draw_limits = true
 script = ExtResource("1_vowty")
-TwoDView = NodePath("2D_View")
-ThreeDView = NodePath("3D_View")
-Background = NodePath("2D_View/DarkBlueBackground")
-Grid = NodePath("2D_View/Grid")
-C = NodePath("2D_View/Clouds")
+Background = NodePath("DarkBlueBackground")
+Grid = NodePath("Grid")
+C = NodePath("Clouds")
 cloudNoise = ExtResource("2_ad7gj")
-Ground = NodePath("2D_View/Ground")
-heightBlud = NodePath("2D_View/Ground/ColorRect")
-GroundMap = NodePath("2D_View/TopographyMap")
-WeatherMan = NodePath("2D_View/WeatherManager")
+Ground = NodePath("Ground")
+heightBlud = NodePath("Ground/ColorRect")
+GroundMap = NodePath("TopographyMap")
+WeatherMan = NodePath("WeatherManager")
 ClickSound = NodePath("AudioStreamPlayer")
 UIEventHandle = ExtResource("2_pbaxl")
 NoiseNormalTexture = ExtResource("3_1djom")
@@ -42,13 +39,11 @@ volume_db = -5.0
 pitch_scale = 1.7
 bus = &"MapSounds"
 
-[node name="2D_View" type="Node2D" parent="." unique_id=2023470538]
-
-[node name="Ground" parent="2D_View" unique_id=1453279039 instance=ExtResource("4_dlxj6")]
+[node name="Ground" parent="." unique_id=1453279039 instance=ExtResource("4_dlxj6")]
 offset_right = 4500.0
 offset_bottom = 4500.0
 
-[node name="ColorRect" type="ColorRect" parent="2D_View/Ground" unique_id=1628586935]
+[node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1628586935]
 z_index = 2
 material = ExtResource("6_5ixku")
 layout_mode = 1
@@ -58,13 +53,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Clouds" parent="2D_View" unique_id=1737849489 instance=ExtResource("5_ph7p1")]
+[node name="Clouds" parent="." unique_id=1737849489 instance=ExtResource("5_ph7p1")]
+visible = false
 offset_left = -750.0
 offset_top = -750.0
 offset_right = 750.0
 offset_bottom = 750.0
+color = Color(1, 1, 1, 0)
 
-[node name="DarkBlueBackground" type="ColorRect" parent="2D_View" unique_id=776411773]
+[node name="DarkBlueBackground" type="ColorRect" parent="." unique_id=776411773]
 material = SubResource("CanvasItemMaterial_tk0jd")
 anchors_preset = 8
 anchor_left = 0.5
@@ -80,13 +77,14 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.19215687, 0.25882354, 0.3019608, 1)
 
-[node name="TopographyMap" parent="2D_View" unique_id=472618370 instance=ExtResource("16_w5jc1")]
+[node name="TopographyMap" parent="." unique_id=472618370 instance=ExtResource("16_w5jc1")]
 offset_left = -4500.0
 offset_top = -4500.0
 offset_right = 4500.0
 offset_bottom = 4500.0
 
-[node name="WeatherManager" parent="2D_View" unique_id=2099502434 instance=ExtResource("7_ph7p1")]
+[node name="WeatherManager" parent="." unique_id=2099502434 instance=ExtResource("7_ph7p1")]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -97,7 +95,7 @@ offset_top = -4500.0
 offset_right = 4500.0
 offset_bottom = 4500.0
 
-[node name="Grid" parent="2D_View" unique_id=1684704099 instance=ExtResource("22_5m85t")]
+[node name="Grid" parent="." unique_id=1684704099 instance=ExtResource("22_5m85t")]
 texture_filter = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -110,8 +108,3 @@ offset_right = 14976.0
 offset_bottom = 15073.0
 Col = Color(0, 0, 0, 0.19607843)
 EventHandler = ExtResource("2_pbaxl")
-
-[node name="3D_View" type="CanvasLayer" parent="." unique_id=1182880639]
-visible = false
-
-[node name="3dTerrain" parent="3D_View" unique_id=1054221151 instance=ExtResource("12_6fxrg")]

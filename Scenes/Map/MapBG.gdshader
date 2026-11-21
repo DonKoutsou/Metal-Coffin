@@ -12,7 +12,7 @@ uniform int colors : hint_range(1, 32);
 
 void fragment()
 {
-	vec2 uv = (UV + offset) * z;
+	vec2 uv = (UV - vec2(0.5, 0.5) + offset) * z;
 
 	// Sample the screen pixel
 	vec4 n = texture(NoiseTexture2, uv);

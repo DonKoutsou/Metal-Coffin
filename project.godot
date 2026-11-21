@@ -24,7 +24,7 @@ config/version="0.8.006"
 run/main_scene="uid://cqxnjihcai1kd"
 config/use_custom_user_dir=true
 config/features=PackedStringArray("4.7", "Mobile")
-run/max_fps=120
+run/max_fps=60
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 config/icon="res://Assets/Logos/LogoIcon.png"
@@ -122,6 +122,7 @@ DigitalBouncingButton=""
 Shakable=""
 CameraPositionAffected=""
 Buttons2=""
+ZoomAffected3D=""
 
 [gui]
 
@@ -283,4 +284,20 @@ driver/default_filters/anisotropic_filtering_level=2
 DoGlitch={
 "type": "bool",
 "value": true
+}
+PathMap={
+"type": "sampler2D",
+"value": "res://road_mask.png"
+}
+TriDTopography={
+"type": "bool",
+"value": true
+}
+FADE_DISTANCE_START={
+"type": "float",
+"value": 400.0
+}
+FADE_DISTANCE_END={
+"type": "float",
+"value": 900.0
 }

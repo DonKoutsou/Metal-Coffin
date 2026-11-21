@@ -2,6 +2,7 @@ extends Label
 
 func _physics_process(_delta: float) -> void:
 	var pos = Map.GetCameraPosition()
+	pos.y *= -1
 	var posx = ["0","0"]
 	if pos.x != 0:
 		var X = float_to_4digit_string(pos.x / 10).replace("-", "")

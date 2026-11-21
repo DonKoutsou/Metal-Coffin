@@ -53,7 +53,7 @@ static func GetTurbelance(Pos : Vector2) -> float:
 
 #-----------------------------------------------------------------------------------------------------------------
 static func GetGradientAtGlobalPosition(pos : Vector2) -> Vector2:
-	var RoundedPos = Vector2i(pos + Vector2(4500, 4500))
+	var RoundedPos = Vector2i(pos)
 	
 	var Offsets : PackedVector2Array = [Vector2(-2, 0), Vector2(2, 0), Vector2(0, -2), Vector2(0,2)]
 	var Altitudes : PackedFloat64Array
@@ -74,7 +74,7 @@ static func GetGradientAtGlobalPosition(pos : Vector2) -> Vector2:
 
 #-----------------------------------------------------------------------------------------------------------------
 static func GetAltitudeAtGlobalPosition(pos: Vector2) -> float:
-	var RoundedPos = Vector2i(pos + (SIZE / 2))
+	var RoundedPos = Vector2i(pos)
 	
 	#bring to 0-1 range
 	var Normalisedx = Helper.normalize_value(wrap(RoundedPos.x, 0, 36000), 0, 36000)
@@ -90,7 +90,7 @@ static func GetAltitudeAtGlobalPosition(pos: Vector2) -> float:
 	#Bring to -1/1 range
 	var RangedAlt = (Alt - 0.5) * 2.0
 	
-	return RangedAlt * 8000
+	return RangedAlt * STAT_CONST.MAX_ALT
 
 #-----------------------------------------------------------------------------------------------------------------
 ##runs a trace to check the line of sight, positions in global

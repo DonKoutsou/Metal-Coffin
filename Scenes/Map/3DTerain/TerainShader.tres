@@ -9,54 +9,44 @@
 [ext_resource type="Texture2D" uid="uid://4g7x31f80h3k" path="res://Assets/Sand/Ground033_1K-PNG_Color.png" id="6_qit02"]
 [ext_resource type="Texture2D" uid="uid://da35h3bxjt6kx" path="res://Assets/Sand/Ice002_1K-PNG_Color.png" id="7_kjylh"]
 [ext_resource type="Texture2D" uid="uid://ct7m62wgvc8g5" path="res://Assets/Sand/Snow008A_1K-PNG_Color.png" id="8_s4l8x"]
-[ext_resource type="Texture2D" uid="uid://lrmhiq146558" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual.png" id="9_3r5a8"]
 [ext_resource type="Texture2D" uid="uid://brs370gvvogbo" path="res://Assets/Sand/Ground080_1K-PNG_Color.png" id="10_3tssw"]
 [ext_resource type="Texture2D" uid="uid://bih6x8swa3dhe" path="res://Scenes/Map/WeatherMan/Noises/Ground/TEX_GroundVisualNoiseMask.png" id="10_r12mi"]
 [ext_resource type="Gradient" uid="uid://dhwvlder62dkh" path="res://Scenes/Map/WeatherMan/Noises/Topography/3D_Tex_Grad.tres" id="11_eus13"]
 [ext_resource type="Texture2D" uid="uid://cgv0gmhv2v36u" path="res://Assets/Sand/Rock062_1K-PNG_AmbientOcclusion.png" id="12_k78xa"]
 [ext_resource type="Texture2D" uid="uid://88h3cailwhnn" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual_Data.png" id="13_my31p"]
-[ext_resource type="Texture2D" uid="uid://b5vlu2lmanrip" path="res://road_mask.png" id="14_my31p"]
-[ext_resource type="Texture2D" uid="uid://vysyup52bkgn" path="res://Assets/Sand/Rock062_1K-PNG_Displacement.png" id="17_qit02"]
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_st4gk"]
 gradient = ExtResource("11_eus13")
-width = 1024
+width = 128
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_siobw")
-shader_parameter/GroundTexture = ExtResource("5_3tssw")
-shader_parameter/GroundTexture2 = ExtResource("6_qit02")
-shader_parameter/GroundTexture3 = ExtResource("7_kjylh")
-shader_parameter/GroundTexture4 = ExtResource("8_s4l8x")
-shader_parameter/GroundTexture5 = ExtResource("10_3tssw")
-shader_parameter/terainDisp = ExtResource("17_qit02")
-shader_parameter/dispAmm = 0.01999999955296
-shader_parameter/MapTex = ExtResource("9_3r5a8")
-shader_parameter/t = false
-shader_parameter/ground_dip = ExtResource("12_k78xa")
-shader_parameter/pathMap = ExtResource("14_my31p")
-shader_parameter/NoiseTexture = ExtResource("10_r12mi")
-shader_parameter/GroundNormalTexture = ExtResource("4_hm7bf")
-shader_parameter/GroundNormal2Texture = ExtResource("2_0goy8")
-shader_parameter/GroundNormal3Texture = ExtResource("3_my31p")
-shader_parameter/GroundNormal5Texture = ExtResource("4_3tssw")
-shader_parameter/FADE_DISTANCE_START = 349.9000052139299
-shader_parameter/FADE_DISTANCE_END = 536.2000079900234
-shader_parameter/gr = SubResource("GradientTexture1D_st4gk")
-shader_parameter/heightMap = ExtResource("13_my31p")
 shader_parameter/PathIn = 0.00999999977648
 shader_parameter/H = Vector2(100, 1)
-shader_parameter/Light = 2.79
 shader_parameter/startingLOD = -4.0
 shader_parameter/LOD = 0.125
 shader_parameter/maskLOD = 0.015
 shader_parameter/PathLOD = 0.02
-shader_parameter/offset = Vector2(45, 45)
-shader_parameter/NormalD = 1.0
-shader_parameter/NoiseScale = 0.125
+shader_parameter/b = 1.0
+shader_parameter/GroundTexture = ExtResource("5_3tssw")
+shader_parameter/GroundNormalTexture = ExtResource("4_hm7bf")
 shader_parameter/Scale1 = Vector2(10, 10)
+shader_parameter/GroundNormal2Texture = ExtResource("2_0goy8")
+shader_parameter/GroundTexture2 = ExtResource("6_qit02")
 shader_parameter/Scale2 = Vector2(100, 100)
+shader_parameter/GroundNormal3Texture = ExtResource("3_my31p")
+shader_parameter/GroundTexture3 = ExtResource("7_kjylh")
 shader_parameter/Scale3 = Vector2(200, 200)
+shader_parameter/GroundTexture4 = ExtResource("8_s4l8x")
 shader_parameter/Scale4 = Vector2(0.82, 0)
+shader_parameter/GroundNormal5Texture = ExtResource("4_3tssw")
+shader_parameter/GroundTexture5 = ExtResource("10_3tssw")
 shader_parameter/Scale5 = Vector2(1000, 1000)
+shader_parameter/heightMap = ExtResource("13_my31p")
+shader_parameter/NoiseScale = 0.125
+shader_parameter/gr = SubResource("GradientTexture1D_st4gk")
+shader_parameter/NoiseTexture = ExtResource("10_r12mi")
+shader_parameter/NormalD = 1.0
+shader_parameter/ground_dip = ExtResource("12_k78xa")
+shader_parameter/dispAmm = 0.00999999977648

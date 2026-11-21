@@ -64,7 +64,7 @@ func OnCommandEntered() -> void:
 	
 	if (Command.substr(Command.length() - 1, Command.length()) == "\n"):
 		Command = Command.replace("\n", "")
-		CommandLine.AddText(Command)
+		#CommandLine.AddText(Command)
 		var response = HandleCommand(Command)
 		if (">" in response):
 			response = response.substr(1, response.length())
@@ -192,9 +192,9 @@ func HandlePrologueCommand(Command) -> String:
 	return ">Error Handling Location Command"
 
 func Prologue(skip : bool = false, customSeed : int = -1) -> String:
-	if (World.Instance != null):
+	if (World.Instance != null or StartingMenu.instance == null):
 		return ">Can only apply while in main menu"
-
+	
 	StartingMenu.instance._on_command_line_start_prologue(skip, customSeed)
 	return "Starting Prologue"
 
@@ -246,7 +246,7 @@ func Teleport(CharName : String, Locx : int, Locy : int) -> String:
 	for g in get_tree().get_nodes_in_group("PlayerShips"):
 		var ship = g as MapShip
 		if ship.Cpt.GetCaptainName().to_lower() == CharName.to_lower():
-			ship.global_position = Vector2(Locx, Locy) * 10
+			ship.global_position = Vector2(Locx, Locy * -1) * 10
 			return "Successfully teleported {0} to pos |{1}|".format([CharName, ship.global_position])
 	
 	return ">Teleport failed"

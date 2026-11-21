@@ -2,11 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://dx71hkif8fjp5" path="res://Scenes/Card_Fight/AtackEffects/Projectiles/Base_Card_Projectile.tscn" id="1_0o86j"]
 [ext_resource type="PackedScene" uid="uid://mvhv44x16efi" path="res://Scenes/Card_Fight/AtackEffects/ImpactEffects/Attack_Impact.tscn" id="2_4qfbj"]
-[ext_resource type="AudioStream" uid="uid://iiqji6xlmffd" path="res://Assets/Sounds/Explosion.wav" id="2_kj3dv"]
+[ext_resource type="AudioStream" uid="uid://drkhipp722gy3" path="res://Assets/Sounds/MetalCoffin_Impact_01.mp3" id="2_qhn31"]
+[ext_resource type="AudioStream" uid="uid://qfyxgwrhvoew" path="res://Assets/Sounds/MetalCoffin_Impact_02.mp3" id="3_4dhrm"]
 [ext_resource type="PackedScene" uid="uid://bsuhwryk6aoy2" path="res://Scenes/Card_Fight/AtackEffects/RevUpEffects/Attack_Revup.tscn" id="3_kj3dv"]
+[ext_resource type="AudioStream" uid="uid://qhavljoq00d0" path="res://Assets/Sounds/MetalCoffin_Impact_03.mp3" id="4_egyqu"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_thi61"]
+streams_count = 3
+stream_0/stream = ExtResource("2_qhn31")
+stream_1/stream = ExtResource("3_4dhrm")
+stream_2/stream = ExtResource("4_egyqu")
 
 [node name="MissileThing" unique_id=1959528193 instance=ExtResource("1_0o86j")]
-ExplosionSound = ExtResource("2_kj3dv")
+ExplosionSound = SubResource("AudioStreamRandomizer_thi61")
 endParticle = ExtResource("2_4qfbj")
 startParticle = ExtResource("3_kj3dv")
 

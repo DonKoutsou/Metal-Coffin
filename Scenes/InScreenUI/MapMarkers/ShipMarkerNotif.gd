@@ -10,7 +10,7 @@ class_name ShipMarkerNotif
 
 var Blink : bool = true
 var Fast : bool = false
-
+var IsTriD : bool = false
 var CurrentZoom : float
 
 func ToggleSimulation(_t : bool) -> void:
@@ -39,6 +39,8 @@ func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
 	queue_free()
 
 func UpdateCameraZoom(NewZoom : float) -> void:
+	if (IsTriD):
+		return
 	DetailPanel.scale = Vector2(1,1) / NewZoom
 	UpdateLine(NewZoom)
 	Line.width =  1.5 / NewZoom
@@ -47,7 +49,10 @@ func UpdateCameraZoom(NewZoom : float) -> void:
 func UpdateLine(Zoom : float)-> void:
 	var locp = get_closest_point_on_rect(ShipDetailLabel.get_global_rect(), DetailPanel.global_position)
 	Line.set_point_position(1, locp - Line.global_position)
-	Line.set_point_position(0, global_position.direction_to(locp) * 30 / Zoom)
+	if (IsTriD):
+		Line.set_point_position(0, global_position.direction_to(locp) * 30)
+	else:
+		Line.set_point_position(0, global_position.direction_to(locp) * 30 / Zoom)
 	
 func UpdateSignRotation() -> void:
 	DetailPanel.rotation += 0.01
@@ -56,7 +61,10 @@ func UpdateSignRotation() -> void:
 	#$Control/PanelContainer/VBoxContainer.pivot_offset = get_closest_point_on_rect($Control/PanelContainer/VBoxContainer.get_global_rect(), c.global_position) - $Control/PanelContainer/VBoxContainer.global_position
 	var locp = get_closest_point_on_rect(ShipDetailLabel.get_global_rect(), DetailPanel.global_position)
 	Line.set_point_position(1, locp - Line.global_position)
-	Line.set_point_position(0, global_position.direction_to(locp) * 30 / CurrentZoom)
+	if (IsTriD):
+		Line.set_point_position(0, global_position.direction_to(locp) * 30)
+	else:
+		Line.set_point_position(0, global_position.direction_to(locp) * 30 / CurrentZoom)
 
 	
 func get_closest_point_on_rect(rect: Rect2, point: Vector2) -> Vector2:

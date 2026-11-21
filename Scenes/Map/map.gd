@@ -40,11 +40,12 @@ class_name Map
 @export var MinDistance : float = 3000
 @export var MaxDistance : float = 6000
 @export var SpawningBounds : Vector2
+@export var SpawningOffsets : Vector2
 @export var EnSpawner : SpawnDecider
 @export var ControllerEvH : ShipControllerEventHandler
 @export var UIEventH : UIEventHandler
-
-
+@export var TwoDView : Node2D
+@export var ThreeDView : CanvasLayer
 signal MAP_EnemyArrival(FriendlyShips : Array[MapShip] , EnemyShips : Array[MapShip], Missiles : Array[Missile])
 #Signal called when all cities have their neighbors configured
 signal MAP_NeighborsSet
@@ -65,9 +66,19 @@ var Mut : Mutex
 
 
 static var Instance : Map
+static var IsTriD : bool
 
 static func GetInstance() -> Map:
 	return Instance
+
+func Toggle3DView(t : bool) -> void:
+	TwoDView.visible = !t
+	ThreeDView.visible = t
+	IsTriD = t
+	_InScreenUI.ThreeDViewToggled(t)
+
+func ToggleTopo(t : bool) -> void:
+	DTerain.instance.ToggleTopographicalView(t)
 
 func _enter_tree() -> void:
 	Instance = self
@@ -79,6 +90,8 @@ func _ready() -> void:
 	_InScreenUI.GetInventory().InventoryToggled.connect(HideWorld)
 	MapPointerMan.TargetSelected.connect(MoveTargetSelected)
 	MapPointerMan.TargetSpotSelected.connect(MoveTargetSpotSelected)
+	UIEventH.TriDToggled.connect(Toggle3DView)
+	UIEventH.TopoPressed.connect(ToggleTopo)
 
 func Update(delta : float) -> void:
 	_ScreenUI.Update(delta)
@@ -300,6 +313,7 @@ func LoadSaveData(Data : Array[Resource]) -> void:
 			WorldSize = dat.TownLoc.y
 			
 	ShipCamera.WorldBounds = (Vector2(SpawningBounds.x, WorldSize))
+	ShipCamera.WorldSpawnOffset = SpawningOffsets
 	#call_deferred("GenerateRoads")
 	#_Camera.call_deferred("FrameCamToPlayer")
 
@@ -338,9 +352,17 @@ func _MAP_INPUT(event: InputEvent) -> void:
 	else : if (event is InputEventScreenDrag):
 		_Camera._HANDLE_DRAG(event)
 	else : if (event.is_action_pressed("ZoomIn")):
-		_Camera._HANDLE_ZOOM(0.25)
+		if (Map.IsTriD):
+			DTerain.instance.UpdateZoom(0.25)
+			UIEventH.OnZoomChangedFromScreen(0.25)
+		else:
+			_Camera._HANDLE_ZOOM(0.25)
 	else : if (event.is_action_pressed("ZoomOut")):
-		_Camera._HANDLE_ZOOM(-0.25)
+		if (Map.IsTriD):
+			DTerain.instance.UpdateZoom(-0.25)
+			UIEventH.OnZoomChangedFromScreen(-0.25)
+		else:
+			_Camera._HANDLE_ZOOM(-0.25)
 	else : if (event is InputEventMouseMotion):
 		if (Input.is_action_pressed("Click")):
 			_Camera.UpdateCameraPos(event.relative)
@@ -349,7 +371,7 @@ func _MAP_INPUT(event: InputEvent) -> void:
 		_InScreenUI.MousePointer.SwitchMouse(InScreenCursor.MouseMode.NORMAL)
 		#_InScreenUI.MousePosChanged(event.position)
 	else : if (event is InputEventMouseButton):
-		if (ShipCamera.IsTriD):
+		if (IsTriD):
 			return
 		if (event.button_index == MOUSE_BUTTON_RIGHT and event.pressed):
 			if (GetMapMarkerEditor().visible):
@@ -527,7 +549,7 @@ func poisson_disk_sampling(region_size: Vector2, max_samples: int = 0) -> Array:
 	#start from 0 height and move up
 	var initial_point = Vector2(Rand.InstanceRandom.RandFRange(-region_size.x / 2, region_size.x / 2) , 0)
 	
-	points.append(initial_point)
+	points.append(initial_point + SpawningOffsets)
 	spawn_points.append(initial_point)
 	grid[_grid_index(initial_point, cell_size, grid_size, region_size)] = initial_point
 	
@@ -546,7 +568,7 @@ func poisson_disk_sampling(region_size: Vector2, max_samples: int = 0) -> Array:
 			
 			#If we found a point that works we add it to points and spawnpoints and break out of loop
 			if _is_valid(candidate, region_size, cell_size, grid, grid_size):
-				points.append(candidate)
+				points.append(candidate + SpawningOffsets)
 				spawn_points.append(candidate)
 				grid[_grid_index(candidate, cell_size, grid_size, region_size)] = candidate
 				found = true
@@ -565,7 +587,7 @@ func _is_valid(point: Vector2, region_size: Vector2, cell_size: float, grid: Arr
 	if point.x < -region_size.x/2 or point.x >= region_size.x / 2 or point.y < -region_size.y or point.y >= 0:
 		return false
 	
-	var alt = TopographyMap.GetAltitudeAtGlobalPosition(point)
+	var alt = TopographyMap.GetAltitudeAtGlobalPosition(point + SpawningOffsets)
 	if (alt <= 0):
 		return false
 	
@@ -617,6 +639,7 @@ func MapGenFinished(Spots : Array[Town], WorldSize : float) -> void:
 	GenThread.wait_to_finish()
 	GenerationFinished.emit()
 	ShipCamera.WorldBounds = (Vector2(SpawningBounds.x, WorldSize))
+	ShipCamera.WorldSpawnOffset = SpawningOffsets
 	#_Camera.ForceZoom(_Camera.zoom)
 
 
@@ -899,7 +922,7 @@ func GenerateRoads() -> void:
 	for g in Spots2:
 		cityloc2.append(g.global_position)
 		
-	Region._DrawBorders(Spots2)
+	#Region._DrawBorders(Spots2)
 	
 	Road.Generate(cityloc2)
 	MapLine.Generate(cityloc)
@@ -922,7 +945,7 @@ func RoadsGenerated(Lines : Array):
 	
 	image.generate_mipmaps()
 	var tx : ImageTexture = ImageTexture.create_from_image(image)
-	DTerain.instance.ConfigurePathTexture(tx)
+	RenderingServer.global_shader_parameter_set("PathMap", tx)
 	image.save_png("res://road_mask.png")
 
 func GeneratePathsFromLines(Lines : Array):

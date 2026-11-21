@@ -4,17 +4,25 @@
 [ext_resource type="AudioStream" uid="uid://dtvbu1dtsfivv" path="res://Assets/Sounds/Shield.mp3" id="2_6c78g"]
 [ext_resource type="AudioStream" uid="uid://bma0gkj3wnxec" path="res://Assets/Sounds/BeamRev.mp3" id="3_thi61"]
 [ext_resource type="PackedScene" uid="uid://dlkjo56vcapoo" path="res://Scenes/Card_Fight/AtackEffects/RevUpEffects/Base_Revup.tscn" id="4_o86go"]
-[ext_resource type="AudioStream" uid="uid://c4iof3ou2x8m4" path="res://Assets/Sounds/beam-fire-282361.mp3" id="5_nibeo"]
+[ext_resource type="AudioStream" uid="uid://b4y3uhw4ml0ef" path="res://Assets/Sounds/MetalCoffin_Shoot_01.mp3" id="5_thi61"]
+[ext_resource type="AudioStream" uid="uid://bpawlpw8gd32w" path="res://Assets/Sounds/MetalCoffin_Shoot_02.mp3" id="6_o86go"]
 [ext_resource type="PackedScene" uid="uid://5tjx6x3nbk1e" path="res://Scenes/Card_Fight/AtackEffects/ImpactEffects/Buff.tscn" id="6_wgv2n"]
 [ext_resource type="Gradient" uid="uid://d4miprpqrdwuy" path="res://Scenes/Card_Fight/AtackEffects/Trail.tres" id="7_mge27"]
+[ext_resource type="AudioStream" uid="uid://bjxh2cloj4nlm" path="res://Assets/Sounds/MetalCoffin_Shoot_03.mp3" id="7_nibeo"]
 [ext_resource type="Texture2D" uid="uid://bjngt28xdoq47" path="res://Assets/Particles/Zoin's Flame Trail 5.png" id="8_8ficf"]
 [ext_resource type="Script" uid="uid://cmkc6lix20rjb" path="res://Scenes/MapShips/Trail_Line/trail_line.gd" id="9_1k2qq"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3t061"]
+streams_count = 3
+stream_0/stream = ExtResource("5_thi61")
+stream_1/stream = ExtResource("6_o86go")
+stream_2/stream = ExtResource("7_nibeo")
 
 [sub_resource type="Curve" id="Curve_7uvac"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="MissileThing" type="Node2D" unique_id=1959528193 node_paths=PackedStringArray("InitialParticle", "SoundNode", "Trail")]
+[node name="MissileThing" type="Node2D" unique_id=1959528193 node_paths=PackedStringArray("SoundNode", "Trail")]
 rotation = -1.5708
 script = ExtResource("1_3rcgl")
 speed = 30
@@ -23,14 +31,13 @@ wiggle_amplitude = 0.0
 wiggle_frequency = 0.0
 ExplosionSound = ExtResource("2_6c78g")
 FireSound = ExtResource("3_thi61")
-InitialParticle = NodePath("MultiParticleExample1")
 SoundNode = NodePath("MissileCruise")
 Trail = NodePath("TrailLine2")
 
 [node name="MultiParticleExample1" parent="." unique_id=1279494245 instance=ExtResource("4_o86go")]
 
 [node name="MissileCruise" type="AudioStreamPlayer" parent="." unique_id=2064028885]
-stream = ExtResource("5_nibeo")
+stream = SubResource("AudioStreamRandomizer_3t061")
 volume_db = -5.0
 pitch_scale = 1.13803
 bus = &"Sounds"

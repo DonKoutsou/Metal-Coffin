@@ -7,7 +7,7 @@ uniform sampler2D GroundTexture2: repeat_enable, filter_linear_mipmap;
 uniform sampler2D GroundTexture3: repeat_enable, filter_linear_mipmap;
 uniform sampler2D GroundTexture4: repeat_enable, filter_linear_mipmap;
 
-uniform sampler2D pathMap : repeat_enable, filter_linear_mipmap;
+global uniform sampler2D PathMap: repeat_enable, filter_linear_mipmap;
 
 uniform sampler2D ground_dip: repeat_enable, filter_linear_mipmap;
 
@@ -34,7 +34,7 @@ uniform vec2 Scale4;
 const float z = 0.25;
 
 void fragment() {
-	vec2 uv = (UV + offset) * z;
+	vec2 uv = (UV - vec2(0.5, 0.5) + offset) * z;
 	// Scale the UVs for the main textures
 	vec2 uv1 = uv * Scale1;
 	vec2 uv2 = uv * Scale2;
@@ -65,7 +65,7 @@ void fragment() {
 	//texNormal1.b = clamp(texNormal1.b + patternNoise, 0, 1);
 	//texNormal2.b = clamp(texNormal2.b + patternNoise, 0, 1);
 	// Blend colors based on sampled noise
-	vec4 p = textureLod(pathMap, uvnoise, Path_LOD);
+	vec4 p = textureLod(PathMap, uvnoise, Path_LOD);
 	float path = min(1.0, p.r + p.g);
 	
 	vec4 fincol = mix(texColor1, texColor2, min(1,ground_dip_mask.r + patternNoise.g + path));

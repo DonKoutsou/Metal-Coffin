@@ -28,7 +28,7 @@ var RefuelSpot : MapSpot
 var RefugeSpot : MapSpot
 #Filled with player ships when they can see this ship
 var VisibleBy : Array[Node2D]
-
+var LastSeenPos : Vector3
 #var LOD : int = 0
 var Captured : bool
 var BTree : BeehaveTree
@@ -501,8 +501,8 @@ func OnShipUnseen(UnSeenBy : Node2D) -> void:
 	for g : HostileShip in GetDock().GetDockedShips():
 		g.VisibleBy.erase(UnSeenBy)
 		
-	#if (VisibleBy.size() == 0):
-		#ExposedValue = 0
+	if (VisibleBy.size() == 0):
+		LastSeenPos = Vector3(global_position.x, Altitude, global_position.y)
 	#$Radar/Radar_Range.visible = VisibleBt.size() > 0
 
 

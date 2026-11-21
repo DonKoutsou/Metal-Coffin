@@ -314,7 +314,7 @@ func _HandleLanding(delta : float) -> void:
 	var NewAltitude = clamp(TargetAltitude, CurrentLandAltitude, STAT_CONST.MAX_ALT)
 
 	if (Altitude != NewAltitude):
-		UpdateAltitude(move_toward(Altitude, NewAltitude, delta * 100))
+		UpdateAltitude(move_toward(Altitude, NewAltitude, delta * 500))
 		var landed = Landed()
 		if (landed):
 			OnLanded()

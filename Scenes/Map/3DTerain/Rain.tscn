@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dkk3hl8k7sp70"]
+
+[ext_resource type="ArrayMesh" uid="uid://bt3itapo1blh6" path="res://Scenes/Map/3DTerain/RainMesh.obj" id="1_pusqv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1x6x"]
+blend_mode = 1
+cull_mode = 2
+specular_mode = 2
+disable_receive_shadows = true
+distance_fade_mode = 2
+distance_fade_max_distance = 60.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j1x6x"]
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+emission_shape_offset = Vector3(0, 15, 0)
+emission_shape_scale = Vector3(50, 1, 50)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.2
+emission_ring_cone_angle = 90.0
+angle_min = -720.0
+angle_max = 720.0
+direction = Vector3(1.145, -1, 0)
+spread = 5.0
+initial_velocity_min = 150.0
+initial_velocity_max = 180.0
+gravity = Vector3(0, 0, 0)
+
+[node name="GPUParticles3D3" type="GPUParticles3D" unique_id=1381331229]
+material_override = SubResource("StandardMaterial3D_j1x6x")
+cast_shadow = 0
+amount = 500
+lifetime = 0.3
+transform_align = 2
+process_material = SubResource("ParticleProcessMaterial_j1x6x")
+draw_pass_1 = ExtResource("1_pusqv")

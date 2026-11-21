@@ -40,8 +40,8 @@ func _ready() -> void:
 	
 	Going = true
 	
-	SoundNode.pitch_scale = randf_range(0.8, 1.2)
-	SoundNode.play()
+	#SoundNode.pitch_scale = randf_range(0.8, 1.2)
+	
 	var S = DeletableSound.new()
 	S.stream = FireSound
 	add_child(S)
@@ -58,7 +58,7 @@ func _ready() -> void:
 	initialParticle.burst()
 	await initialParticle.Finished
 	initialParticle.queue_free()
-	
+	SoundNode.play()
 	var pos = Target.global_position
 	if (Target is Control): #if control center it
 		pos += Target.size / 2
@@ -99,7 +99,7 @@ func _process(delta: float) -> void:
 			curve_intensity = base_curve_intensity * (distance / 100)
 		
 		# Interpolate angle for smooth turning
-		current_angle = lerp_angle(current_angle, target_angle, curve_intensity)
+		current_angle = lerp_angle(current_angle, target_angle, curve_intensity * delta * 80)
 
 		# Add wiggling effect
 		current_angle += sin((Time.get_ticks_msec() + randStart) * wiggle_frequency) * deg_to_rad(wiggle_amplitude) * min(1, (distance / 100))
@@ -111,7 +111,7 @@ func _process(delta: float) -> void:
 		
 		position += Vector2(cos(rotation), sin(rotation)) * speed * delta * 80
 	
-	if (global_position.distance_squared_to(pos) < 1000 or counter > 1):
+	if (global_position.distance_squared_to(pos) < 1000 or counter > 0.2):
 		global_position = pos
 		var EndingParticle : BurstParticleGroup2D = endParticle.instantiate()
 		add_child(EndingParticle)
@@ -126,6 +126,7 @@ func _process(delta: float) -> void:
 		S.stream = ExplosionSound
 		get_parent().get_parent().add_child(S)
 		S.play()
+		S.volume_db = 5
 		S.pitch_scale = randf_range(0.8, 1.2)
 		await EndingParticle.Finished
 		queue_free()

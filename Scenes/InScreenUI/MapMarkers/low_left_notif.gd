@@ -10,6 +10,7 @@ var ShowingStats : Dictionary
 
 var EntityToFollow : Node2D
 var camera : Camera2D
+var IsTriD : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	UpdateCameraZoom(Map.GetCameraZoom())
@@ -45,6 +46,8 @@ func OnShipDeparted(_DepartedFrom : MapSpot):
 	queue_free()
 
 func UpdateCameraZoom(NewZoom : float) -> void:
+	if (IsTriD):
+		return
 	DetailPanel.scale = Vector2(1,1) / NewZoom
 	UpdateLine(NewZoom)
 	Line.width =  1.5 / NewZoom
@@ -53,7 +56,10 @@ func UpdateCameraZoom(NewZoom : float) -> void:
 func UpdateLine(Zoom : float)-> void:
 	var locp = get_closest_point_on_rect(ShipDetailLabel.get_global_rect(),DetailPanel.global_position)
 	Line.set_point_position(1, locp - Line.global_position)
-	Line.set_point_position(0, global_position.direction_to(locp) * 30 / Zoom)
+	if (IsTriD):
+		Line.set_point_position(0, global_position.direction_to(locp) * 30)
+	else:
+		Line.set_point_position(0, global_position.direction_to(locp) * 30 / Zoom)
 	
 func UpdateSignRotation() -> void:
 	DetailPanel.rotation += 0.01

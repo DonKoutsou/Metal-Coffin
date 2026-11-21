@@ -75,4 +75,5 @@ EventList = Dictionary[int, Object]({
 [node name="Map" parent="." unique_id=1572158328 instance=ExtResource("12_11aq8")]
 VillageAmm = 10
 CapitalAmm = 6
-SpawningBounds = Vector2(15000, 250000)
+SpawningBounds = Vector2(18000, 36000)
+SpawningOffsets = Vector2(18000, 0)

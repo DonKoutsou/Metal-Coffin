@@ -2,6 +2,7 @@
 extends TextureRect
 
 @export var NoiseSize : int = 1024
+@export var SeaMask : Texture2D
 @export_group("Ground")
 @export var GroundVisualNoise : NoiseTexture2D
 @export var GroundVisualNoiseMask : NoiseTexture2D
@@ -80,3 +81,33 @@ func GenerateGroundVisualTexture() -> void:
 	var GroundMaskError = MaskT.save_png("res://Scenes/Map/WeatherMan/Noises/Ground/TEX_GroundVisualNoiseMask.png")
 	print("Saving Ground Noise Mask Map Resault : {0}".format([GroundMaskError]))
 	#ResourceSaver.save(ImageTexture.create_from_image(MaskT), "res://Noises/Ground/TEX_GroundVisualNoiseMask.tres",ResourceSaver.FLAG_NONE)
+
+func multiply_images(image1: Image, image2: Image) -> Image:
+	var width = image1.get_width()
+	var height = image1.get_height()
+
+	assert(
+		width == image2.get_width() and
+		height == image2.get_height(),
+        "Images must have the same dimensions!"
+	)
+
+	var result = Image.create(
+		width, height, false, Image.FORMAT_RGBA8
+	)
+
+	for y in range(height):
+		for x in range(width):
+			var c1 = image1.get_pixel(x, y)
+			var c2 = image2.get_pixel(x, y)
+
+			var color = Color(
+				c1.r * c2.r,
+				c1.g * c2.g,
+				c1.b * c2.b,
+				c1.a * c2.a
+			)
+
+			result.set_pixel(x, y, color)
+
+	return result
