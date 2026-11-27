@@ -1,6 +1,6 @@
 shader_type spatial;
 
-render_mode world_vertex_coords, vertex_lighting;
+render_mode world_vertex_coords, vertex_lighting, depth_prepass_alpha;
 
 uniform float PathIn :hint_range(0.0, 1.0, 0.01);
 uniform vec2 H = vec2(1.0,1.0);
@@ -44,11 +44,26 @@ uniform float WaterDispAmm :hint_range(0.0, 1.0, 0.01);
 global uniform float FADE_DISTANCE_START;
 global uniform float FADE_DISTANCE_END;
 global uniform bool TriDTopography;
-global uniform sampler2D PathMap: repeat_enable, filter_linear_mipmap;
+global uniform sampler2D PathMap: repeat_disable, filter_linear_mipmap;
 //Varying
 varying vec2 wUv;
 varying float height ;
 uniform vec2 of;
+
+
+group_uniforms Water;
+uniform vec3 albedo : source_color;
+uniform sampler2D water_texture1;
+uniform sampler2D noise_texture;
+uniform vec2 scroll_speed1 = vec2(0.05, 0.0);
+uniform vec2 scroll_speed2 = vec2(-0.03, 0.0);
+uniform float blend_factor = 0.5;
+uniform vec2 scale1 = vec2(1.0, 1.0);
+uniform vec2 scale2 = vec2(1.0, 1.0);
+uniform float wave_strength = 1.0;
+uniform float wave_scale = 0.02;
+
+global uniform float Time;
 
 void vertex() {
 	wUv = ((vec2(VERTEX.x, VERTEX.z)) * NoiseScale) * 0.001  + of;
@@ -66,10 +81,10 @@ void vertex() {
 	if (!TriDTopography)
 	{
 		vec4 path = texture(PathMap, wUv);
-		p = min(1, path.r + path.g);
+		p = min(1, path.r + path.g) * (1.0 - waterMask);
 	}
 	
-	height += ((disp - 0.5) * 2.0) * dispAmm * groundMask;
+	height += ((disp - 0.5) * 2.0) * dispAmm * groundMask * ( 1.0 - waterMask);
 	height -= WaterDispAmm * waterMask;
 	//height -= max(0.03, disp * dispAmm * 5.0) * waterMask;
 	//height += disp * dispAmm * 0.1 * (1.0 - patternNoise.b);
@@ -77,6 +92,12 @@ void vertex() {
 	float h = (height- (p * PathIn) - 0.5) * 2.0;
 	
 	VERTEX.y = h * H.x;
+	
+	//vec2 global_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+    float noise_value = texture(noise_texture, vec2(VERTEX.x, VERTEX.z) * wave_scale).r;
+    float wave = sin(VERTEX.x * 0.2 + VERTEX.y * 0.2 + Time + noise_value * 10.0) * wave_strength;
+    VERTEX.y += wave * patternNoise.b;
+	//height += wave * patternNoise.b;
 }
 
 void fragment() {
@@ -100,9 +121,10 @@ void fragment() {
 	vec2 uv5 = uv * Scale5;
 	vec2 uvnoise = uv;
 	float l = max(0, fade_distance - startingLOD);
+	vec3 patternNoise = textureLod(NoiseTexture, uvnoise, l * maskLOD).rgb; // Sample red channel for noise; adjust scale as needed
 	if (TriDTopography)
 	{
-		vec3 patternNoise = textureLod(NoiseTexture, uvnoise, l * maskLOD).rgb; // Sample red channel for noise; adjust scale as needed
+		
 
 		float groundMask = patternNoise.g;
 		vec3 sand = texture(GroundTexture2, uv2).rgb;
@@ -116,8 +138,6 @@ void fragment() {
 	}
 	else
 	{
-		
-		vec3 patternNoise = textureLod(NoiseTexture, uvnoise, l * maskLOD).rgb; // Sample red channel for noise; adjust scale as needed
 		// Sample colors from the textures
 		vec4 texColor1 = texture(GroundTexture, uv1);
 		vec4 texColor2 = texture(GroundTexture2, uv2);
@@ -146,7 +166,7 @@ void fragment() {
 		
 		fincol = mix(fincol, texColor3, patternNoise.b);
 		fincol = mix(fincol, texColor4, patternNoise.r);
-		fincol = mix(fincol, texColor5, p);
+		fincol = mix(fincol, texColor5, p * (1.0 - patternNoise.b));
 		
 		vec3 finNorm = mix(texNormal1, texNormal2, min(1,(ground_dip_mask.r * groundMask)+ patternNoise.g));
 		finNorm = mix(finNorm, texNormal3, patternNoise.b);
@@ -157,4 +177,19 @@ void fragment() {
 		NORMAL_MAP = finNorm;
 		NORMAL_MAP_DEPTH = NormalD;
 	}
+	
+	vec2 scaledUV1 = uv * scale1;
+    vec2 scaledUV2 = uv * scale2;
+    vec2 scrolledUV1 = scaledUV1 + scroll_speed1 * Time;
+    vec2 scrolledUV2 = scaledUV2 + scroll_speed2 * Time;
+    scrolledUV1 = mod(scrolledUV1, vec2(1.0, 1.0));
+    scrolledUV2 = mod(scrolledUV2, vec2(1.0, 1.0));
+
+    vec3 water_color1 = mix(vec3(1.0), albedo, 1.0 - texture(water_texture1, scrolledUV1).r);
+    vec3 water_color2 = mix(vec3(1.0), albedo, 1.0 - texture(water_texture1, scrolledUV2).r);
+    vec3 blended_water_color = mix(water_color1, water_color2, blend_factor);
+	
+	blended_water_color = mix(blended_water_color, texture(gr, vec2(1.0 - height, 0)).rgb, 0.6);
+	
+    ALBEDO = mix(blended_water_color.rgb, ALBEDO, 1.0 - patternNoise.b);
 }

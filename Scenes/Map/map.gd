@@ -449,7 +449,7 @@ func GenerateMapThreaded() -> void:
 	var CapitalCitySpots : Array[int] = []
 	
 	for z in CapitalAmm:
-		var spot = roundi(MapSize/CapitalAmm * (z + 1)) - Rand.InstanceRandom.RandIRange(2, 5)
+		var spot = roundi(sorted_positions.size()/CapitalAmm * (z + 1)) - Rand.InstanceRandom.RandIRange(2, 5)
 		CapitalCitySpots.append(spot)
 		CitySpots.erase(spot)
 	
@@ -457,7 +457,7 @@ func GenerateMapThreaded() -> void:
 	var VillageSpots : Array[int] = []
 
 	for z in VillageAmm:
-		var spot = roundi(MapSize/VillageAmm * z)
+		var spot = roundi(sorted_positions.size()/VillageAmm * z)
 		if (CapitalCitySpots.has(spot)):
 			spot += 1
 		VillageSpots.append(spot)

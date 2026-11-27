@@ -134,6 +134,7 @@ ControllerEvH = ExtResource("4_t450r")
 curTime = 20.645
 
 [node name="CamPivor" type="Node3D" parent="." unique_id=247184554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1944.0591, 0, -2793.1848)
 
 [node name="CamRotPivot" type="Node3D" parent="CamPivor" unique_id=416849353]
 
@@ -156,7 +157,7 @@ visible = false
 texture = ExtResource("4_dmekr")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CamPivor/CamRotPivot/Camera3D" unique_id=1262313200]
-transform = Transform3D(1.1919771e-08, 0, -1.0000001, -0.41457787, 0.90993285, -4.9459117e-09, 0.9095429, 0.41475558, 1.0850842e-08, 0, -3.5968933, -13.936584)
+transform = Transform3D(1.1919771e-08, 0, -1.0000001, -0.41457787, 0.90993285, -4.9459117e-09, 0.9095429, 0.41475558, 1.0850842e-08, 0, -3.6743164, -13.972168)
 layers = 2
 extra_cull_margin = 2.0
 mesh = ExtResource("5_v1a1b")
@@ -212,7 +213,7 @@ cast_shadow = 0
 [node name="GPUParticles3D3" parent="CamPivor" unique_id=1381331229 instance=ExtResource("15_4tlck")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1896535191]
-transform = Transform3D(-7.214954e-09, 0.4174705, -0.9086904, -7.944024e-08, -0.9086904, -0.4174705, -1, 6.9174554e-08, 3.9720117e-08, 0, 0, 0)
+transform = Transform3D(1.9324915e-08, 0.4174705, -0.9086904, -1.3720845e-07, -0.9086904, -0.4174705, -1, 1.3274757e-07, 3.9720117e-08, 0, 0, 0)
 visible = false
 light_color = Color(0.31448513, 0.26531354, 0.21252999, 1)
 light_angular_distance = 6.0
@@ -231,7 +232,7 @@ shadow_caster_mask = 4293935105
 directional_shadow_mode = 0
 
 [node name="MeshInstance3D" parent="." unique_id=1717089860 instance=ExtResource("14_51go2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -900, 0, -900)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1044, 0, -3693.6)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=670798626]
 environment = SubResource("Environment_1vivr")

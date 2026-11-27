@@ -203,6 +203,7 @@ func  _ready() -> void:
 	
 	
 var WeatherManagerUpdate : float
+var t : float = 0
 
 func _physics_process(delta: float) -> void:
 	if (World.WORLDST != World.WORLDSTATE.NORMAL):
@@ -216,6 +217,9 @@ func _physics_process(delta: float) -> void:
 	var CurrentDelta = delta * SimulationManager.SimSpeed()
 	
 	UpdatePlayerShips(CurrentDelta, delta)
+
+	t += CurrentDelta
+	RenderingServer.global_shader_parameter_set("Time", t)
 	
 	if (!SimulationManager.Paused):
 		time.Update(CurrentDelta)

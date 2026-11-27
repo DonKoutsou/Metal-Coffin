@@ -2,6 +2,7 @@
 extends TextureRect
 
 @export var NoiseText : NoiseTexture2D
+@export var HFNoiseText : NoiseTexture2D
 @export var NoiseSize : int = 1024
 @export var SeaMask : Texture2D
 
@@ -74,6 +75,10 @@ func ImageGradient(grad : Gradient, s : Vector2) -> Image:
 	
 	var originalHeight = NoiseText.get_image()
 	originalHeight.resize(width, height, Image.INTERPOLATE_BILINEAR)
+	
+	var highFreqDetails = HFNoiseText.get_image()
+	highFreqDetails.resize(width, height, Image.INTERPOLATE_BILINEAR)
+	
 	var seaImage = SeaMask.get_image()
 	seaImage.resize(width, height, Image.INTERPOLATE_BILINEAR)
 	
@@ -85,8 +90,12 @@ func ImageGradient(grad : Gradient, s : Vector2) -> Image:
 			
 			var originalCol = originalHeight.get_pixelv(Vector2i(x, y))
 			var originalVal = Desaturate(originalCol)
-				
-			var finalVal = originalVal * seavalue
+			
+			var highFreqCol = highFreqDetails.get_pixelv(Vector2i(x, y))
+			var highFreqVal = min(Desaturate(highFreqCol) - 0.5, 0) #bring it to the -0.5 to 0.5 range and then cap it so we either get 0 or less
+			highFreqVal *= 1 - seavalue #Make high detail stronger to the sea
+			
+			var finalVal = (originalVal + highFreqVal) * seavalue
 			
 			var gradValue = grad.sample(1.0 - finalVal)
 
