@@ -222,9 +222,9 @@ func UpdateCameraPos(relativeMovement : Vector2, Unfocus : bool = true, FromSelf
 	var extent = get_viewport_rect().size / 2 / zoom.x
 	
 	var maxposY : Vector2 = Vector2(3000 - extent.y, WorldBounds.y - 3000 + extent.y)
-	var maxposX : Vector2 = Vector2(-((WorldBounds.x + 3000) / 2 - extent.x) - 1000, ((WorldBounds.x + 3000) / 2 - extent.x) + 1000)
-	maxposY += Vector2(WorldSpawnOffset.y, WorldSpawnOffset.y)
-	maxposX += Vector2(WorldSpawnOffset.x, WorldSpawnOffset.x)
+	var maxposX : Vector2 = Vector2(extent.x - 1000, ((WorldBounds.x + 3000) - extent.x) + 1000)
+	#maxposY += Vector2(WorldSpawnOffset.y, WorldSpawnOffset.y)
+	#maxposX += Vector2(WorldSpawnOffset.x, WorldSpawnOffset.x)
 	
 	var rel = relativeMovement / zoom
 	var newpos = Vector2(clamp(position.x - rel.x, maxposX.x, maxposX.y) ,clamp(position.y - rel.y, maxposY.y, maxposY.x) )
@@ -264,7 +264,7 @@ func _physics_process(delta: float) -> void:
 		#CloudMat.set_shader_parameter("custom_time", CloudTime)
 		CloudOffset += WeatherMan.WindDirection * (SimulationManager.SimSpeed() / 10000)
 		cloudNoise.offset.z += delta * SimulationManager.SimSpeed() / 10
-		CloudMat.set_shader_parameter("Offset", CloudOffset)
+		RenderingServer.global_shader_parameter_set("Cloud_Offset", CloudOffset)
 		#NoiseNormalTexture.noise.fractal_lacunarity = clamp(NoiseNormalTexture.noise.fractal_lacunarity + (randf_range(-0.001,0.001) * SimulationManager.SimSpeed()), 1, 2)
 		#CloudMat.set_shader_parameter("fractal_lacunarity", clamp(l + randf_range(-0.01,0.01), 1,2))
 	
@@ -336,9 +336,9 @@ func ForceCamPosition(Pos : Vector2) -> void:
 	var extent = get_viewport_rect().size / 2 / zoom.x
 	
 	var maxposY : Vector2 = Vector2(3000 - extent.y, WorldBounds.y - 3000 + extent.y)
-	var maxposX : Vector2 = Vector2(-((WorldBounds.x + 3000) / 2 - extent.x) - 1000, ((WorldBounds.x + 3000) / 2 - extent.x) + 1000)
-	maxposY += Vector2(WorldSpawnOffset.y, WorldSpawnOffset.y)
-	maxposX += Vector2(WorldSpawnOffset.x, WorldSpawnOffset.x)
+	var maxposX : Vector2 = Vector2(-(- extent.x) - 1000, ((WorldBounds.x + 3000) - extent.x) + 1000)
+	#maxposY += Vector2(WorldSpawnOffset.y, WorldSpawnOffset.y)
+	#maxposX += Vector2(WorldSpawnOffset.x, WorldSpawnOffset.x)
 	
 	var newpos = Vector2(clamp(Pos.x, maxposX.x, maxposX.y) ,clamp(Pos.y, maxposY.y, maxposY.x) )
 	var relativeMovement = newpos - global_position

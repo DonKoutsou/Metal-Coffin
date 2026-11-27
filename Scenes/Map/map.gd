@@ -64,6 +64,8 @@ var GenThread : Thread
 var EventThread : Thread
 var Mut : Mutex
 
+var MinDistanceSQ : float = MinDistance * MinDistance
+var MaxDistanceSQ : float = MaxDistance * MaxDistance
 
 static var Instance : Map
 static var IsTriD : bool
@@ -92,6 +94,7 @@ func _ready() -> void:
 	MapPointerMan.TargetSpotSelected.connect(MoveTargetSpotSelected)
 	UIEventH.TriDToggled.connect(Toggle3DView)
 	UIEventH.TopoPressed.connect(ToggleTopo)
+	UIEventH.LightToggled.connect(DTerain.instance.ToggleHeadLight)
 
 func Update(delta : float) -> void:
 	_ScreenUI.Update(delta)
@@ -420,6 +423,8 @@ func MoveTargetSelected(Target : MapShip) -> void:
 
 
 func GenerateMap() -> void:
+	MinDistanceSQ = MinDistance * MinDistance
+	MaxDistanceSQ = MaxDistance * MaxDistance
 	#if (SpotList.size() == 0):
 	GenThread = Thread.new()
 	GenThread.start(GenerateMapThreaded)
@@ -535,7 +540,7 @@ func sort_positions_by_y(positions: Array) -> Array:
 #--------------------------------------------------------------------------------
 ##Generation of map points
 func poisson_disk_sampling(region_size: Vector2, max_samples: int = 0) -> Array:
-	const K := 45 # samples per point
+	const K := 90 # samples per point
 	
 	var cell_size = MinDistance / sqrt(2)
 	var grid_size = Vector2(ceil(region_size.x / cell_size), ceil(region_size.y / cell_size))
@@ -547,9 +552,12 @@ func poisson_disk_sampling(region_size: Vector2, max_samples: int = 0) -> Array:
 	var spawn_points = []
 	
 	#start from 0 height and move up
-	var initial_point = Vector2(Rand.InstanceRandom.RandFRange(-region_size.x / 2, region_size.x / 2) , 0)
+	var initial_point = Vector2(0 , 0)
 	
-	points.append(initial_point + SpawningOffsets)
+	while !IsOnLand(initial_point):
+		initial_point += Vector2(50, -50)
+	
+	points.append(initial_point)
 	spawn_points.append(initial_point)
 	grid[_grid_index(initial_point, cell_size, grid_size, region_size)] = initial_point
 	
@@ -568,7 +576,7 @@ func poisson_disk_sampling(region_size: Vector2, max_samples: int = 0) -> Array:
 			
 			#If we found a point that works we add it to points and spawnpoints and break out of loop
 			if _is_valid(candidate, region_size, cell_size, grid, grid_size):
-				points.append(candidate + SpawningOffsets)
+				points.append(candidate)
 				spawn_points.append(candidate)
 				grid[_grid_index(candidate, cell_size, grid_size, region_size)] = candidate
 				found = true
@@ -584,11 +592,10 @@ func poisson_disk_sampling(region_size: Vector2, max_samples: int = 0) -> Array:
 ##Used to evaluate points
 func _is_valid(point: Vector2, region_size: Vector2, cell_size: float, grid: Array, grid_size: Vector2) -> bool:
 	# Check within bounds
-	if point.x < -region_size.x/2 or point.x >= region_size.x / 2 or point.y < -region_size.y or point.y >= 0:
+	if point.x < 0 or point.x >= region_size.x or point.y < -region_size.y or point.y >= 0:
 		return false
-	
-	var alt = TopographyMap.GetAltitudeAtGlobalPosition(point + SpawningOffsets)
-	if (alt <= 0):
+
+	if (!IsOnLand(point)):
 		return false
 	
 	var has_close := false
@@ -602,20 +609,24 @@ func _is_valid(point: Vector2, region_size: Vector2, cell_size: float, grid: Arr
 			if other == null:
 				continue
 
-			var dist := point.distance_to(other)
+			var dist := point.distance_squared_to(other)
 
-			if dist < MinDistance:
+			if dist < MinDistanceSQ:
 				return false
 
-			if dist < MaxDistance:
+			if dist < MaxDistanceSQ:
 				has_close = true
 				
 	return has_close
 
+func IsOnLand(point : Vector2) -> bool:
+	var alt = TopographyMap.GetAltitudeAtGlobalPosition(point)
+	return alt > -500
+
 func _grid_cell(point: Vector2,cell_size: float,region_size: Vector2,grid_size: Vector2) -> Vector2i:
 
 	var local := point - Vector2(
-		-region_size.x / 2.0,
+		0,
 		-region_size.y
 	)
 

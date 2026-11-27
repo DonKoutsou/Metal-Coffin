@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bjsxahv83w2pm" path="res://Scenes/World/world.gd" id="1_sc0wx"]
 [ext_resource type="Resource" uid="uid://cl03ayn238giq" path="res://Resources/Funds/PlayerWallet.tres" id="3_inc6i"]
 [ext_resource type="PackedScene" uid="uid://o2g164rxtchr" path="res://Scenes/GlobalManagers/Controller/ship_controller.tscn" id="3_w0bku"]
-[ext_resource type="Resource" uid="uid://caroffy3ubxip" path="res://Resources/Captains/PlayerCaptains/Craden.tres" id="4_lqys3"]
 [ext_resource type="PackedScene" uid="uid://ccmwul4ncd4dx" path="res://Scenes/Enemies/commander.tscn" id="10_15dwo"]
 [ext_resource type="Script" uid="uid://bhjvlymp807sj" path="res://MetalEngineBase/Clock/clock.gd" id="12_0d0er"]
 [ext_resource type="PackedScene" uid="uid://cyujmksfffet" path="res://Scenes/Map/map.tscn" id="12_11aq8"]
@@ -51,7 +50,7 @@ IntroDialogues = "uid://bp2fjcc2ddc5x"
 PrologueDialgues = "uid://dbpg7tbyy6xmc"
 
 [node name="ShipController" parent="." unique_id=1833243847 instance=ExtResource("3_w0bku")]
-PlayerCaptain = ExtResource("4_lqys3")
+PlayerCaptain = "uid://caroffy3ubxip"
 
 [node name="Clock" type="Node" parent="." unique_id=772525275]
 script = ExtResource("12_0d0er")
@@ -73,7 +72,8 @@ EventList = Dictionary[int, Object]({
 })
 
 [node name="Map" parent="." unique_id=1572158328 instance=ExtResource("12_11aq8")]
+MapSize = 150
 VillageAmm = 10
 CapitalAmm = 6
-SpawningBounds = Vector2(18000, 36000)
-SpawningOffsets = Vector2(18000, 0)
+SpawningBounds = Vector2(36000, 36000)
+SpawningOffsets = Vector2(18000, -2000)

@@ -46,7 +46,7 @@ TUT_Aproach_Text,You are reaching one of the many friendly [color=#ffc315]villag
 TUT_TownShop_Title,Towns,
 TUT_TownShop_Text,"When landing on a town you are able to refuel, repair, rearm and upgrade your fleet.[p][p]Each city provides certain bonuses to the price and speed of one or all services. The bonuses can be seen on the left bellow the port's name. Drag on the sliders to buy or sell the shown resource.",
 TUT_UpgradeShop_Title,Workshop,
-TUT_UpgradeShop_Text,In the workshop you can inspect your fleet and choose parts to [color=#ffc315]Upgrade[/color] or [color=#ffc315]Install[/color].\nUpgraded parts provide better stats and also extra [color=#ffc315]Cards[/color] for the ship's [color=#ffc315]deck[/color].\nEach ship can have only one of their parts being upgraded at each time.\n[color=#ffc315]Upgrade[/color] progress updates only while the simulation is running.,
+TUT_UpgradeShop_Text,"In the workshop you can inspect your fleet and choose parts to [color=#ffc315]Upgrade[/color], [color=#ffc315]Install[/color] or [color=#ffc315]Repair[/color].[p]Damaged parts will not provide their full stat's to the ship so make sure to keep your ship healthy.[p]Upgraded parts provide better stats and also extra [color=#ffc315]Cards[/color] for the ship's [color=#ffc315]deck[/color].[p]Each ship can have only one of their parts being upgraded at each time.\n[color=#ffc315]Upgrade[/color] progress updates only while the simulation is running.",
 TUT_WorldView_Title,Worldview Checks,
 TUT_WorldView_Text,Certain dialogue options require a stat check to happen.\nThis check will determine if the option will have the outcome you want or not.,
 TUT_CameraControl_Title,Camera Controls,

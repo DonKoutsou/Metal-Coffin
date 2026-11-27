@@ -253,36 +253,53 @@ func _heap_pop(heap: Array) -> Array:
 	
 
 func _prim_mst_optimized(cities: Array) -> Array:
-	var num_cities = cities.size()
+	var num_cities: int = cities.size()
 	if num_cities <= 1:
 		return []
-	
-	var connected = PackedInt32Array()
-	connected.append(0)  # Start with the first city connected
-	
-	var edge_min_heap = []
-	var mst_edges = []
 
-	# Add all edges from city 0 to the heap
-	for i in range(1, num_cities):
-		var distance = cities[0].distance_to(cities[i])
-		_heap_push(edge_min_heap, [distance, 0, i])
+	var connected := PackedByteArray()
+	connected.resize(num_cities)
+	connected.fill(0)
 
-	while connected.size() < num_cities:
-		# Pop the smallest edge from the heap
-		var min_edge = _heap_pop(edge_min_heap)
-		#var dist = min_edge[0]
-		var u = min_edge[1]
-		var v = min_edge[2]
+	var min_dist := PackedFloat64Array()
+	min_dist.resize(num_cities)
+	min_dist.fill(INF)
 
-		if not connected.has(v):
-			connected.append(v)
-			mst_edges.append([cities[u], cities[v]])
+	var parent := PackedInt32Array()
+	parent.resize(num_cities)
+	parent.fill(-1)
 
-			# Add all edges from this newly connected city to the heap
-			for j in range(num_cities):
-				if not connected.has(j):
-					var new_distance = cities[v].distance_to(cities[j])
-					_heap_push(edge_min_heap, [new_distance, v, j])
+	var mst_edges := []
+	min_dist[0] = 0.0
+
+	for i in range(num_cities):
+		var u: int = -1
+		var best_dist: float = INF
+
+		# Find the closest unconnected city
+		for j in range(num_cities):
+			if connected[j] == 0 and min_dist[j] < best_dist:
+				best_dist = min_dist[j]
+				u = j
+
+		if u == -1:
+			break
+
+		connected[u] = 1
+
+		var current_city: Vector2 = cities[u]
+
+		# Add the edge to the MST
+		if parent[u] != -1:
+			mst_edges.append([cities[parent[u]], current_city])
+
+		# Update the closest distance for each unconnected city
+		for v in range(num_cities):
+			if connected[v] == 0:
+				var dist: float = current_city.distance_squared_to(cities[v])
+
+				if dist < min_dist[v]:
+					min_dist[v] = dist
+					parent[v] = u
 
 	return mst_edges

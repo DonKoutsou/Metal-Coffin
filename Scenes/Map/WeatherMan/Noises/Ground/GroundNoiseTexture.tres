@@ -1,0 +1,11 @@
+[gd_resource type="NoiseTexture2D" format=3 uid="uid://bov4rlc4c7gu5"]
+
+[ext_resource type="FastNoiseLite" uid="uid://f0bcp4v0xei2" path="res://Scenes/Map/WeatherMan/Noises/Ground/GroundNoise.tres" id="1_ptt4q"]
+
+[resource]
+width = 2048
+height = 2048
+noise = ExtResource("1_ptt4q")
+seamless = true
+invert = true
+seamless_blend_skirt = 1.0

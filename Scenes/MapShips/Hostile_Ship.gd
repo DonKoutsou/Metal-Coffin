@@ -316,20 +316,21 @@ func FigureOutPath() -> void:
 
 func CanReachDestination() -> bool:
 	var dist = GetFuelRange()
-	var actualdistance = global_position.distance_to(GetCurrentDestination())
-	return dist >= actualdistance
+	var actualdistance = global_position.distance_squared_to(GetCurrentDestination())
+	return dist * dist >= actualdistance
 
 func CanReachPosition(Pos : Vector2) -> bool:
 	var dist = GetFuelRange()
-	var actualdistance = global_position.distance_to(Pos)
-	return dist >= actualdistance
+	var actualdistance = global_position.distance_squared_to(Pos)
+	return dist * dist >= actualdistance
 
 func ToFarFromRefuel() -> bool:
 	var dist = GetFuelRange()
+	dist *= dist
 	#var DistanceToDestination = global_position.distance_to(GetCurrentDestination())
 	for g in get_tree().get_nodes_in_group("EnemyDestinations"):
 		var spot = g as MapSpot
-		if (spot.global_position.distance_to(global_position) < dist):
+		if (spot.global_position.distance_squared_to(global_position) < dist):
 			return false
 	return true
 
@@ -370,9 +371,9 @@ func IntersectPusruing() -> Vector2:
 	var pursuing_ship_velocity = PursuingShips[0].GetShipSpeedVec()
 	var pursuing_ship_speed = PursuingShips[0].GetShipSpeed() / 360
 	
-	var Distance = global_position.distance_to(pursuing_ship_position)
+	var Distance = global_position.distance_squared_to(pursuing_ship_position)
 	
-	if (Distance < 10):
+	if (Distance < 100):
 		OnReachedPursuing()
 	
 	if (pursuing_ship_speed == 0):

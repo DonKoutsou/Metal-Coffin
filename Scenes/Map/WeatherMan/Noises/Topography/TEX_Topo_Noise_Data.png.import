@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bv6n2q8gcrwnh"
-path.s3tc="res://.godot/imported/TEX_Topo_Noise_Data.png-ca9ef9aa760056aee2cd9bbd873d3a11.s3tc.ctex"
-path.etc2="res://.godot/imported/TEX_Topo_Noise_Data.png-ca9ef9aa760056aee2cd9bbd873d3a11.etc2.ctex"
+path="res://.godot/imported/TEX_Topo_Noise_Data.png-ca9ef9aa760056aee2cd9bbd873d3a11.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Data.png"
-dest_files=["res://.godot/imported/TEX_Topo_Noise_Data.png-ca9ef9aa760056aee2cd9bbd873d3a11.s3tc.ctex", "res://.godot/imported/TEX_Topo_Noise_Data.png-ca9ef9aa760056aee2cd9bbd873d3a11.etc2.ctex"]
+dest_files=["res://.godot/imported/TEX_Topo_Noise_Data.png-ca9ef9aa760056aee2cd9bbd873d3a11.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

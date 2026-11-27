@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://0c14wvj6sua0"]
+
+[ext_resource type="Shader" uid="uid://5fnnggpwl6km" path="res://Scenes/Map/3DTerain/DustParticles.gdshader" id="1_eh6uq"]
+[ext_resource type="Texture2D" uid="uid://dic62egg7dtn4" path="res://Assets/Particles/smoke_02.png" id="2_oxqxj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oxqxj"]
+render_priority = 0
+shader = ExtResource("1_eh6uq")
+shader_parameter/albedo = ExtResource("2_oxqxj")
+shader_parameter/t = 0.08999999798832
+shader_parameter/billboard = false
+shader_parameter/particle_billboard = true
+shader_parameter/y_billboard = false
+shader_parameter/keep_scale = true
+shader_parameter/dither_size = 2
+shader_parameter/alpha_scale = 0.2000000095
+
+[sub_resource type="Gradient" id="Gradient_8qr1i"]
+offsets = PackedFloat32Array(0, 0.15947467, 0.8986867, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8qr1i"]
+gradient = SubResource("Gradient_8qr1i")
+
+[sub_resource type="Curve" id="Curve_oxqxj"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2757732, 1), 0.0, 0.0, 0, 0, Vector2(0.77577317, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_4tlck"]
+curve = SubResource("Curve_oxqxj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8qr1i"]
+emission_shape_scale = Vector3(200, 200, 200)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.3
+emission_ring_cone_angle = 90.0
+angle_min = -360.0
+angle_max = 360.00003
+direction = Vector3(0, 0, -1)
+spread = 15.732
+initial_velocity_min = 5.54
+initial_velocity_max = 38.75
+angular_velocity_min = -20.000015
+angular_velocity_max = 19.999983
+gravity = Vector3(0, 0, 0)
+scale_min = 299.54
+scale_max = 546.61
+scale_curve = SubResource("CurveTexture_4tlck")
+color_ramp = SubResource("GradientTexture1D_8qr1i")
+
+[sub_resource type="QuadMesh" id="QuadMesh_xnugn"]
+
+[node name="GPUParticles3D2" type="GPUParticles3D" unique_id=2111194595]
+transform = Transform3D(1, 0, 0, 0, 0.9998547, -1.1026859e-06, 0, 1.1026859e-06, 0.9998547, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_oxqxj")
+amount = 40
+lifetime = 6.0
+process_material = SubResource("ParticleProcessMaterial_8qr1i")
+draw_pass_1 = SubResource("QuadMesh_xnugn")

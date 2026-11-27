@@ -407,7 +407,7 @@ func OnAlarmDissabled() -> void:
 func FindRefugeForShip(Ship : HostileShip) -> MapSpot:
 	#var dist = Ship.GetFuelRange()
 	
-	var DistToSpot = 9999999999
+	var DistToSpot = INF
 	
 	#var DistToEnemy = 0
 	
@@ -416,7 +416,7 @@ func FindRefugeForShip(Ship : HostileShip) -> MapSpot:
 	#var DistanceToDestination = ship.global_position.distance_to(ship.GetCurrentDestination())
 	for g in get_tree().get_nodes_in_group("EnemyDestinations"):
 		var spot = g as MapSpot
-		var D = spot.global_position.distance_to(Ship.global_position)
+		var D = spot.global_position.distance_squared_to(Ship.global_position)
 		
 		#if we cant reach it look for another
 		#if (D >= dist):
@@ -425,7 +425,7 @@ func FindRefugeForShip(Ship : HostileShip) -> MapSpot:
 		if (D > DistToSpot):
 			continue
 		
-		var DistToDanger = GetClosestKnownDanger(spot.global_position).distance_to(spot.global_position)
+		var DistToDanger = GetClosestKnownDanger(spot.global_position).distance_squared_to(spot.global_position)
 		
 		if (DistToDanger < D):
 			continue
@@ -440,9 +440,9 @@ func FindRefugeForShip(Ship : HostileShip) -> MapSpot:
 
 func GetClosestKnownDanger(Pos : Vector2) -> Vector2:
 	var Closest : Vector2
-	var Dist = 999999999999
+	var Dist = INF
 	for g in KnownEnemies:
-		var Mydist = Pos.distance_to(g.global_position)
+		var Mydist = Pos.distance_squared_to(g.global_position)
 		if (Mydist < Dist):
 			Dist = Mydist
 			Closest = g.global_position
@@ -462,7 +462,7 @@ func IsShipsPositionUnderInvestigation(Ship : MapShip) -> bool:
 	return false
 
 func FindClosestFleetToPosition(Pos : Vector2, free : bool = false, patrol : bool = false) -> HostileShip:
-	var closestdistance : float = 999999999999999
+	var closestdistance : float = INF
 	var ClosestShip : HostileShip
 	for g in Fleet:
 		if (g.Docked or g.Command != null):
@@ -473,7 +473,7 @@ func FindClosestFleetToPosition(Pos : Vector2, free : bool = false, patrol : boo
 		if (patrol):
 			if (!g.Patrol):
 				continue
-		var dist = Pos.distance_to(g.global_position)
+		var dist = Pos.distance_squared_to(g.global_position)
 		if (dist < closestdistance):
 			closestdistance = dist
 			ClosestShip = g

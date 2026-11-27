@@ -9,15 +9,15 @@ const GROUND_TEXTURE_RESOLUTION : int = 256
 ##Size of map
 const SIZE : Vector2 = Vector2(9000,9000)
 ##Data texture
-@export_file("*.png") var DataTextureFile : String
+@export var DataTextureFile : Texture2D
 
 static var DataTexture : Image
 var Mat : ShaderMaterial
 
 #-----------------------------------------------------------------------------------------------------------------
 func _ready() -> void:
-	DataTexture = Image.new()
-	DataTexture.load(DataTextureFile)
+	DataTexture = DataTextureFile.get_image()
+
 	Mat = material
 
 #-----------------------------------------------------------------------------------------------------------------

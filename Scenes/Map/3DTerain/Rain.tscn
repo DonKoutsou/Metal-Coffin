@@ -3,12 +3,13 @@
 [ext_resource type="ArrayMesh" uid="uid://bt3itapo1blh6" path="res://Scenes/Map/3DTerain/RainMesh.obj" id="1_pusqv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1x6x"]
-blend_mode = 1
 cull_mode = 2
-specular_mode = 2
+shading_mode = 2
+metallic_specular = 1.0
+roughness = 0.0
 disable_receive_shadows = true
 distance_fade_mode = 2
-distance_fade_max_distance = 60.0
+distance_fade_max_distance = 25.0
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j1x6x"]
 particle_flag_align_y = true
@@ -34,6 +35,7 @@ material_override = SubResource("StandardMaterial3D_j1x6x")
 cast_shadow = 0
 amount = 500
 lifetime = 0.3
+local_coords = true
 transform_align = 2
 process_material = SubResource("ParticleProcessMaterial_j1x6x")
 draw_pass_1 = ExtResource("1_pusqv")

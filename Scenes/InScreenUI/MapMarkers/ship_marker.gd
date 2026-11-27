@@ -134,7 +134,7 @@ func _draw() -> void:
 	#var LinesToDraw : Array[Array]
 	if (TargetShip != null):
 		if (Map.IsTriD):
-			var triDTarget = Vector3(TargetShipPos.x + 450, 0, TargetShipPos.y + 450) / 4.5 + Vector3(900, (TargetShip.Altitude / 8000.0)  * 100.0, 900)
+			var triDTarget = Vector3(TargetShipPos.x, 0, TargetShipPos.y) / 4.5 + Vector3(0, (TargetShip.Altitude / 8000.0)  * 100.0, 0)
 			var disttopos = CurrentShip.global_position.distance_to(TargetShipPos)
 			distancetotravel += disttopos
 			var origin = Vector2.ZERO
@@ -172,13 +172,13 @@ func _draw() -> void:
 	for g in TargetLocations.size():
 		if (Map.IsTriD):
 			#var triDOrigin = Vector2.ZERO
-			var triDTarget = Vector3(TargetLocations[g].x + 450, 0, TargetLocations[g].y + 450) / 4.5 + Vector3(900, (TopographyMap.GetAltitudeAtGlobalPosition(TargetLocations[g]) / 8000.0)  * 100.0, 900)
+			var triDTarget = Vector3(TargetLocations[g].x, 0, TargetLocations[g].y) / 4.5 + Vector3(0, (TopographyMap.GetAltitudeAtGlobalPosition(TargetLocations[g]) / 8000.0)  * 100.0, 0)
 			var LineOrigin = Vector2.ZERO
 			var disttopos
 			if (g > 0):
 				#triDOrigin = Vector3(CurrentShip.global_position.x + 450, 0, CurrentShip.global_position.y + 450) / 4.5 + Vector3(900, ((CurrentShip.Altitude) / 8000.0)  * 100.0, 900)
 				var originAlt = (TopographyMap.GetAltitudeAtGlobalPosition(TargetLocations[g - 1]) / 8000.0)  * 100.0
-				LineOrigin = DTerain.Get3DCam().unproject_position(Vector3(TargetLocations[g - 1].x + 450, 0, TargetLocations[g - 1].y + 450) / 4.5 + Vector3(900, originAlt, 900))
+				LineOrigin = DTerain.Get3DCam().unproject_position(Vector3(TargetLocations[g - 1].x, 0, TargetLocations[g - 1].y) / 4.5 + Vector3(0, originAlt, 0))
 				LineOrigin = to_local(LineOrigin)
 				disttopos = TargetLocations[g].distance_to(TargetLocations[g - 1])
 			else:
@@ -380,7 +380,7 @@ func Update3D(IsControlled : bool, delta : float) -> void:
 	if (AltitudeChangeCooldown == 0 and LandingNotif != null):
 		LandingNotif.queue_free()
 	
-	var triD = Vector3(CurrentShip.global_position.x + 450, 0, CurrentShip.global_position.y + 450) / 4.5 + Vector3(900, ((CurrentShip.Altitude) / 8000.0)  * 100.0, 900)
+	var triD = Vector3(CurrentShip.global_position.x, 0, CurrentShip.global_position.y) / 4.5 + Vector3(0, ((CurrentShip.Altitude) / 8000.0)  * 100.0, 0)
 	if (CurrentShip is MapShip):
 		if (!CurrentShip.Friendly()):
 			if (CurrentShip.Docked or DTerain.Get3DCam().is_position_behind(triD)):
@@ -445,7 +445,7 @@ func Update3D(IsControlled : bool, delta : float) -> void:
 					RemoveSelf.emit()
 				else:
 					UpdateTime(timepast)
-					var lastSeenTriD = Vector3(CurrentShip.LastSeenPos.x + 450, 0, CurrentShip.LastSeenPos.z + 450) / 4.5 + Vector3(900, ((CurrentShip.LastSeenPos.y) / 8000.0)  * 100.0, 900)
+					var lastSeenTriD = Vector3(CurrentShip.LastSeenPos.x, 0, CurrentShip.LastSeenPos.z) / 4.5 + Vector3(0, ((CurrentShip.LastSeenPos.y) / 8000.0)  * 100.0, 0)
 					global_position = DTerain.Get3DCam().unproject_position(lastSeenTriD)
 		else:
 			var isControlled = ShipContoller.GetInstance().ControlledShip == CurrentShip

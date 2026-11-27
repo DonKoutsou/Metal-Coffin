@@ -2,7 +2,7 @@ shader_type canvas_item;
 
 render_mode unshaded;
 
-uniform sampler2D NoiseTexture2: repeat_enable, filter_linear_mipmap;  // Add noise texture
+uniform sampler2D NoiseTexture2: repeat_disable, filter_linear_mipmap;  // Add noise texture
 
 uniform vec2 offset;
 uniform float col;
@@ -12,7 +12,7 @@ uniform int colors : hint_range(1, 32);
 
 void fragment()
 {
-	vec2 uv = (UV - vec2(0.5, 0.5) + offset) * z;
+	vec2 uv = (UV - vec2(0.5, 0.5) + offset) * z + vec2(0, 1.0);
 
 	// Sample the screen pixel
 	vec4 n = texture(NoiseTexture2, uv);

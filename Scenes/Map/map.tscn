@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cja47tyjnyae" path="res://Scenes/InScreenUI/MapMarkers/map_line_drawer.tscn" id="16_sp82o"]
 [ext_resource type="PackedScene" uid="uid://dnjccg1nj4bm6" path="res://Scenes/Map/ship_camera.tscn" id="17_6an1p"]
 [ext_resource type="PackedScene" uid="uid://ckp8y8sojai4s" path="res://Scenes/Map/3DTerain/3DTerrain.tscn" id="18_qo3gp"]
+[ext_resource type="Shader" uid="uid://dvmwhj74ds3ri" path="res://Scenes/Map/3DTerain/Static.gdshader" id="18_utnqo"]
 [ext_resource type="Script" uid="uid://c1kbreeob7tf2" path="res://Scenes/InScreenUI/MapMarkers/map_pointer_manager.gd" id="19_ccpfd"]
 [ext_resource type="PackedScene" uid="uid://c3l8v8l2e2pkt" path="res://Scenes/InScreenUI/MapMarkers/ShipMarker.tscn" id="20_anlpp"]
 [ext_resource type="Texture2D" uid="uid://35kvw1j73e85" path="res://Assets/UIPiecies/Screen/ScreenFrames/ScreenLight.png" id="20_w3xn6"]
@@ -25,6 +26,26 @@
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_w8yg2"]
 light_mode = 1
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_h7q0i"]
+noise_type = 3
+frequency = 0.4102
+fractal_type = 0
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6an1p"]
+width = 128
+height = 128
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_h7q0i")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tftes"]
+shader = ExtResource("18_utnqo")
+shader_parameter/Noise = SubResource("NoiseTexture2D_6an1p")
+shader_parameter/Transparency = -0.05
+shader_parameter/Slow = 0.2
+shader_parameter/NoiseSize = 1.0
 
 [node name="Map" type="CanvasLayer" unique_id=584405440 node_paths=PackedStringArray("_InScreenUI", "_ScreenUI", "_Camera", "MapLines", "MapSpots", "Region", "Road", "MapLine", "WorldParent", "MapPointerMan", "TwoDView", "ThreeDView") groups=["CameraPositionAffected", "ZoomAffected"]]
 process_mode = 1
@@ -52,7 +73,7 @@ EnemyShipNameList = "uid://cqn4njtiebgrb"
 MapSize = 100
 MinDistance = 1500.0
 SpawningBounds = Vector2(8000, 36000)
-SpawningOffsets = Vector2(8000, 0)
+SpawningOffsets = Vector2(8500, 500)
 EnSpawner = ExtResource("12_m1k6s")
 ControllerEvH = ExtResource("22_n73so")
 UIEventH = ExtResource("25_8mjbw")
@@ -77,7 +98,6 @@ process_mode = 1
 disable_3d = true
 own_world_3d = true
 handle_input_locally = false
-scaling_3d_mode = 5
 canvas_item_default_texture_filter = 3
 audio_listener_enable_2d = true
 audio_listener_enable_3d = true
@@ -88,7 +108,7 @@ positional_shadow_atlas_quad_1 = 0
 positional_shadow_atlas_quad_2 = 0
 positional_shadow_atlas_quad_3 = 0
 canvas_cull_mask = 4294967291
-size = Vector2i(1746, 982)
+size = Vector2i(854, 480)
 size_2d_override = Vector2i(1280, 720)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -164,7 +184,29 @@ environment = ExtResource("16_8uruf")
 [node name="3D_View" type="CanvasLayer" parent="SubViewportContainer/SubViewport" unique_id=105369438]
 visible = false
 
-[node name="3dTerrain" parent="SubViewportContainer/SubViewport/3D_View" unique_id=1054221151 instance=ExtResource("18_qo3gp")]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="SubViewportContainer/SubViewport/3D_View" unique_id=296623403]
+material = SubResource("ShaderMaterial_tftes")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer/SubViewport/3D_View/SubViewportContainer" unique_id=711185064]
+own_world_3d = true
+handle_input_locally = false
+scaling_3d_scale = 0.5
+canvas_item_default_texture_filter = 3
+audio_listener_enable_2d = true
+audio_listener_enable_3d = true
+positional_shadow_atlas_16_bits = false
+oversampling = false
+size = Vector2i(854, 480)
+size_2d_override = Vector2i(1280, 720)
+size_2d_override_stretch = true
+
+[node name="3dTerrain" parent="SubViewportContainer/SubViewport/3D_View/SubViewportContainer/SubViewport" unique_id=1054221151 instance=ExtResource("18_qo3gp")]
 
 [node name="InScreenUI" parent="SubViewportContainer/SubViewport" unique_id=391064499 instance=ExtResource("23_53oad")]
 layer = 2

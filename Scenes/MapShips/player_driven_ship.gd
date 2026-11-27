@@ -319,9 +319,9 @@ func _HandleAutoPilot(delta : float) -> void:
 			SteerForced.emit(newrot)
 		
 		if (CommingBack):
-			var Distance = global_position.distance_to(TargetShip.global_position)
+			var Distance = global_position.distance_squared_to(TargetShip.global_position)
 		
-			if (Distance < 30):
+			if (Distance < 900):
 				TargetShip.GetDock().DockShip(self)
 				var MyDock = GetDock()
 				var dockedShips = MyDock.DockedShips.duplicate()
@@ -336,12 +336,12 @@ func _HandleAutoPilot(delta : float) -> void:
 				CommingBack = false
 				ClearTargetShip()
 				return
-		if (TargetShipPos.distance_to(global_position) < 5):
+		if (TargetShipPos.distance_squared_to(global_position) < 25):
 			ClearTargetShip()
 			HaltShip()
 	else: if (TargetLocations.size() > 0):
 		var NextLoc = TargetLocations[0]
-		if (NextLoc.distance_to(global_position) < 5):
+		if (NextLoc.distance_squared_to(global_position) < 25):
 			TargetLocations.remove_at(0)
 			if (TargetLocations.size() == 0):
 				HaltShip()

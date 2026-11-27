@@ -155,6 +155,10 @@ static func GetLightAmm() -> float:
 	var t = Clock.GetHours()
 	return LighAmm.sample(t)
 
+##Time is value from 0 to 24
+static func GetLightAtTime(time : float) -> float:
+	return LighAmm.sample(time)
+
 static func get_color_at_global_position(pos: Vector2) -> Color:
 	var RoundedPos = Vector2i(pos + (SIZE / 2))
 

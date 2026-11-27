@@ -20,6 +20,8 @@ static var WindCorrectionState : bool = true
 @export var RadarLight : Light
 static var RadarState : bool = true
 
+@export var TriDButton : BaseButton
+
 signal ForecastToggled(t : bool)
 signal GridToggled(t : bool)
 signal TopologyTogled(t : bool)
@@ -45,6 +47,7 @@ func _ready() -> void:
 	
 	RadarButton.set_pressed_no_signal(RadarState)
 	RadarLight.ToggleNoAnim(true, RadarState)
+	TriDButton.set_pressed_no_signal(Map.IsTriD)
 	
 
 func _on_forecast_button_toggled(toggled_on: bool) -> void:

@@ -172,7 +172,8 @@ func _updateElintContacts(ControllerInfo : ElintTargetInfo ,ContactInfo : Array[
 		
 		var stormvalue = 1 - ease(WeatherManage.GetBiggestStormValue(ControllerInfo.Position, target.Position), 4)
 		#figure out distance, at the end is normalised value. Bigger values means target is closer, means sound signature is stronger
-		var dist = 1 -  ease((ControllerInfo.Position.distance_to(target.Position) / (CurrentSonarRange)), 4)
+		var normalisedDist = ControllerInfo.Position.distance_squared_to(target.Position) / (CurrentSonarRange * CurrentSonarRange)
+		var dist = 1 -  ease(normalisedDist, 4)
 		#calculate final signature by applying the distance and storm to the SoundSignature
 		var finalsignature = dist * ElintLvl * stormvalue
 		if (finalsignature == 0):
@@ -217,7 +218,8 @@ func _updateContacts(ControllerInfo : SonarTargetInfo ,ContactInfo : Array[Sonar
 		
 		var stormvalue = 1 - ease(WeatherManage.GetBiggestStormValue(ControllerInfo.Position, target.Position), 4)
 		#figure out distance, at the end is normalised value. Bigger values means target is closer, means sound signature is stronger
-		var dist = 1 -  ease((ControllerInfo.Position.distance_to(target.Position) / (CurrentSonarRange)), 4)
+		var normalisedDist = ControllerInfo.Position.distance_squared_to(target.Position) / (CurrentSonarRange * CurrentSonarRange)
+		var dist = 1 -  ease(normalisedDist, 4)
 		#calculate final signature by applying the distance and storm to the SoundSignature
 		var finalsignature = dist * SounddB * stormvalue
 		if (finalsignature == 0):

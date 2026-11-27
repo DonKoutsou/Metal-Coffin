@@ -10,6 +10,5 @@ uniform float NoiseSize;
 
 //Shader Code
 void fragment() {
-	
 	COLOR.rgb = mix(texture(TEXTURE, UV).rgb, texture(Noise, texture(Noise, UV * NoiseSize).xy + TIME / Slow).rgb, Transparency);
 }

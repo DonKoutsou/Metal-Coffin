@@ -20,7 +20,7 @@ translations_plugin/localistation_dir="res://Localisations"
 [application]
 
 config/name="Metal Coffin"
-config/version="0.8.006"
+config/version="0.8.1"
 run/main_scene="uid://cqxnjihcai1kd"
 config/use_custom_user_dir=true
 config/features=PackedStringArray("4.7", "Mobile")
@@ -271,9 +271,15 @@ renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
 2d/shadow_atlas/size=128
+shading/overrides/force_vertex_shading=true
 textures/default_filters/anisotropic_filtering_level=0
+camera/depth_of_field/depth_of_field_bokeh_shape=0
+camera/depth_of_field/depth_of_field_bokeh_quality=0
 environment/ssao/quality=0
 environment/ssil/quality=0
+scaling_3d/mode=5
+scaling_3d/mode.ios=5
+scaling_3d/mode.macos=5
 environment/glow/upscale_mode=0
 environment/volumetric_fog/use_filter=0
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
@@ -291,7 +297,7 @@ PathMap={
 }
 TriDTopography={
 "type": "bool",
-"value": true
+"value": false
 }
 FADE_DISTANCE_START={
 "type": "float",
@@ -300,4 +306,8 @@ FADE_DISTANCE_START={
 FADE_DISTANCE_END={
 "type": "float",
 "value": 900.0
+}
+Cloud_Offset={
+"type": "vec2",
+"value": Vector2(-0.165, 0.555)
 }

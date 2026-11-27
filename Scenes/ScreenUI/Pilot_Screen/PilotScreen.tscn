@@ -292,7 +292,7 @@ offset_bottom = 736.13715
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="Pilot_Screen_Settings" type="Control" parent="." unique_id=1014197286 node_paths=PackedStringArray("ForecastButton", "GridButton", "ZoomButton", "TopoButton", "WindCorrectionButton", "WindCorrectionLight", "RadarButton", "RadarLight")]
+[node name="Pilot_Screen_Settings" type="Control" parent="." unique_id=1014197286 node_paths=PackedStringArray("ForecastButton", "GridButton", "ZoomButton", "TopoButton", "WindCorrectionButton", "WindCorrectionLight", "RadarButton", "RadarLight", "TriDButton")]
 anchors_preset = 0
 size_flags_vertical = 3
 mouse_filter = 2
@@ -305,6 +305,7 @@ WindCorrectionButton = NodePath("WindCor")
 WindCorrectionLight = NodePath("Light")
 RadarButton = NodePath("RadarButton")
 RadarLight = NodePath("Light2")
+TriDButton = NodePath("3D")
 
 [node name="WindCor" type="Button" parent="Pilot_Screen_Settings" unique_id=318848790 groups=["Buttons2"]]
 layout_mode = 1

@@ -21,6 +21,8 @@ uniform float shadow_blur : hint_range(0.0, 10.0) = 1.0;
 // === ROTATION ===
 uniform float rotation_angle = 0.0; // In radians
 
+global uniform vec2 Cloud_Offset;
+
 // Rotate a 2D vector around the center (0.5, 0.5)
 vec2 rotate(vec2 uv, float angle) {
     float s = sin(angle);
@@ -30,7 +32,7 @@ vec2 rotate(vec2 uv, float angle) {
 }
 
 void fragment() {
-    vec2 motion = -Offset + Camera_Offset;
+    vec2 motion = -Offset - Cloud_Offset + Camera_Offset;
     vec2 center = vec2(0.5);
 
     vec2 screen_uv = SCREEN_UV;
