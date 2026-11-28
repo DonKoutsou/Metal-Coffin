@@ -46,6 +46,8 @@ var Event : Happening
 var VisitingShips : Array[MapShip] = []
 var VisitingHostiles : Array[MapShip] = []
 
+var loadingData : bool = false
+
 #---------------------------------------------------------
 func RewardFuel(amm : float) -> void:
 	PopUpManager.GetInstance().DoFadeNotif("{0} tons of fuel added to {1}'s reserve.".format([amm, GetSpotName()]))

@@ -33,6 +33,15 @@ static func SaveExists(Sav : String) -> bool:
 	
 	return true
 
+static func GetPrologueTownData() -> Array[Resource]:
+	var SaveName : String = SaveLoadManager.GetSaveLoc() + "/PrologueSavedGame.tres"
+	if (!FileAccess.file_exists(SaveName)):
+		return []
+	
+	var sav = ResourceLoader.load(SaveName) as SaveData
+	var mapdata : Array[Resource] = (sav.GetData("Towns") as SaveData).Datas
+	return mapdata
+	
 # Called when the node enters the scene tree for the first time.
 func Save() -> void:
 	var world = World.GetInstance()

@@ -72,6 +72,8 @@ func LoadSaveData(Dat : TownSaveData) -> void:
 	for g in Dat.Spots.size():
 		var spotdat = Dat.Spots[g] as MapSpotSaveData
 		var sc = SpotScene.instantiate() as MapSpot
+		sc.loadingData = true
+		
 		sc.connect("SpotAproached", _TownSpotApreached)
 		sc.connect("SpotLanded", _TownSpotLanded)
 		
@@ -86,6 +88,7 @@ func LoadSaveData(Dat : TownSaveData) -> void:
 		SetSize()
 		if (sc.Event != null and spotdat.Evnt.CrewRecruit):
 			sc.add_to_group("CrewRecruitTown")
+
 		CSpot.free()
 
 		if (spotdat.Seen):

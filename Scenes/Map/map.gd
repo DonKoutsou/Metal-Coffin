@@ -112,7 +112,13 @@ func _exit_tree() -> void:
 
 func _InitialPlayerPlacament(StartingFuel : float, IsPrologue : bool = false):
 	#find first village and make sure its visible
-	var firstvilage = get_tree().get_nodes_in_group("VILLAGE")[0] as MapSpot
+	var firstvilage : MapSpot
+	
+	if (IsPrologue):
+		firstvilage = MapHelper.GetSpotByName("Cardi")
+	else:
+		firstvilage = MapHelper.GetSpotByName("Armak")
+		
 	firstvilage.OnSpotSeen(false)
 	#place player close to first village
 	var pos = firstvilage.global_position
@@ -422,19 +428,42 @@ func MoveTargetSelected(Target : MapShip) -> void:
 #██      ██ ██   ██ ██           ██████  ███████ ██   ████ ███████ ██   ██ ██   ██    ██    ██  ██████  ██   ████ 
 
 
-func GenerateMap() -> void:
+func GenerateMap(premadeSpots : Array[Resource] = []) -> void:
 	MinDistanceSQ = MinDistance * MinDistance
 	MaxDistanceSQ = MaxDistance * MaxDistance
 	#if (SpotList.size() == 0):
 	GenThread = Thread.new()
-	GenThread.start(GenerateMapThreaded)
+	GenThread.start(GenerateMapThreaded.bind(premadeSpots))
 	#_InitialPlayerPlacament()
 	ShowingTutorial = true
 
-func GenerateMapThreaded() -> void:
+func GenerateMapThreaded(premadeSpots : Array[Resource]) -> void:
 	print("||||||||||||||||||||||| SPAWNING SPOTS |||||||||||||||||||||||")
 	
-	var town_positions = poisson_disk_sampling(SpawningBounds, MapSize)
+	var town_positions = poisson_disk_sampling(premadeSpots, SpawningBounds, MapSize)
+	
+	var GeneratedSpots : Array[Town] = []
+	
+	var WorldSize : float = 100000
+	
+	for g in premadeSpots.size():
+		var dat = premadeSpots[g] as TownSaveData
+		
+		var sc = load(dat.TownScenePath).instantiate() as Town
+		sc.LoadingData = true
+		MapSpots.call_deferred("add_child", sc)
+
+		sc.connect("TownSpotAproached", Arrival)
+		
+		sc.LoadSaveData(dat)
+		
+		if (dat.TownLoc.y < WorldSize): 
+			WorldSize = dat.TownLoc.y
+		
+		town_positions.erase(dat.TownLoc)
+		
+		GeneratedSpots.append(sc)
+	
 	var sorted_positions = sort_positions_by_y(town_positions)
 	
 	var time = Time.get_ticks_msec()
@@ -463,8 +492,6 @@ func GenerateMapThreaded() -> void:
 		VillageSpots.append(spot)
 		CitySpots.erase(spot)
 	
-	var WorldSize : float = 100000
-	
 	var FinalCitySpotType = ResourceLoader.load(FinalCityType) as MapSpotType
 	var FinalCityData = FinalCitySpotType.GetData()
 	var CapitalSpotType = ResourceLoader.load(CapitalType) as MapSpotType
@@ -483,7 +510,6 @@ func GenerateMapThreaded() -> void:
 	else: 
 		finalCitySpot = CitySpots.pop_back()
 	
-	var GeneratedSpots : Array[Town] = []
 	for g in sorted_positions.size() :
 		var sc = TownSpotScene.instantiate() as Town
 		var pos = sorted_positions[g]
@@ -539,7 +565,7 @@ func sort_positions_by_y(positions: Array) -> Array:
 
 #--------------------------------------------------------------------------------
 ##Generation of map points
-func poisson_disk_sampling(region_size: Vector2, max_samples: int = 0) -> Array:
+func poisson_disk_sampling(premadeSpots : Array[Resource], region_size: Vector2, max_samples: int = 0) -> Array:
 	const K := 90 # samples per point
 	
 	var cell_size = MinDistance / sqrt(2)
@@ -551,16 +577,21 @@ func poisson_disk_sampling(region_size: Vector2, max_samples: int = 0) -> Array:
 	var points = []
 	var spawn_points = []
 	
-	#start from 0 height and move up
-	var initial_point = Vector2(0 , 0)
-	
-	while !IsOnLand(initial_point):
-		initial_point += Vector2(50, -50)
-	
-	points.append(initial_point)
-	spawn_points.append(initial_point)
-	grid[_grid_index(initial_point, cell_size, grid_size, region_size)] = initial_point
-	
+	if (premadeSpots.is_empty()):
+		#start from 0 height and move up
+		var initial_point = Vector2(0 , 0)
+		
+		while !IsOnLand(initial_point):
+			initial_point += Vector2(50, -50)
+		
+		points.append(initial_point)
+		spawn_points.append(initial_point)
+		grid[_grid_index(initial_point, cell_size, grid_size, region_size)] = initial_point
+	else:
+		for g : TownSaveData in premadeSpots:
+			points.append(g.TownLoc)
+			spawn_points.append(g.TownLoc)
+			grid[_grid_index(g.TownLoc, cell_size, grid_size, region_size)] = g.TownLoc
 	
 	while spawn_points.size() > 0:
 		var spawn_index = Rand.InstanceRandom.RandI() % spawn_points.size()
@@ -660,12 +691,15 @@ func GenerateEvents() -> void:
 
 func GenerateEventsThreaded() -> void:
 	var SpotGroups = ["CAPITAL", "CITY_CENTER", "VILLAGE"]
-	
-	
-	
+
 	for g in SpotGroups:
 		
 		var Spots : Array = get_tree().get_nodes_in_group(g)
+		
+		for spotIndex in range(Spots.size() - 1, -1, -1):
+			var spot : MapSpot = Spots[spotIndex]
+			if (spot.loadingData):
+				Spots.remove_at(g)
 		
 		var SpEvents : Array[Happening] = EventManager.GetInstance().GetSpecialEventsForSpotType(MapSpotType.SpotKind[g])
 		

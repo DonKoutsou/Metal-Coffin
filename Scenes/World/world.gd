@@ -88,7 +88,12 @@ func  _ready() -> void:
 	if (!Loading):
 		# Generate Map Spots
 		Loadingscr.ProcessStarted("Generating Map Spot Plecement")
-		GetMap().GenerateMap()
+		if (IsPrologue):
+			GetMap().GenerateMap()
+		else:
+			var townData : Array[Resource] = SaveLoadManager.GetPrologueTownData()
+			GetMap().GenerateMap(townData)
+			
 		await GetMap().GenerationFinished
 		Loadingscr.ProcesFinished("Generating Map Spot Plecement")
 		Loadingscr.UpdateProgress(10)
@@ -269,12 +274,12 @@ func PlayIntro():
 	#GetMap().PlayIntroFadeInt()
 	var introHap : Happening = load(IntroDialogues)
 	var stage : HappeningStage = introHap.Stages[0]
-	Ingame_UIManager.GetInstance().CallbackDiag(stage.GetTexts(), load("res://Assets/artificial-hive.png"), "Seg", ShowStation, true)
+	Ingame_UIManager.GetInstance().CallbackDiag(stage.GetTexts(), load("res://Assets/CaptainPortraits/artificial-hive.png"), "Seg", ShowStation, true)
 
 func ShowStation():
 	var introHap : Happening = load(IntroDialogues)
 	var stage : HappeningStage = introHap.Stages[1]
-	Ingame_UIManager.GetInstance().CallbackDiag(stage.GetTexts(), load("res://Assets/artificial-hive.png"), "Seg", ReturnCamToPlayer, true)
+	Ingame_UIManager.GetInstance().CallbackDiag(stage.GetTexts(), load("res://Assets/CaptainPortraits/artificial-hive.png"), "Seg", ReturnCamToPlayer, true)
 	GetMap().GetCamera().FrameCamToPos(MapHelper.GetCityByName("Dormak").global_position, 6)
 
 
