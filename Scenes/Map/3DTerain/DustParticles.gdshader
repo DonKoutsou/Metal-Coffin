@@ -1,8 +1,9 @@
 shader_type spatial;
 
-render_mode blend_mix;
+render_mode blend_mix, ambient_light_disabled;
 
 uniform sampler2D albedo : source_color, filter_nearest_mipmap;
+uniform vec3 albedo2 : source_color;
 uniform float t : hint_range(0.0, 1.0, 0.01);
 
 uniform bool billboard = false;
@@ -68,7 +69,7 @@ void vertex() {
 
 void fragment() {
 	vec4 albedo_tex = texture(albedo, UV);
-	ALBEDO = albedo_tex.rgb;
+	ALBEDO = albedo2;
 	// Use texture alpha * material alpha
 	float final_alpha = albedo_tex.a * alpha_scale;
 

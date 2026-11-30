@@ -54,6 +54,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Clouds" parent="." unique_id=1737849489 instance=ExtResource("5_ph7p1")]
+visible = false
 offset_left = -750.0
 offset_top = -750.0
 offset_right = 750.0

@@ -8,6 +8,7 @@ uniform sampler2D GroundTexture3: repeat_enable, filter_linear_mipmap;
 uniform sampler2D GroundTexture4: repeat_enable, filter_linear_mipmap;
 
 uniform sampler2D ground_dip: repeat_enable, filter_linear_mipmap;
+uniform sampler2D gr: repeat_enable, filter_linear_mipmap;
 // Noise texture
 uniform sampler2D NoiseTexture: repeat_enable, filter_linear_mipmap;  // Add noise texture
 // Normal texture
@@ -72,7 +73,7 @@ void fragment() {
 	finNorm = mix(finNorm, texNormal3, patternNoise.b);
 	//finNorm = mix(finNorm, texNormal4, patternNoise.r);
 	
-	COLOR.rgb = fincol.rgb;
+	COLOR.rgb = mix(fincol.rgb, texture(gr, uvnoise).rgb, patternNoise.b) ;
 	COLOR.rgb *= Light;
 	//COLOR = t;
 	NORMAL_MAP = finNorm;

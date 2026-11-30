@@ -1,3 +1,4 @@
+@tool
 extends Control
 
 class_name TriDUiMan
@@ -8,7 +9,10 @@ class_name TriDUiMan
 @export var ConvoyColor : Color
 
 var labels : Dictionary[Vector3, Label]
-var shipMarkers : Dictionary[MapShip, ShipMarker]
+var shipMarkers : Dictionary[Node2D, ShipMarker]
+
+#2D transform from -PI to PI
+var currentViewDir : float
 
 func _physics_process(delta: float) -> void:
 	var camPos = get_viewport().get_camera_3d().global_position
@@ -31,7 +35,50 @@ func _physics_process(delta: float) -> void:
 		var marker = shipMarkers[ship]
 		marker.Update3D(false, delta)
 
-func AddShip(ship : MapShip, Friend : bool, notify : bool) -> void:
+func _draw() -> void:
+	var lines : PackedVector2Array
+	var thickLines : PackedVector2Array
+	
+	var s = get_viewport_rect().size.x * 2
+	var startPos = -(get_viewport_rect().size.x / 2.0)
+	var normRot : float = (currentViewDir + PI) / (PI * 2)
+	var currentPos = startPos + (normRot * s)
+	
+	var div = 4.5
+	var lineAmm : int = roundi(360.0 / div)
+	
+	var offset = s / lineAmm
+	
+	var f : Font = get_theme_default_font()
+	var lineStartingPos : float = 45
+	var lineSize : float = 20
+
+	for g in lineAmm:
+		var pos = wrap(currentPos + (offset * g), startPos, startPos + s)
+		var num = roundi(g * div)
+		if (num % 45 == 0):
+			thickLines.append(Vector2(pos, lineStartingPos))
+			thickLines.append(Vector2(pos, lineStartingPos + lineSize))
+			
+			var str = Helper.AngleToDirectionShort(deg_to_rad(wrap(num - 90, 0, 360)))
+			var stringSize = f.get_string_size(str, HORIZONTAL_ALIGNMENT_CENTER, -1, 16)
+			
+			draw_string(f, Vector2(pos + 1.0 - stringSize.x /2.0, lineStartingPos + lineSize + 15), str,HORIZONTAL_ALIGNMENT_CENTER, -1, 16, ColorManager.GetCurrentColor())
+		else:
+			lines.append(Vector2(pos, lineStartingPos))
+			lines.append(Vector2(pos, lineStartingPos + lineSize))
+				
+			var str = var_to_str(num)
+			var stringSize = f.get_string_size(str, HORIZONTAL_ALIGNMENT_CENTER, -1, 8)
+			
+			draw_string(f, Vector2(pos + 1.0 - stringSize.x /2.0, lineStartingPos + lineSize + 10), str,HORIZONTAL_ALIGNMENT_CENTER, -1, 8, ColorManager.GetCurrentColor())
+		
+
+		
+	draw_multiline(thickLines, ColorManager.GetCurrentColor(), 4)
+	draw_multiline(lines, ColorManager.GetCurrentColor())
+
+func AddShip(ship : Node2D, Friend : bool, notify : bool) -> void:
 	if (shipMarkers.has(ship)):
 		if (ship is MapShip):
 			if (!ship.Friendly() and !ship.Destroyed and notify):

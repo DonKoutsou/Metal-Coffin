@@ -52,6 +52,7 @@ uniform vec2 of;
 
 
 group_uniforms Water;
+uniform sampler2D topoAlb: repeat_disable, filter_linear_mipmap;
 uniform vec3 albedo : source_color;
 uniform sampler2D water_texture1;
 uniform sampler2D noise_texture;
@@ -62,6 +63,7 @@ uniform vec2 scale1 = vec2(1.0, 1.0);
 uniform vec2 scale2 = vec2(1.0, 1.0);
 uniform float wave_strength = 1.0;
 uniform float wave_scale = 0.02;
+uniform float TimeMulti : hint_range(0.0, 10.0, 0.1) = 1.0;
 
 global uniform float Time;
 
@@ -95,7 +97,7 @@ void vertex() {
 	
 	//vec2 global_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
     float noise_value = texture(noise_texture, vec2(VERTEX.x, VERTEX.z) * wave_scale).r;
-    float wave = sin(VERTEX.x * 0.2 + VERTEX.y * 0.2 + Time + noise_value * 10.0) * wave_strength;
+    float wave = sin(VERTEX.x * 0.2 + VERTEX.y * 0.2 + (Time * TimeMulti) + noise_value * 10.0) * wave_strength;
     VERTEX.y += wave * patternNoise.b;
 	//height += wave * patternNoise.b;
 }
@@ -180,8 +182,8 @@ void fragment() {
 	
 	vec2 scaledUV1 = uv * scale1;
     vec2 scaledUV2 = uv * scale2;
-    vec2 scrolledUV1 = scaledUV1 + scroll_speed1 * Time;
-    vec2 scrolledUV2 = scaledUV2 + scroll_speed2 * Time;
+    vec2 scrolledUV1 = scaledUV1 + scroll_speed1 * (Time * TimeMulti);
+    vec2 scrolledUV2 = scaledUV2 + scroll_speed2 * (Time * TimeMulti);
     scrolledUV1 = mod(scrolledUV1, vec2(1.0, 1.0));
     scrolledUV2 = mod(scrolledUV2, vec2(1.0, 1.0));
 
@@ -189,7 +191,7 @@ void fragment() {
     vec3 water_color2 = mix(vec3(1.0), albedo, 1.0 - texture(water_texture1, scrolledUV2).r);
     vec3 blended_water_color = mix(water_color1, water_color2, blend_factor);
 	
-	blended_water_color = mix(blended_water_color, texture(gr, vec2(1.0 - height, 0)).rgb, 0.6);
+	blended_water_color = mix(blended_water_color, texture(topoAlb, uvnoise, l * maskLOD).rgb, 0.6);
 	
     ALBEDO = mix(blended_water_color.rgb, ALBEDO, 1.0 - patternNoise.b);
 }

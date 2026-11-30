@@ -59,10 +59,15 @@ func _exit_tree() -> void:
 
 func ShipHovered(ship : BattleShipStats) -> void:
 	HoveredShip = ship
+	if (HeldCard):
+		HoveredShip.ShipViz.HighLight(true)
 
 func ShipUnhovered(ship : BattleShipStats) -> void:
 	if (ship == HoveredShip):
+		if (HeldCard):
+			HoveredShip.ShipViz.HighLight(false)
 		HoveredShip = null
+		
 
 func _process(_delta: float) -> void:
 	if (HeldCard != null):
@@ -153,7 +158,8 @@ func ReleaseCard() -> void:
 	InScreenCursor.Instance.ToggleMouse(true)
 	ToggleHandInput(true)
 	
-	if (HoveredShip != null):
+	if (HoveredShip):
+		HoveredShip.ShipViz.HighLight(false)
 		InserCardtoPlay(HeldCard, false)
 	
 	else: if (HeldCard.get_parent() == self):

@@ -3,13 +3,15 @@
 [ext_resource type="ArrayMesh" uid="uid://bt3itapo1blh6" path="res://Scenes/Map/3DTerain/RainMesh.obj" id="1_pusqv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1x6x"]
+blend_mode = 1
 cull_mode = 2
-shading_mode = 2
-metallic_specular = 1.0
-roughness = 0.0
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(8.732807e-06, 8.732793e-06, 8.732795e-06, 1)
 disable_receive_shadows = true
 distance_fade_mode = 2
-distance_fade_max_distance = 25.0
+distance_fade_max_distance = 85.77
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j1x6x"]
 particle_flag_align_y = true

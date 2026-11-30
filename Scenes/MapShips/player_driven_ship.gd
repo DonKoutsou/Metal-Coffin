@@ -429,6 +429,9 @@ func Damage(amm : float, ShowVisuals : bool = true) -> void:
 					shipPartWeights[index] -= damageAmm
 				remainingDamage -= damageAmm
 	
+	if (remainingDamage > 0):
+		Cpt.ConsumeResource(STAT_CONST.STATS.HULL, remainingDamage)
+	
 	OnShipDamaged.emit(amm, ShowVisuals)
 	
 	if (IsDead()):

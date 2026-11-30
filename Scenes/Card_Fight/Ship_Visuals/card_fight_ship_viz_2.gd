@@ -254,6 +254,17 @@ func apply_damage_pushback(amm : float, _shieldamm : float, Instigator : BattleS
 	pushback_velocity += direction * 40 * min(percent, 50)
 	damage_wobble = 1.0
 
+func HighLight(t : bool) -> void:
+	var style : StyleBoxFlat = $HBoxContainer/PanelContainer2.get_theme_stylebox("panel")
+	var b : int = 0
+	if (t):
+		b = 2
+	
+	style.border_width_bottom = b
+	style.border_width_right = b
+	style.border_width_top = b
+	style.border_width_left = b
+
 func Pop(t : bool):
 	var PopTween = create_tween()
 	var FinalPos : Vector2 = Vector2(0, 0)

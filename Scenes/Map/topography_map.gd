@@ -12,7 +12,11 @@ const SIZE : Vector2 = Vector2(9000,9000)
 @export var DataTextureFile : Texture2D
 
 static var DataTexture : Image
-var Mat : ShaderMaterial
+static var Mat : ShaderMaterial
+
+static func SetData(data : Texture2D, visual : Texture2D) -> void:
+	DataTexture = data.get_image()
+	Mat.set_shader_parameter("NoiseTexture2", visual)
 
 #-----------------------------------------------------------------------------------------------------------------
 func _ready() -> void:

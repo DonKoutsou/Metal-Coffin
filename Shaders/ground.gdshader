@@ -10,7 +10,7 @@ uniform sampler2D GroundTexture4: repeat_enable, filter_linear_mipmap;
 global uniform sampler2D PathMap: repeat_enable, filter_linear_mipmap;
 
 uniform sampler2D ground_dip: repeat_enable, filter_linear_mipmap;
-
+uniform sampler2D gr: repeat_enable, filter_linear_mipmap;
 // Noise texture
 uniform sampler2D height: repeat_enable, filter_linear_mipmap;
 uniform sampler2D NoiseTexture: repeat_enable, filter_linear_mipmap;  // Add noise texture
@@ -54,14 +54,14 @@ void fragment() {
 	float lod = (1.0 - texture(height, uvnoise).r);
 	vec4 texColor1 = textureLod(GroundTexture, uv1, lod * LOD);
 	vec4 texColor2 = textureLod(GroundTexture2, uv2, lod * LOD);
-	vec4 texColor3 = textureLod(GroundTexture3, uv3, lod * LOD);
+	//vec4 texColor3 = textureLod(GroundTexture3, uv3, lod * LOD);
 	vec4 texColor4 = textureLod(GroundTexture4, uv4, lod * LOD);
 	
 	vec4 ground_dip_mask = textureLod(ground_dip, uv1, lod * LOD);
 	
 	vec3 texNormal1 = textureLod(GroundNormalTexture, uv1, lod * LOD).rgb;
 	vec3 texNormal2 = textureLod(GroundNormal2Texture, uv2, lod * LOD).rgb;
-	vec3 texNormal3 = textureLod(GroundNormal3Texture, uv3, lod * LOD).rgb;
+	//vec3 texNormal3 = textureLod(GroundNormal3Texture, uv3, lod * LOD).rgb;
 	//texNormal1.b = clamp(texNormal1.b + patternNoise, 0, 1);
 	//texNormal2.b = clamp(texNormal2.b + patternNoise, 0, 1);
 	// Blend colors based on sampled noise
@@ -69,13 +69,14 @@ void fragment() {
 	float path = min(1.0, p.r + p.g);
 	
 	vec4 fincol = mix(texColor1, texColor2, min(1,ground_dip_mask.r + patternNoise.g + path));
-	fincol = mix(fincol, texColor3, patternNoise.b);
+	//vec4 water = mix(vec4(1.0), texture(gr, uvnoise), texColor3.r);
+	//fincol = mix(fincol, water, patternNoise.b);
 	fincol = mix(fincol, texColor4, patternNoise.r);
 	
 	vec3 finNorm = mix(texNormal1, texNormal2, patternNoise.g + path);
-	finNorm = mix(finNorm, texNormal3, patternNoise.b);
+	//finNorm = mix(finNorm, texNormal3, patternNoise.b);
 	
-	COLOR.rgb = fincol.rgb;
+	COLOR.rgb = mix(fincol.rgb, texture(gr, uvnoise).rgb, patternNoise.b) ;
 	//COLOR.rgb *= Light * (1.0 - lod);
 	//COLOR = t;
 	NORMAL_MAP = finNorm;

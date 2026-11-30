@@ -3,11 +3,7 @@
 [ext_resource type="Script" uid="uid://ddhrdoab6ygk1" path="res://Scenes/Map/3DTerain/3d_terrain.gd" id="1_6gcdf"]
 [ext_resource type="Shader" uid="uid://dqerqvrf6xaxi" path="res://Shaders/Sky.gdshader" id="3_4tlck"]
 [ext_resource type="PackedScene" uid="uid://ctrfrfcoujnb4" path="res://Scenes/Map/3DTerain/TriDTown.tscn" id="3_yc30l"]
-[ext_resource type="Texture2D" uid="uid://b870cywtujqjn" path="res://Assets/Cards/Arrow.png" id="4_dmekr"]
 [ext_resource type="Resource" uid="uid://056ui1umqqh0" path="res://Scenes/EventHandlers/ShipControllerEventHandler.tres" id="4_t450r"]
-[ext_resource type="ArrayMesh" uid="uid://hwbprp32lyrd" path="res://Assets/Compass/Compass_Body.obj" id="5_v1a1b"]
-[ext_resource type="Material" uid="uid://de3m4xynf88wi" path="res://Assets/Compass/Compass.tres" id="6_2m2bo"]
-[ext_resource type="ArrayMesh" uid="uid://dx5v1pg7g6xsf" path="res://Assets/Compass/Compass_Plate.obj" id="6_6gcdf"]
 [ext_resource type="Texture2D" uid="uid://cap2yaenaecop" path="res://Assets/ShipTextures/2_Spaceship2_BaseColor.png" id="8_n3feo"]
 [ext_resource type="Texture2D" uid="uid://b0jba4cdv74pa" path="res://Assets/ShipTextures/2_Spaceship2_Normal.png" id="9_rqrwk"]
 [ext_resource type="Texture2D" uid="uid://q2ecrg6xhmgq" path="res://Assets/ShipTextures/2_Spaceship2_OcclusionRoughnessMetallic.png" id="10_qvt2d"]
@@ -114,13 +110,11 @@ gravity = Vector3(0, 0, 0)
 radial_segments = 4
 rings = 2
 
-[node name="3dTerrain" type="Node3D" unique_id=425524108 node_paths=PackedStringArray("terain", "cam", "compassBody", "compassNeedle", "sunLight", "MoonLight", "spotLight", "camRotationPivot", "camPivot", "windRotationPivot", "UIM") groups=["Pausable"]]
+[node name="3dTerrain" type="Node3D" unique_id=425524108 node_paths=PackedStringArray("terain", "cam", "sunLight", "MoonLight", "spotLight", "camRotationPivot", "camPivot", "windRotationPivot", "UIM") groups=["Pausable"]]
 script = ExtResource("1_6gcdf")
 terain = NodePath("MeshInstance3D")
 cam = NodePath("CamPivor/CamRotPivot/Camera3D")
 townScene = ExtResource("3_yc30l")
-compassBody = NodePath("CamPivor/CamRotPivot/Camera3D/MeshInstance3D")
-compassNeedle = NodePath("CamPivor/CamRotPivot/Camera3D/MeshInstance3D/MeshInstance3D")
 sunLight = NodePath("DirectionalLight3D")
 MoonLight = NodePath("DirectionalLight3D2")
 env = SubResource("Environment_1vivr")
@@ -134,7 +128,7 @@ ControllerEvH = ExtResource("4_t450r")
 curTime = 20.645
 
 [node name="CamPivor" type="Node3D" parent="." unique_id=247184554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1944.0591, 0, -2793.1848)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1354.977, 81.0535, -1221.9612)
 
 [node name="CamRotPivot" type="Node3D" parent="CamPivor" unique_id=416849353]
 
@@ -150,34 +144,6 @@ mesh = ExtResource("11_ht7h7")
 transform = Transform3D(1, 0, 0, 0, 0.90993285, 0.41475558, 0, -0.41475558, 0.90993285, 0, 0, 0)
 current = true
 fov = 45.0
-
-[node name="Sprite3D" type="Sprite3D" parent="CamPivor/CamRotPivot/Camera3D" unique_id=1329822103]
-transform = Transform3D(0.99989605, 0, 0, 0, 0.12616898, 0.99148667, 0, -0.99148667, 0.12616898, 0, -3.6148794, -13.903637)
-visible = false
-texture = ExtResource("4_dmekr")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CamPivor/CamRotPivot/Camera3D" unique_id=1262313200]
-transform = Transform3D(1.1919771e-08, 0, -1.0000001, -0.41457787, 0.90993285, -4.9459117e-09, 0.9095429, 0.41475558, 1.0850842e-08, 0, -3.6743164, -13.972168)
-layers = 2
-extra_cull_margin = 2.0
-mesh = ExtResource("5_v1a1b")
-surface_material_override/0 = ExtResource("6_2m2bo")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CamPivor/CamRotPivot/Camera3D/MeshInstance3D" unique_id=74708473]
-transform = Transform3D(1.1929993e-08, 1.3725233e-12, 1, -8.3444577e-16, 0.99999994, 2.9800951e-08, -0.9999999, -7.458816e-16, 1.1919769e-08, 0, 0, 0)
-layers = 2
-cast_shadow = 0
-extra_cull_margin = 2.0
-gi_mode = 0
-mesh = ExtResource("6_6gcdf")
-surface_material_override/0 = ExtResource("6_2m2bo")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="CamPivor/CamRotPivot/Camera3D/MeshInstance3D" unique_id=1355680715]
-transform = Transform3D(1, 0, 0, 0, 0.99200034, 0.1262344, 0, -0.1262344, 0.99200034, 0, 3.666, 0.263)
-layers = 2
-light_energy = 9.974
-light_cull_mask = 4294967294
-shadow_normal_bias = 10.0
 
 [node name="SpotLight3D" type="SpotLight3D" parent="CamPivor/CamRotPivot/Camera3D" unique_id=751203139]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
@@ -232,7 +198,7 @@ shadow_caster_mask = 4293935105
 directional_shadow_mode = 0
 
 [node name="MeshInstance3D" parent="." unique_id=1717089860 instance=ExtResource("14_51go2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1044, 0, -3693.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 455.4, 0, -2122.2)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=670798626]
 environment = SubResource("Environment_1vivr")

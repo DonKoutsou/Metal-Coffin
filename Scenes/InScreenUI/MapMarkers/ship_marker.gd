@@ -146,7 +146,7 @@ func _draw() -> void:
 			if (distancetotravel > Fuel_Range):
 				Col = (Color(1,0,0))
 				
-			draw_dashed_line(origin, topos, Col, 1, 10)
+			draw_dashed_line(origin, topos, Col, 4, 20)
 		else:
 			var origin = Vector2.ZERO
 			var topos = to_local(TargetShipPos)
@@ -200,7 +200,7 @@ func _draw() -> void:
 			if (distancetotravel > Fuel_Range):
 				Col = (Color(1,0,0))
 			
-			draw_dashed_line(LineOrigin, topos, Col, 1, 10)
+			draw_dashed_line(LineOrigin, topos, Col, 4, 20)
 			
 		else:
 			var origin = Vector2.ZERO

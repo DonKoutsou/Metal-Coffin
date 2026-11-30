@@ -7,8 +7,6 @@ class_name DTerain
 @export var cam : Camera3D
 @export var offset : Vector2
 @export var townScene : PackedScene
-@export var compassBody : MeshInstance3D
-@export var compassNeedle : MeshInstance3D
 @export var sunLight : DirectionalLight3D
 @export var MoonLight : DirectionalLight3D
 @export var env : Environment
@@ -117,7 +115,7 @@ func get_mouse_world_position() -> Vector3:
 func _physics_process(delta: float) -> void:
 	if (Engine.is_editor_hint()):
 		
-		camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position * Vector3(1,0,1)
+		camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
 		
 	terain.position = Vector3(snapped(camPivot.position.x - terainSize.x / 2.0, terainSize.x / terainRes.x),0,snapped(camPivot.position.z - terainSize.y / 2.0, terainSize.y / terainRes.y))
 	
@@ -128,10 +126,8 @@ func _physics_process(delta: float) -> void:
 	storedSteer.x -= movedY
 	storedSteer.y -= movedX
 	$CamPivor/CamRotPivot/ShipBody.global_rotation.y = -(shipRot - (PI/2.0))
-	compassBody.global_rotation = Vector3.ZERO
-	compassBody.global_rotation.y = -(shipRot - (PI/2.0)) + PI
-	compassNeedle.global_rotation.y = 0
-	
+	UIM.currentViewDir = cam.rotation.y
+	UIM.queue_redraw()
 	
 	if (isTopo):
 		env.background_color = TopoColor
@@ -190,6 +186,7 @@ func _physics_process(delta: float) -> void:
 	
 func RotCam(rot : Vector2) -> void:
 	storedSteer += Vector2(rot.x * 0.002, rot.y * 0.0015)
+	
 	#cam.rotation.y = wrapf(cam.rotation.y + (rot.x * 0.002), -PI, PI)
 	#cam.rotation.x = clamp(cam.rotation.x + (rot.y * 0.0015), -PI/2, 0)
 

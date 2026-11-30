@@ -20,7 +20,6 @@ static var ZoomSwitchStage = 0.8
 
 static var Instance : ShipCamera
 static var WorldBounds : Vector2
-static var WorldSpawnOffset : Vector2
 
 #signal ZoomChanged(NewVal : float)
 #signal PositionChanged(NewVal : Vector2)

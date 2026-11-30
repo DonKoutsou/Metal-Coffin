@@ -34,13 +34,14 @@ class_name Map
 
 @export_file("*.tres") var EnemyShipNameList : String
 #@export var MapGenerationDistanceCurve : Curve
+@export var MapShape : Texture2D
+@export var MapVisual : Texture2D
 @export var MapSize : int
 @export var VillageAmm : int
 @export var CapitalAmm : int = 3
 @export var MinDistance : float = 3000
 @export var MaxDistance : float = 6000
 @export var SpawningBounds : Vector2
-@export var SpawningOffsets : Vector2
 @export var EnSpawner : SpawnDecider
 @export var ControllerEvH : ShipControllerEventHandler
 @export var UIEventH : UIEventHandler
@@ -322,7 +323,6 @@ func LoadSaveData(Data : Array[Resource]) -> void:
 			WorldSize = dat.TownLoc.y
 			
 	ShipCamera.WorldBounds = (Vector2(SpawningBounds.x, WorldSize))
-	ShipCamera.WorldSpawnOffset = SpawningOffsets
 	#call_deferred("GenerateRoads")
 	#_Camera.call_deferred("FrameCamToPlayer")
 
@@ -429,6 +429,7 @@ func MoveTargetSelected(Target : MapShip) -> void:
 
 
 func GenerateMap(premadeSpots : Array[Resource] = []) -> void:
+	TopographyMap.SetData(MapShape, MapVisual)
 	MinDistanceSQ = MinDistance * MinDistance
 	MaxDistanceSQ = MaxDistance * MaxDistance
 	#if (SpotList.size() == 0):
@@ -681,7 +682,6 @@ func MapGenFinished(Spots : Array[Town], WorldSize : float) -> void:
 	GenThread.wait_to_finish()
 	GenerationFinished.emit()
 	ShipCamera.WorldBounds = (Vector2(SpawningBounds.x, WorldSize))
-	ShipCamera.WorldSpawnOffset = SpawningOffsets
 	#_Camera.ForceZoom(_Camera.zoom)
 
 
@@ -991,7 +991,7 @@ func RoadsGenerated(Lines : Array):
 	image.generate_mipmaps()
 	var tx : ImageTexture = ImageTexture.create_from_image(image)
 	RenderingServer.global_shader_parameter_set("PathMap", tx)
-	image.save_png("res://road_mask.png")
+	#image.save_png("res://road_mask.png")
 
 func GeneratePathsFromLines(Lines : Array):
 	GenerationFinished.emit()

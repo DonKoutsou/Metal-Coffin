@@ -258,8 +258,9 @@ func Damage(CharName : String, amm : int) -> String:
 		
 	for g in get_tree().get_nodes_in_group("PlayerShips"):
 		var ship = g as MapShip
-		ship.Damage(amm)
-		return "Successfully damaged {0} for |{1}|".format([CharName, amm])
+		if (ship.Cpt.GetCaptainName().to_lower() == CharName.to_lower()):
+			ship.Damage(amm)
+			return "Successfully damaged {0} for |{1}|".format([CharName, amm])
 	
 	return ">Damage failed"
 	

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://da35h3bxjt6kx" path="res://Assets/Sand/Ice002_1K-PNG_Color.png" id="7_3l5b5"]
 [ext_resource type="Texture2D" uid="uid://bih6x8swa3dhe" path="res://Scenes/Map/WeatherMan/Noises/Ground/TEX_GroundVisualNoiseMask.png" id="8_djccu"]
 [ext_resource type="Texture2D" uid="uid://ct7m62wgvc8g5" path="res://Assets/Sand/Snow008A_1K-PNG_Color.png" id="9_gbbym"]
+[ext_resource type="Texture2D" uid="uid://lrmhiq146558" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual.png" id="11_2jq5r"]
 [ext_resource type="Texture2D" uid="uid://cgv0gmhv2v36u" path="res://Assets/Sand/Rock062_1K-PNG_AmbientOcclusion.png" id="11_xxixk"]
 [ext_resource type="Texture2D" uid="uid://btlu085d2rk0u" path="res://Scenes/Map/WeatherMan/Noises/Ground/TEX_GroundVisualNoise.png" id="12_xxixk"]
 
@@ -20,6 +21,7 @@ shader_parameter/GroundTexture2 = ExtResource("6_slijr")
 shader_parameter/GroundTexture3 = ExtResource("7_3l5b5")
 shader_parameter/GroundTexture4 = ExtResource("9_gbbym")
 shader_parameter/ground_dip = ExtResource("11_xxixk")
+shader_parameter/gr = ExtResource("11_2jq5r")
 shader_parameter/NoiseTexture = ExtResource("8_djccu")
 shader_parameter/GroundNormalTexture = ExtResource("4_xxixk")
 shader_parameter/GroundNormal2Texture = ExtResource("2_xwkqh")
@@ -29,7 +31,7 @@ shader_parameter/height = ExtResource("12_xxixk")
 shader_parameter/NormalD = 7.0
 shader_parameter/Light = 0.54
 shader_parameter/LOD = 3.0
-shader_parameter/offset = Vector2(0, 0.185)
+shader_parameter/offset = Vector2(0, -2.305)
 shader_parameter/Scale1 = Vector2(10, 10)
 shader_parameter/Scale2 = Vector2(80, 80)
 shader_parameter/Scale3 = Vector2(30, 30)

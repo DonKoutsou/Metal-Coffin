@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cuyopb6vo0rnu" path="res://Assets/Sand/Rock062_1K-PNG_NormalGL.png" id="3_mjecm"]
 [ext_resource type="Texture2D" uid="uid://cw03v1o7v0lpp" path="res://Assets/Sand/Rock062_1K-PNG_Color.png" id="4_8uhgy"]
 [ext_resource type="Texture2D" uid="uid://4g7x31f80h3k" path="res://Assets/Sand/Ground033_1K-PNG_Color.png" id="5_ol4lr"]
+[ext_resource type="Texture2D" uid="uid://lrmhiq146558" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual.png" id="6_mjecm"]
 
 [sub_resource type="Gradient" id="Gradient_kyov3"]
 offsets = PackedFloat32Array(0.409475, 0.463621)
@@ -27,12 +28,14 @@ seamless_blend_skirt = 1.0
 shader = ExtResource("1_kyov3")
 shader_parameter/GroundTexture = ExtResource("4_8uhgy")
 shader_parameter/GroundTexture2 = ExtResource("5_ol4lr")
+shader_parameter/gr = ExtResource("6_mjecm")
 shader_parameter/NoiseTexture = SubResource("NoiseTexture2D_8uhgy")
 shader_parameter/GroundNormalTexture = ExtResource("3_mjecm")
 shader_parameter/GroundNormal2Texture = ExtResource("2_kyov3")
 shader_parameter/NormalD = 1.0
 shader_parameter/Light = 1.0
 shader_parameter/LOD = 10.0
+shader_parameter/Path_LOD = 10.0
 shader_parameter/offset = Vector2(2.37, -2.715)
 shader_parameter/Scale1 = Vector2(5, 5)
 shader_parameter/Scale2 = Vector2(5, 5)

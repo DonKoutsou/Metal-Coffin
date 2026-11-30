@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cgv0gmhv2v36u" path="res://Assets/Sand/Rock062_1K-PNG_AmbientOcclusion.png" id="12_k78xa"]
 [ext_resource type="Texture2D" uid="uid://88h3cailwhnn" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual_Data.png" id="13_my31p"]
 [ext_resource type="Texture2D" uid="uid://c1q2m1rfiefc7" path="res://Assets/Sand/Water.png" id="16_3tssw"]
+[ext_resource type="Texture2D" uid="uid://lrmhiq146558" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual.png" id="16_qit02"]
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_st4gk"]
 gradient = ExtResource("11_eus13")
@@ -44,7 +45,7 @@ shader_parameter/GroundNormalTexture = ExtResource("4_hm7bf")
 shader_parameter/Scale1 = Vector2(10, 10)
 shader_parameter/GroundNormal2Texture = ExtResource("2_0goy8")
 shader_parameter/GroundTexture2 = ExtResource("6_qit02")
-shader_parameter/Scale2 = Vector2(100, 100)
+shader_parameter/Scale2 = Vector2(20, 20)
 shader_parameter/GroundNormal3Texture = ExtResource("3_my31p")
 shader_parameter/GroundTexture3 = ExtResource("7_kjylh")
 shader_parameter/Scale3 = Vector2(50, 50)
@@ -64,6 +65,7 @@ shader_parameter/dispScale = Vector2(10, 10)
 shader_parameter/dispAmm = 0.00999999977648
 shader_parameter/WaterDispAmm = 0.00999999977648
 shader_parameter/of = Vector2(0, 1)
+shader_parameter/topoAlb = ExtResource("16_qit02")
 shader_parameter/albedo = Color(0.44640002, 0.58527994, 0.62, 1)
 shader_parameter/water_texture1 = ExtResource("16_3tssw")
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_4tlck")
@@ -74,3 +76,4 @@ shader_parameter/scale1 = Vector2(150, 150)
 shader_parameter/scale2 = Vector2(200, 200)
 shader_parameter/wave_strength = 1.0
 shader_parameter/wave_scale = 0.02
+shader_parameter/TimeMulti = 2.0000000298024

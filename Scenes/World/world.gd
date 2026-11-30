@@ -223,10 +223,10 @@ func _physics_process(delta: float) -> void:
 	
 	UpdatePlayerShips(CurrentDelta, delta)
 
-	t += CurrentDelta
-	RenderingServer.global_shader_parameter_set("Time", t)
-	
 	if (!SimulationManager.Paused):
+		t += CurrentDelta
+		RenderingServer.global_shader_parameter_set("Time", t)
+		
 		time.Update(CurrentDelta)
 		_Map.Update(delta)
 		WeatherManagerUpdate -= CurrentDelta
