@@ -77,7 +77,8 @@ func GlitchOver() -> void:
 	tw.tween_property(mat, "shader_parameter/skip", 0.01, 0.2)
 
 func TopologyTriggered(t : bool) -> void:
-	AltitudeLabel.get_parent().visible = t
+	pass
+	#AltitudeLabel.get_parent().visible = t
 
 func ToggleZoomUI(t : bool) -> void:
 	ZoomUI.Toggle(t)

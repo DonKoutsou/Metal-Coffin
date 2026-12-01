@@ -20,7 +20,7 @@ translations_plugin/localistation_dir="res://Localisations"
 [application]
 
 config/name="Metal Coffin"
-config/version="0.8.11"
+config/version="0.8.111"
 run/main_scene="uid://cqxnjihcai1kd"
 config/use_custom_user_dir=true
 config/features=PackedStringArray("4.7", "Mobile")
@@ -301,11 +301,11 @@ TriDTopography={
 }
 FADE_DISTANCE_START={
 "type": "float",
-"value": 400.0
+"value": 3000.0
 }
 FADE_DISTANCE_END={
 "type": "float",
-"value": 900.0
+"value": 4000.0
 }
 Cloud_Offset={
 "type": "vec2",

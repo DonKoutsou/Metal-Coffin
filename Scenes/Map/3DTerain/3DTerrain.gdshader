@@ -8,6 +8,7 @@ uniform float startingLOD = 80.0;
 uniform float LOD = 1.0;
 uniform float maskLOD = 1.0;
 uniform float PathLOD = 1.0;
+uniform bool Fade;
 
 uniform float b;
 
@@ -103,16 +104,20 @@ void vertex() {
 }
 
 void fragment() {
-	
 	float fade_distance = length(VERTEX);
-
-	// Use interleaved gradient noise, which is fast but still looks good.
-	const vec3 magic = vec3(0.06711056, 0.00583715, 52.9829189);
-	float fade = clamp(smoothstep(FADE_DISTANCE_END, FADE_DISTANCE_START, fade_distance), 0.0, 1.0);
-	// Use a hard cap to prevent a few stray pixels from remaining when past the fade-out distance.
-	if (fade < 0.001 || fade < fract(magic.z * fract(dot(FRAGCOORD.xy, magic.xy)))) {
-		discard;
+	if (Fade)
+	{
+		// Use interleaved gradient noise, which is fast but still looks good.
+		const vec3 magic = vec3(0.06711056, 0.00583715, 52.9829189);
+		float fade = clamp(smoothstep(FADE_DISTANCE_END, FADE_DISTANCE_START, fade_distance), 0.0, 1.0);
+		// Use a hard cap to prevent a few stray pixels from remaining when past the fade-out distance.
+		if (fade < 0.001 || fade < fract(magic.z * fract(dot(FRAGCOORD.xy, magic.xy)))) {
+			discard;
+		}
 	}
+	
+
+	
 	
 	vec2 uv = wUv;
 	// Scale the UVs for the main textures

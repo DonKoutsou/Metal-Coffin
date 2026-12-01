@@ -10,9 +10,10 @@ class_name TriDUiMan
 
 var labels : Dictionary[Vector3, Label]
 var shipMarkers : Dictionary[Node2D, ShipMarker]
+@onready var compass: TriDViewCompass = $Compass
 
 #2D transform from -PI to PI
-var currentViewDir : float
+
 
 func _physics_process(delta: float) -> void:
 	var camPos = get_viewport().get_camera_3d().global_position
@@ -29,54 +30,15 @@ func _physics_process(delta: float) -> void:
 		lab.position = p - Vector2(lab.size.x / 2.0, 0)
 		lab.visible = true
 	
-	for ship : MapShip in shipMarkers:
+	for ship in shipMarkers:
 		#var pos = Vector3(ship.global_position.x + 450, 0, ship.global_position.y + 450) / 4.5 + Vector3(900, (ship.Altitude / 8000.0)  * 100.0, 900)
 		#var p = get_viewport().get_camera_3d().unproject_position(pos)
 		var marker = shipMarkers[ship]
 		marker.Update3D(false, delta)
 
-func _draw() -> void:
-	var lines : PackedVector2Array
-	var thickLines : PackedVector2Array
-	
-	var s = get_viewport_rect().size.x * 2
-	var startPos = -(get_viewport_rect().size.x / 2.0)
-	var normRot : float = (currentViewDir + PI) / (PI * 2)
-	var currentPos = startPos + (normRot * s)
-	
-	var div = 4.5
-	var lineAmm : int = roundi(360.0 / div)
-	
-	var offset = s / lineAmm
-	
-	var f : Font = get_theme_default_font()
-	var lineStartingPos : float = 45
-	var lineSize : float = 20
-
-	for g in lineAmm:
-		var pos = wrap(currentPos + (offset * g), startPos, startPos + s)
-		var num = roundi(g * div)
-		if (num % 45 == 0):
-			thickLines.append(Vector2(pos, lineStartingPos))
-			thickLines.append(Vector2(pos, lineStartingPos + lineSize))
-			
-			var str = Helper.AngleToDirectionShort(deg_to_rad(wrap(num - 90, 0, 360)))
-			var stringSize = f.get_string_size(str, HORIZONTAL_ALIGNMENT_CENTER, -1, 16)
-			
-			draw_string(f, Vector2(pos + 1.0 - stringSize.x /2.0, lineStartingPos + lineSize + 15), str,HORIZONTAL_ALIGNMENT_CENTER, -1, 16, ColorManager.GetCurrentColor())
-		else:
-			lines.append(Vector2(pos, lineStartingPos))
-			lines.append(Vector2(pos, lineStartingPos + lineSize))
-				
-			var str = var_to_str(num)
-			var stringSize = f.get_string_size(str, HORIZONTAL_ALIGNMENT_CENTER, -1, 8)
-			
-			draw_string(f, Vector2(pos + 1.0 - stringSize.x /2.0, lineStartingPos + lineSize + 10), str,HORIZONTAL_ALIGNMENT_CENTER, -1, 8, ColorManager.GetCurrentColor())
-		
-
-		
-	draw_multiline(thickLines, ColorManager.GetCurrentColor(), 4)
-	draw_multiline(lines, ColorManager.GetCurrentColor())
+func UpdateViewRot(newRot : float) -> void:
+	compass.currentViewDir = newRot
+	compass.queue_redraw()
 
 func AddShip(ship : Node2D, Friend : bool, notify : bool) -> void:
 	if (shipMarkers.has(ship)):
@@ -112,7 +74,7 @@ func AddShip(ship : Node2D, Friend : bool, notify : bool) -> void:
 		
 	marker.Init(ship)
 
-func RemoveShip(ship : MapShip) -> void:
+func RemoveShip(ship : Node2D) -> void:
 	var lab = shipMarkers[ship]
 	lab.queue_free()
 	shipMarkers.erase(ship)

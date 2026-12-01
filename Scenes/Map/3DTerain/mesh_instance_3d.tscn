@@ -1,15 +1,10 @@
 [gd_scene format=3 uid="uid://b11jmplof2gt4"]
 
 [ext_resource type="Material" uid="uid://bf55jfbtq8dwk" path="res://Scenes/Map/3DTerain/TerainShader.tres" id="1_5wy8y"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_v5gy4"]
-size = Vector2(1800, 1800)
-subdivide_width = 2000
-subdivide_depth = 2000
-center_offset = Vector3(900, 0, 900)
+[ext_resource type="ArrayMesh" uid="uid://vx5s0p5gilpd" path="res://Scenes/Map/3DTerain/Terain.obj" id="1_kriax"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" unique_id=1717089860]
 cast_shadow = 0
 extra_cull_margin = 80.0
-mesh = SubResource("PlaneMesh_v5gy4")
+mesh = ExtResource("1_kriax")
 surface_material_override/0 = ExtResource("1_5wy8y")

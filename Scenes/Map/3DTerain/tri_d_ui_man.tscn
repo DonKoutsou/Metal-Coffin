@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bnu2sf3nifpjv"]
+
+[ext_resource type="Script" uid="uid://cxbtxdwryqaw7" path="res://Scenes/Map/3DTerain/tri_d_ui_man.gd" id="1_boi6d"]
+[ext_resource type="PackedScene" uid="uid://c3l8v8l2e2pkt" path="res://Scenes/InScreenUI/MapMarkers/ShipMarker.tscn" id="2_nvtit"]
+[ext_resource type="Script" uid="uid://c2p3xn1kums3j" path="res://Scenes/Map/3DTerain/TriD_View_Compass.gd" id="3_nvtit"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xnugn"]
+bg_color = Color(0, 0, 0, 0.29803923)
+
+[node name="TriDUiMan" type="Control" unique_id=27691116]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_boi6d")
+MarkerScene = ExtResource("2_nvtit")
+FriendlyColor = Color(0.27058825, 1, 0.27058825, 1)
+EnemyColor = Color(1, 0.09411765, 0, 1)
+ConvoyColor = Color(1, 0.7647059, 0.08235294, 1)
+
+[node name="Compass" type="Panel" parent="." unique_id=928346462]
+z_index = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xnugn")
+script = ExtResource("3_nvtit")

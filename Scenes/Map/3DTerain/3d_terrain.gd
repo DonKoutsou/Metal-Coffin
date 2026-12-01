@@ -36,8 +36,9 @@ var spawnedPaths : Dictionary[Array, MapRoad]
 var pathlabels : Array[Label]
 var isTopo : bool
 
-var terainSize = Vector2(1800, 1800)
-var terainRes = Vector2(1000,1000)
+@export var terainSize : int = 3600
+@export var terainRes : int = 50
+@export var terainHeight : int = 100
 
 var zoom : float = 45
 var lastLightStage : float = 0
@@ -56,9 +57,9 @@ static func Get3DCam() -> Camera3D:
 	return instance.cam
 
 func SetTerainSize(newSize : Vector2) -> void:
-	terainSize = newSize
-	GetTerainShape().size = terainSize
-	GetTerainShape().center_offset = Vector3(terainSize.x / 2.0, 0, terainSize.y / 2.0)
+	terainSize = newSize.x
+	GetTerainShape().size = Vector2(terainSize, terainSize)
+	GetTerainShape().center_offset = Vector3(terainSize / 2.0, 0, terainSize / 2.0)
 
 func ToggleSimulation(t : bool) -> void:
 	if (!t):
@@ -103,7 +104,7 @@ func get_mouse_world_position() -> Vector3:
 	while distance < max_distance:
 		var pos = origin + direction * distance
 
-		var height = ((TopographyMap.GetAltitudeAtGlobalPosition(Vector2(pos.x, pos.z)) + 500) / STAT_CONST.MAX_ALT) * 100.0
+		var height = ((TopographyMap.GetAltitudeAtGlobalPosition(Vector2(pos.x, pos.z)) + 500) / STAT_CONST.MAX_ALT) * terainHeight
 
 		if pos.y <= height:
 			return Vector3(pos.x, height, pos.z)
@@ -117,17 +118,17 @@ func _physics_process(delta: float) -> void:
 		
 		camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
 		
-	terain.position = Vector3(snapped(camPivot.position.x - terainSize.x / 2.0, terainSize.x / terainRes.x),0,snapped(camPivot.position.z - terainSize.y / 2.0, terainSize.y / terainRes.y))
+	terain.position = Vector3(snapped(camPivot.position.x - terainSize / 2.0, terainSize / terainRes),0,snapped(camPivot.position.z - terainSize / 2.0, terainSize / terainRes))
 	
-	var movedY = storedSteer.x * delta * 4
-	var movedX = storedSteer.y * delta * 4
-	cam.rotation.y = wrapf(cam.rotation.y + (movedY), -PI, PI)
-	cam.rotation.x = clamp(cam.rotation.x + (movedX), -PI/2, 0)
-	storedSteer.x -= movedY
-	storedSteer.y -= movedX
-	$CamPivor/CamRotPivot/ShipBody.global_rotation.y = -(shipRot - (PI/2.0))
-	UIM.currentViewDir = cam.rotation.y
-	UIM.queue_redraw()
+	if (storedSteer != Vector2.ZERO):
+		var movedY = storedSteer.x * delta * 4
+		var movedX = storedSteer.y * delta * 4
+		cam.rotation.y = wrapf(cam.rotation.y + (movedY), -PI, PI)
+		cam.rotation.x = clamp(cam.rotation.x + (movedX), -PI/2, 0)
+		storedSteer.x -= movedY
+		storedSteer.y -= movedX
+		$CamPivor/CamRotPivot/ShipBody.global_rotation.y = -(shipRot - (PI/2.0))
+		UIM.UpdateViewRot(cam.rotation.y)
 	
 	if (isTopo):
 		env.background_color = TopoColor
@@ -158,8 +159,9 @@ func _physics_process(delta: float) -> void:
 		sky.set_shader_parameter("cloud_dark", lerpf(-0.4, 0.2, l))
 		env.fog_light_color = col
 		
-		RenderingServer.global_shader_parameter_set("FADE_DISTANCE_START", lerpf(0, 400, l))
-		RenderingServer.global_shader_parameter_set("FADE_DISTANCE_END", lerpf(0, 900, l))
+		if (!Engine.is_editor_hint()):
+			RenderingServer.global_shader_parameter_set("FADE_DISTANCE_START", lerpf(0, 3000, l))
+			RenderingServer.global_shader_parameter_set("FADE_DISTANCE_END", lerpf(0, 4000, l))
 
 		var sunRot = Helper.mapf(t, 0, 24, PI,  -PI)
 		var moonRot = wrapf(sunRot + PI, -PI, PI)
@@ -206,7 +208,7 @@ func ToggleTopographicalView(t : bool) -> void:
 		env.tonemap_mode = Environment.TONE_MAPPER_AGX
 		#mat.set_shader_parameter("Transparency", -0.165)
 	RenderingServer.global_shader_parameter_set("TriDTopography", t)
-	$CamPivor/CamRotPivot/Camera3D/MeshInstance3D2.visible = !t
+	#$CamPivor/CamRotPivot/Camera3D/MeshInstance3D2.visible = !t
 	$CamPivor/WindRotPivot/GPUParticles3D.visible = !t
 	$CamPivor/WindRotPivot/GPUParticles3D2.visible = !t
 	$CamPivor/GPUParticles3D3.visible = !t
@@ -302,7 +304,7 @@ func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 	for g in townPosition:
 		if (g.distance_squared_to(pos) < 25000000 and !spawnedTowns.has(g)):
 			var newTown : TriDTown = townScene.instantiate()
-			newTown.position = Vector3(g.x, 0, g.y) / 4.5 + Vector3(0, (TopographyMap.GetAltitudeAtGlobalPosition(g) / 8000.0)  * 100.0, 0)
+			newTown.position = Vector3(g.x, 0, g.y) / 4.5 + Vector3(0, (TopographyMap.GetAltitudeAtGlobalPosition(g) / 8000.0)  * terainHeight, 0)
 			add_child(newTown)
 			
 			spawnedTowns[g] = newTown

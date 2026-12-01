@@ -9,11 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://q2ecrg6xhmgq" path="res://Assets/ShipTextures/2_Spaceship2_OcclusionRoughnessMetallic.png" id="10_qvt2d"]
 [ext_resource type="ArrayMesh" uid="uid://bf2hjyk3x0bd8" path="res://Assets/ShipTextures/2.obj" id="11_ht7h7"]
 [ext_resource type="Shader" uid="uid://b087q888gaw2u" path="res://Scenes/Map/3DTerain/Blur.gdshader" id="12_xnugn"]
+[ext_resource type="PackedScene" uid="uid://bnu2sf3nifpjv" path="res://Scenes/Map/3DTerain/tri_d_ui_man.tscn" id="13_xnugn"]
 [ext_resource type="PackedScene" uid="uid://0c14wvj6sua0" path="res://Scenes/Map/3DTerain/DistParticles.tscn" id="14_4tlck"]
-[ext_resource type="Script" uid="uid://cxbtxdwryqaw7" path="res://Scenes/Map/3DTerain/tri_d_ui_man.gd" id="14_8qr1i"]
 [ext_resource type="PackedScene" uid="uid://b11jmplof2gt4" path="res://Scenes/Map/3DTerain/mesh_instance_3d.tscn" id="14_51go2"]
 [ext_resource type="PackedScene" uid="uid://dkk3hl8k7sp70" path="res://Scenes/Map/3DTerain/Rain.tscn" id="15_4tlck"]
-[ext_resource type="PackedScene" uid="uid://c3l8v8l2e2pkt" path="res://Scenes/InScreenUI/MapMarkers/ShipMarker.tscn" id="15_wg255"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n3feo"]
 shader = ExtResource("3_4tlck")
@@ -61,9 +60,9 @@ fog_density = 1.0
 fog_sky_affect = 0.0
 fog_height = 100.65
 fog_height_density = 0.005
-fog_depth_curve = 0.57434905
+fog_depth_curve = 0.18946466
 fog_depth_begin = 0.0
-fog_depth_end = 800.0
+fog_depth_end = 1500.0
 adjustment_enabled = true
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_bbpbo"]
@@ -75,9 +74,20 @@ normal_texture = ExtResource("9_rqrwk")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_my31p"]
 render_priority = 0
 shader = ExtResource("12_xnugn")
-shader_parameter/focus_distance = 0.10000000149012
-shader_parameter/focus_range = 100.0
-shader_parameter/blur_strength = 6.36400030229
+shader_parameter/near_blur_enabled = false
+shader_parameter/near_blur_start = 0.0
+shader_parameter/near_blur_end = 50000.0
+shader_parameter/near_blur_strength = 40.0
+shader_parameter/far_blur_enabled = true
+shader_parameter/far_blur_start = 100.00000149012
+shader_parameter/far_blur_end = 200.00000298024
+shader_parameter/far_blur_strength = 4.0000000596048
+shader_parameter/blur_sky = true
+shader_parameter/depth_aware_blur = false
+shader_parameter/depth_tolerance = 0.00999999977648
+shader_parameter/debug_focus = false
+shader_parameter/debug_depth = false
+shader_parameter/debug_depth_distance = 317.4490150313275
 
 [sub_resource type="QuadMesh" id="QuadMesh_1vivr"]
 size = Vector2(2, 2)
@@ -126,9 +136,12 @@ UIM = NodePath("TriDUiMan")
 TopoColor = Color(0.26700002, 0.2868, 0.3, 1)
 ControllerEvH = ExtResource("4_t450r")
 curTime = 20.645
+terainSize = 8077
+terainRes = 75
+terainHeight = 150
 
 [node name="CamPivor" type="Node3D" parent="." unique_id=247184554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1354.977, 81.0535, -1221.9612)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4365.716, 197.21973, -3895.4883)
 
 [node name="CamRotPivot" type="Node3D" parent="CamPivor" unique_id=416849353]
 
@@ -159,7 +172,6 @@ spot_angle = 20.48
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="CamPivor/CamRotPivot/Camera3D" unique_id=1135317651]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, -1.4901161e-08, 0, 1.4901161e-08, 0.9999999, 0, 0.048, -0.934)
-visible = false
 material_override = SubResource("ShaderMaterial_my31p")
 mesh = SubResource("QuadMesh_1vivr")
 
@@ -179,7 +191,7 @@ cast_shadow = 0
 [node name="GPUParticles3D3" parent="CamPivor" unique_id=1381331229 instance=ExtResource("15_4tlck")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1896535191]
-transform = Transform3D(1.9324915e-08, 0.4174705, -0.9086904, -1.3720845e-07, -0.9086904, -0.4174705, -1, 1.3274757e-07, 3.9720117e-08, 0, 0, 0)
+transform = Transform3D(-1.2461598e-08, 0.4174705, 0.9086904, 1.3720845e-07, 0.9086904, -0.4174705, -1, 1.1947763e-07, -6.8604216e-08, 0, 0, 0)
 visible = false
 light_color = Color(0.31448513, 0.26531354, 0.21252999, 1)
 light_angular_distance = 6.0
@@ -198,20 +210,9 @@ shadow_caster_mask = 4293935105
 directional_shadow_mode = 0
 
 [node name="MeshInstance3D" parent="." unique_id=1717089860 instance=ExtResource("14_51go2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 455.4, 0, -2122.2)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 321, 0, -7918)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=670798626]
 environment = SubResource("Environment_1vivr")
 
-[node name="TriDUiMan" type="Control" parent="." unique_id=321348848]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("14_8qr1i")
-MarkerScene = ExtResource("15_wg255")
-FriendlyColor = Color(0.27058825, 1, 0.27058825, 1)
-EnemyColor = Color(1, 0.09411765, 0, 1)
-ConvoyColor = Color(1, 0.7647059, 0.08235294, 1)
+[node name="TriDUiMan" parent="." unique_id=27691116 instance=ExtResource("13_xnugn")]

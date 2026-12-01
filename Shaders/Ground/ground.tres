@@ -35,5 +35,5 @@ shader_parameter/Path_LOD = 0.825
 shader_parameter/offset = Vector2(0, 0)
 shader_parameter/Scale1 = Vector2(50, 50)
 shader_parameter/Scale2 = Vector2(600, 600)
-shader_parameter/Scale3 = Vector2(125, 125)
+shader_parameter/Scale3 = Vector2(25, 25)
 shader_parameter/Scale4 = Vector2(0, 0)
