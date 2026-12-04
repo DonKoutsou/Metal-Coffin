@@ -96,3 +96,4 @@ TLTP_DISPOSITION,[color=#ffc315]Disposition[/color]\nThis card is provided by th
 TLTP_POWER,[color=#ffc315]Power[/color] cards provide permanent abilities that remain until the end of the fight.,
 TLTP_BURNED,[color=#ffc315]Burned[/color] cards are unusable until the end of the fight,
 TLTP_ONLEFT,[color=#ffc315]IF LEFT ON HAND[/color] effects are performed if the card stays in the user's hand in the end of their turn.,
+TLTP_TAUNT,[color=#ffc315]TAUNT[/color] causes the attacks of the affected ship be routed to the ship that caused the taunt,

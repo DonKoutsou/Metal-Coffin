@@ -198,6 +198,15 @@ func _ready() -> void:
 ##----------------------------------------------------------------------##
 func _exit_tree() -> void:
 	MusicManager.GetInstance().SwitchMusic(false)
+	for g in PlayerCombatants:
+		g.MandatoryTarget = null
+	for g in PlayerReserves:
+		g.MandatoryTarget = null
+	for g in EnemyCombatants:
+		g.MandatoryTarget = null
+	for g in EnemyReserves:
+		g.MandatoryTarget = null
+		
 ##----------------------------------------------------------------------##
 var CloudOffset = Vector2.ZERO
 
@@ -1214,12 +1223,16 @@ func OnFightEnded(Won : bool) -> void:
 	RefundUnusedCards()
 	for g in PlayerCombatants:
 		Survivors.append(g)
+		g.MandatoryTarget = null
 	for g in PlayerReserves:
 		Survivors.append(g)
+		g.MandatoryTarget = null
 	for g in EnemyCombatants:
 		Survivors.append(g)
+		g.MandatoryTarget = null
 	for g in EnemyReserves:
 		Survivors.append(g)
+		g.MandatoryTarget = null
 	
 	for g in Survivors:
 		g.Cards.clear()
@@ -1536,6 +1549,9 @@ func IsTargetValid(card : CardStats, User : BattleShipStats, target : BattleShip
 	for Mod in card.OnUseModules:
 		
 		if (Mod is DeffenceCardModule):
+			if (!Mod.NeedsTargetSelect()):
+				continue
+				
 			if (!Mod.SelfUse and target == User):
 				return false
 			if (Mod.SelfUse and target != User and !Mod.CanBeUsedOnOther and !Mod.AOE):
@@ -1899,7 +1915,7 @@ func ShipSetOnFire(Instigator : BattleShipStats, Ship : BattleShipStats) -> void
 # RETURN TRUE IF FIGHT IS OVER
 func ShipDestroyed(Ship : BattleShipStats) -> bool:
 	var Friendly = IsShipFriendly(Ship)
-	
+	Ship.MandatoryTarget = null
 	Ship.IsDestroyed = true
 	
 	if (!Friendly):

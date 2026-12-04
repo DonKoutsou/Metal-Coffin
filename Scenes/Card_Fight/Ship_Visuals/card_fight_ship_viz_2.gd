@@ -108,7 +108,7 @@ func Destroy() -> void:
 	ExplosionPart.emitting = true
 	Explosion.play()
 	var RandomPos = ShipIcon.global_position + Vector2(randf_range(-100, 100), randf_range(-100, 100))
-	
+	TauntLine.hide()
 	var MoveTw = create_tween()
 	MoveTw.set_parallel()
 	MoveTw.set_ease(Tween.EASE_IN)
@@ -521,7 +521,7 @@ func EnableSmoke() -> void:
 func ToggleTaunt(t : bool) -> void:
 	TauntLine.visible = t
 	if (t):
-		var points : PackedVector2Array = [Vector2.ZERO, TauntLine.to_local(Ship.MandatoryTarget.ShipViz.global_position)]
+		var points : PackedVector2Array = [TauntLine.to_local(ShipIcon.global_position), TauntLine.to_local(Ship.MandatoryTarget.ShipViz.ShipIcon.global_position)]
 		TauntLine.points = points
 
 func ToggleDmgBuff(t : bool, amm : float) -> void:
