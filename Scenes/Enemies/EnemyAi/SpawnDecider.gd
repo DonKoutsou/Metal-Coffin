@@ -122,7 +122,7 @@ func GetRecruitsForPosition(YPos: float, _HasRec : bool, capital : bool) -> Arra
 	var available_Recruits : Array[Captain] = []
 	var points = GetRecruitPointsForPosition(abs(YPos))
 	if (capital):
-		points *= 1.5
+		points *= 1.2
 	
 	var MaxRecruits : int = 8
 	#print("Picking recruits for pos {0} with points {1}".format([YPos, points]))
@@ -135,6 +135,7 @@ func GetRecruitsForPosition(YPos: float, _HasRec : bool, capital : bool) -> Arra
 		var RandomRec : CaptainSpawnInfo = ResourceLoader.load(recs[randomIndex])
 		
 		if (RandomRec.DontGenerateBefore > stage):
+			recs.remove_at(randomIndex)
 			continue
 		
 		#Check if surpassing max ammount in fleet
@@ -192,7 +193,7 @@ func GetSpawnsForLocation(YPos : float, Patrol : bool, Convoy : bool, capital : 
 	var Fleet : Array[Captain] = []
 	var Points = GetPointsForPosition(abs(YPos))
 	if (capital):
-		Points *= 1.5
+		Points *= 1.2
 
 	var CptnInfo = generate_fleet(Points, Patrol, Convoy, stage)
 	for g in CptnInfo:
@@ -227,11 +228,11 @@ func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening
 	var MinimumRange = 0
 	
 	if (Patrol):
-		MinimumRange = 8000
+		MinimumRange = 4000
 		
 	var available_ships: Array = sorted_captain_list.duplicate()
 	if (Patrol):
-		points *= 3
+		points *= 1.2
 	else : if (Convoy):
 		points = 50
 		available_ships = sorted_convoy_captain_list.duplicate()
@@ -240,6 +241,15 @@ func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening
 	# Randomly shuffle the available ships to introduce variability in selection.
 	#available_ships.shuffle()
 	
+	var available_range_increasers : Array = []
+	for ship : CaptainSpawnInfo in available_ships:
+		if (ship.DontGenerateBefore > stage):
+			continue
+		var ShipRange = ship.Cpt.GetFuelRange()
+		
+		if (ShipRange > 6000):
+			available_range_increasers.append(ship)
+			
 	# While there's space in the fleet, try to maximize the points usage
 	# with a dynamic strategy.
 	while fleet.size() < 7 and points >= LowestPrice and available_ships.size() > 0:
@@ -257,22 +267,27 @@ func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening
 			#if (fleet.size() == 0 and !ship.SpawnAlone):
 				#continue
 			
+			if (!CanAddToFleet(ship, points, Convoy, fleet.size())):
+				available_ships.erase(ship)
+				continue
+			
 			var ShipRange = ship.Cpt.GetFuelStats()
 			
 			var FleetRange = GetFleetRange(fleetFuelStats, ShipRange)
 			
-			if (FleetRange < MinimumRange):
-				available_ships.erase(ship)
-				continue
+			if (FleetRange < MinimumRange): #Try to add a fuel provider to compensate
+				var availableReplacements = available_range_increasers.duplicate()
+				availableReplacements.shuffle()
+				var replace = availableReplacements.pop_back()
+				while (!CanAddToFleet(replace, points, Convoy, fleet.size()) and availableReplacements.size() >0):
+					replace = availableReplacements.pop_back()
+				
+				if (CanAddToFleet(replace, points, Convoy, fleet.size())):
+					selected_ship = replace
+				else:
+					available_ships.erase(ship)
+					continue
 			
-			#if we will only have enough for one ship, dont take it.
-			if (!Convoy and fleet.size() == 0 and points - ship.Cost < LowestPrice):
-				available_ships.erase(ship)
-				continue
-			
-			if points < ship.Cost:
-				available_ships.erase(ship)
-				continue
 			# Calculate how many we can afford and consider its strategic value
 			var max_ships = min(points / ship.Cost, ship.MaxAmmInFleet - fleet.count(ship))
 			if max_ships > 0:
@@ -288,20 +303,32 @@ func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening
 				
 	return fleet
 
+func CanAddToFleet(ship : CaptainSpawnInfo, available_points : int, convoy : bool, fleetSize : int) -> bool:
+	if (!convoy and fleetSize == 0 and available_points - ship.Cost < LowestPrice):
+		return false
+	
+	if available_points < ship.Cost:
+		return false
+	
+	return true
+
 #------------------------------------------------------------------------
 func GetFleetRange(OriginalFleetFuelStats : Array[Dictionary], NewShip : Dictionary) -> float:
 	var fuel = NewShip["FUEL"]
 	var fuel_ef = NewShip["F_EFF"]
+	var w = NewShip["WEIGHT"]
 	var fleetsize = 1 + OriginalFleetFuelStats.size()
 	var total_fuel = fuel
-	var inverse_ef_sum = 1.0 / fuel_ef
+	
+	var inverse_ef_sum = 1.0 / ((fuel_ef / pow(w, 0.5)) * 10)
 	
 	# Group ships fuel and efficiency calculations
 	for g in OriginalFleetFuelStats:
 		var ship_fuel = g["FUEL"]
 		var ship_efficiency = g["F_EFF"]
+		var ship_w = g["WEIGHT"]
 		total_fuel += ship_fuel
-		inverse_ef_sum += 1.0 / ship_efficiency
+		inverse_ef_sum += 1.0 / ((ship_efficiency / pow(ship_w, 0.5)) * 10)
 
 	var effective_efficiency = fleetsize / inverse_ef_sum
 	# Calculate average efficiency for the group

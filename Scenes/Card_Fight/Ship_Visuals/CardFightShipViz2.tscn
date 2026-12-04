@@ -14,9 +14,20 @@
 [ext_resource type="Shader" uid="uid://dy6uaiuajknfy" path="res://MetalEngineBase/Ship/ShipColorPallete.gdshader" id="8_5a1tl"]
 [ext_resource type="Material" uid="uid://bkekcc6fxt5w" path="res://Shaders/Blur/BludShipShadow.tres" id="8_kccki"]
 [ext_resource type="AudioStream" uid="uid://iiqji6xlmffd" path="res://Assets/Sounds/Explosion.wav" id="8_r755l"]
+[ext_resource type="Shader" uid="uid://cvwcw7gri2bkv" path="res://Scenes/Card_Fight/Ship_Visuals/TauntLine.gdshader" id="8_sgyfl"]
 [ext_resource type="Texture2D" uid="uid://iw5beh3sjcpl" path="res://Assets/ShipTextures/Hull13_Palette.png" id="9_5a1tl"]
+[ext_resource type="Texture2D" uid="uid://bjngt28xdoq47" path="res://Assets/Particles/Zoin's Flame Trail 5.png" id="9_sgyfl"]
 [ext_resource type="PackedScene" uid="uid://rjp78jwbs17y" path="res://Scenes/Card_Fight/Ship_Visuals/Fire.tscn" id="12_2rekq"]
 [ext_resource type="Shader" uid="uid://bf1f6mjy34nt" path="res://Scenes/Card_Fight/Ship_Visuals/Shield.gdshader" id="13_spb5j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sgyfl"]
+shader = ExtResource("8_sgyfl")
+shader_parameter/arrow_col = Color(1, 0.56200004, 0.26999998, 1)
+shader_parameter/scroll_speed = 1.0
+
+[sub_resource type="Curve" id="Curve_sgyfl"]
+_data = [Vector2(0, 0.2579186), 0.0, 0.19219995, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avrvh"]
 bg_color = Color(0, 0, 0, 1)
@@ -134,7 +145,7 @@ shader_parameter/edges_color = Color(0.5355, 0.62985, 0.85, 1)
 shader_parameter/edges_valueable = 1.0
 shader_parameter/edges_fade = 1.0
 
-[node name="CardFightShipViz" type="Control" unique_id=718270550 node_paths=PackedStringArray("ShipNameLabel", "ShipIcon", "ShadowPivot", "TurnPanel", "HasMovePanel", "ActionParent", "PassiveParent", "FirePart", "Shield", "SpeedBuff", "SpeedDeBuff", "FPBuff", "FPDeBuff", "ExplosionPart", "SmokePart", "DefBuff", "DefDeBuff", "Explosion", "Land", "statContainer", "HullBar", "HullLabel", "ShieldBar", "FPLabel", "SPDLabel", "WeightLabel", "DefenceLabel")]
+[node name="CardFightShipViz" type="Control" unique_id=718270550 node_paths=PackedStringArray("ShipNameLabel", "ShipIcon", "ShadowPivot", "TurnPanel", "HasMovePanel", "ActionParent", "PassiveParent", "FirePart", "Shield", "SpeedBuff", "SpeedDeBuff", "FPBuff", "FPDeBuff", "ExplosionPart", "SmokePart", "DefBuff", "DefDeBuff", "TauntLine", "Explosion", "Land", "statContainer", "HullBar", "HullLabel", "ShieldBar", "FPLabel", "SPDLabel", "WeightLabel", "DefenceLabel")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -166,6 +177,7 @@ ExplosionPart = NodePath("HBoxContainer/Control/ShipPivot/TextureRect/Explosion"
 SmokePart = NodePath("HBoxContainer/Control/ShipPivot/TextureRect/Smoke")
 DefBuff = NodePath("HBoxContainer/PanelContainer2/DefBuff")
 DefDeBuff = NodePath("HBoxContainer/PanelContainer2/DefDeBuff")
+TauntLine = NodePath("Line2D")
 Explosion = NodePath("HBoxContainer/Control/ShipPivot/TextureRect/ExplosionSound")
 Land = NodePath("HBoxContainer/Control/ShipPivot/TextureRect/LandSound")
 statContainer = NodePath("HBoxContainer/PanelContainer2/VBoxContainer/StatContainer")
@@ -181,6 +193,18 @@ bob_height = 20.0
 bob_speed = 0.46
 wobble_amount_degrees = 0.5
 pushback_return_strength = 10.0
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1921830050]
+z_index = -1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_sgyfl")
+width = 20.0
+width_curve = SubResource("Curve_sgyfl")
+texture = ExtResource("9_sgyfl")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=977037210]
 layout_mode = 1
@@ -431,7 +455,6 @@ process_material = SubResource("ParticleProcessMaterial_mg5jy")
 
 [node name="Control" type="Control" parent="HBoxContainer" unique_id=1092352506]
 show_behind_parent = true
-z_index = -1
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 size_flags_vertical = 6
@@ -496,6 +519,7 @@ pitch_scale = 0.3
 bus = &"MapSounds"
 
 [node name="Control" type="Control" parent="HBoxContainer/Control/ShipPivot/TextureRect" unique_id=681275273]
+z_index = -1
 layout_mode = 3
 anchors_preset = 0
 

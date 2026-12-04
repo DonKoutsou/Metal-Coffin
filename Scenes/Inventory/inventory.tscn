@@ -39,7 +39,7 @@ border_blend = true
 corner_detail = 1
 shadow_size = 4
 
-[node name="Inventory" type="Control" unique_id=319130794 node_paths=PackedStringArray("CharacterPlace", "DescriptorPlace", "CaptainStatsPlace")]
+[node name="Inventory" type="Control" unique_id=319130794 node_paths=PackedStringArray("CharacterPlace", "DescriptorPlace", "CaptainStatsPlace", "CaptainParent", "hideButton")]
 clip_contents = true
 layout_mode = 3
 anchors_preset = 15
@@ -56,6 +56,8 @@ CaptainStatScene = "uid://bnonfp8ywr3vl"
 CharacterPlace = NodePath("MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer/VBoxContainer2/VBoxContainer/PanelContainer2/ScrollContainer/VBoxContainer")
 DescriptorPlace = NodePath("MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer")
 CaptainStatsPlace = NodePath("MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer/VBoxContainer")
+CaptainParent = NodePath("MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer/VBoxContainer2")
+hideButton = NodePath("MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer/Hide")
 MissileDockEventH = ExtResource("7_ffxnd")
 DroneDockEventH = ExtResource("8_0fcos")
 ControlledEventH = ExtResource("8_37qp6")
@@ -120,8 +122,12 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 icon = ExtResource("14_vv4sd")
 
+[node name="Hide" type="Button" parent="MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer" unique_id=1318204506]
+layout_mode = 2
+text = ">"
+
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer" unique_id=864552121]
-custom_minimum_size = Vector2(250, 0)
+custom_minimum_size = Vector2(207.52, 0)
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1746959925]
@@ -177,4 +183,5 @@ bus = &"Sounds"
 [connection signal="pressed" from="MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/DeckButton" to="." method="ShowDeck"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/InventoryButton" to="." method="ShowInventory"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/DispositionButton" to="." method="ShowDisposition"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer/Hide" to="." method="_on_hide_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer2/PanelContainer/HBoxContainer/VBoxContainer2/VBoxContainer/Button" to="." method="_on_button_pressed"]

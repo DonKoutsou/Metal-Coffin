@@ -103,6 +103,7 @@ func Update(delta : float) -> void:
 func HideWorld(t : bool) -> void:
 	WorldParent.visible = !t
 	MapPointerMan.visible = !t
+	$"SubViewportContainer/SubViewport/3D_View/SubViewportContainer".visible = !t
 
 func _exit_tree() -> void:
 	if (Roadt != null):
@@ -458,9 +459,6 @@ func GenerateMapThreaded(premadeSpots : Array[Resource]) -> void:
 		
 		sc.LoadSaveData(dat)
 		
-		if (dat.TownLoc.y < WorldSize): 
-			WorldSize = dat.TownLoc.y
-		
 		town_positions.erase(dat.TownLoc)
 		
 		GeneratedSpots.append(sc)
@@ -534,7 +532,7 @@ func GenerateMapThreaded(premadeSpots : Array[Resource]) -> void:
 		
 		GeneratedSpots.append(sc)
 	
-	Happening.OnWorldGenerated(WorldSize)
+	Happening.OnWorldGenerated(-SpawningBounds.y)
 	
 	for g in GeneratedSpots:
 		var isCapital = g.GetSpot().SpotType.SpotK == MapSpotType.SpotKind.CAPITAL
@@ -699,7 +697,7 @@ func GenerateEventsThreaded() -> void:
 		for spotIndex in range(Spots.size() - 1, -1, -1):
 			var spot : MapSpot = Spots[spotIndex]
 			if (spot.loadingData):
-				Spots.remove_at(g)
+				Spots.remove_at(spotIndex)
 		
 		var SpEvents : Array[Happening] = EventManager.GetInstance().GetSpecialEventsForSpotType(MapSpotType.SpotKind[g])
 		

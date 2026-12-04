@@ -12,26 +12,20 @@
 script = ExtResource("6")
 UpgradeName = 6
 UpgradeAmmount = 400.0
-PenaltyAmmount = 0.0
 CurrentValue = 400.0
-Condition = 1.0
 
 [sub_resource type="Resource" id="Resource_nmdsm"]
 script = ExtResource("6")
 UpgradeName = 9
 UpgradeAmmount = 10.0
-PenaltyAmmount = 0.0
 CurrentValue = 10.0
-Condition = 1.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [sub_resource type="Resource" id="Resource_5q132"]
 script = ExtResource("6")
 UpgradeName = 4
 UpgradeAmmount = 30.0
-PenaltyAmmount = 0.0
 CurrentValue = 30.0
-Condition = 1.0
 
 [resource]
 script = ExtResource("7")
@@ -39,12 +33,8 @@ Upgrades = Array[ExtResource("6")]([SubResource("Resource_fmxhr"), SubResource("
 UpgradeVersion = ExtResource("5")
 UpgradeTime = 1200.0
 disp = 3
-DispositionAmm = 0.1
 ItemName = "RA-20"
 ItemDesc = "A fundamental radar system offering basic detection capabilities. Ideal for identifying nearby low-profile threats in standard operational conditions."
 PartType = 2
 CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
 Cost = 120000
-Tier = 0
-MaxStackCount = 1
-CanTransfer = true

@@ -79,8 +79,8 @@ shader_parameter/near_blur_start = 0.0
 shader_parameter/near_blur_end = 50000.0
 shader_parameter/near_blur_strength = 40.0
 shader_parameter/far_blur_enabled = true
-shader_parameter/far_blur_start = 100.00000149012
-shader_parameter/far_blur_end = 200.00000298024
+shader_parameter/far_blur_start = 0.0
+shader_parameter/far_blur_end = 100.00000149012
 shader_parameter/far_blur_strength = 4.0000000596048
 shader_parameter/blur_sky = true
 shader_parameter/depth_aware_blur = false
@@ -141,7 +141,7 @@ terainRes = 75
 terainHeight = 150
 
 [node name="CamPivor" type="Node3D" parent="." unique_id=247184554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4365.716, 197.21973, -3895.4883)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2908.2803, 127.78118, -3627.501)
 
 [node name="CamRotPivot" type="Node3D" parent="CamPivor" unique_id=416849353]
 
@@ -160,7 +160,7 @@ fov = 45.0
 
 [node name="SpotLight3D" type="SpotLight3D" parent="CamPivor/CamRotPivot/Camera3D" unique_id=751203139]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-light_energy = 3.0
+light_energy = 0.0
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
 light_specular = 0.0
@@ -210,7 +210,7 @@ shadow_caster_mask = 4293935105
 directional_shadow_mode = 0
 
 [node name="MeshInstance3D" parent="." unique_id=1717089860 instance=ExtResource("14_51go2")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 321, 0, -7918)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -1177, 0, -7704)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=670798626]
 environment = SubResource("Environment_1vivr")

@@ -4,7 +4,7 @@ class_name HappeningInstance
 
 #@export var TestHappening : Happening
 @export var OptionParent : Control
-@export var HappeningText : RichTextLabel
+@export var HappeningLabel :  RichTextLabel
 @export var HappeningBackgroundTexture : TextureRect
 @export var ProgBar : ProgressBar
 @export var DiagButtons : Control
@@ -71,9 +71,13 @@ func NextStage() -> void:
 		var Last = Stage.Texts.size() ==  z + 1
 		
 		var text : HappeningText = Stage.Texts[z]
+		if (!text.ShouldShow(get_tree().root)):
+			CurrentText += 1
+			continue
+			
 		UpdateBackground(text)
-		HappeningText.text = text.Text.replace("ffc315", ColorManager.GetCurrentColor().to_html())
-		HappeningText.visible_ratio = 0
+		HappeningLabel.text = text.Text.replace("ffc315", ColorManager.GetCurrentColor().to_html())
+		HappeningLabel.visible_ratio = 0
 		
 		if (Last and Stage.Texts.size() > 1):
 			break
@@ -111,8 +115,7 @@ func NextStage() -> void:
 				but.text += "\nWorldView check : {0}".format([CurrentCheck])
 
 				ActionTracker.OnActionCompleted(ActionTracker.Action.WORLDVIEW_CHECK)
-
-		
+				
 		await ResponseReceived
 		
 		var Option = Stage.Options[SelectedOption] as Happening_Option
@@ -141,8 +144,8 @@ func NextStage() -> void:
 			Events.append(Option.Event)
 		
 		if (Check):
-			HappeningText.text = Option.OptionResault(EventSpot).replace("ffc315", ColorManager.GetCurrentColor().to_html())
-			HappeningText.visible_ratio = 0
+			HappeningLabel.text = Option.OptionResault(EventSpot).replace("ffc315", ColorManager.GetCurrentColor().to_html())
+			HappeningLabel.visible_ratio = 0
 			DiagButtons.visible = true
 			SkipDialogueButton.visible = false
 			OptionParent.visible = false
@@ -214,14 +217,14 @@ var d = 0.06
 var Tw : Tween
 func _physics_process(delta: float) -> void:
 	
-	HappeningText.visible_ratio += delta
+	HappeningLabel.visible_ratio += delta
 	
 	d -= delta
 	if (d > 0):
 		return
 	d = 0.06
 
-	if (HappeningText.visible_ratio < 1):
+	if (HappeningLabel.visible_ratio < 1):
 		#if (!$AudioStreamPlayer.playing):
 		$AudioStreamPlayer.pitch_scale = randf_range(0.85, 1.15)
 		$AudioStreamPlayer.play()
@@ -238,8 +241,8 @@ func _physics_process(delta: float) -> void:
 		#$VBoxContainer/LineDrawer.amplitude = 0
 
 func _on_next_diag_pressed() -> void:
-	if (HappeningText.visible_ratio < 1):
-		HappeningText.visible_ratio = 1
+	if (HappeningLabel.visible_ratio < 1):
+		HappeningLabel.visible_ratio = 1
 		return
 	NextDiag.emit()
 

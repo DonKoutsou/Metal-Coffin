@@ -767,6 +767,8 @@ func OnCardSelected(C : Card, target : BattleShipStats = null) -> bool:
 		PopUpManager.GetInstance().DoFadeNotif("Invalid Target")
 		return false
 	
+	if (C.CStats.Type == CardStats.CardType.OFFENSIVE and Ship.MandatoryTarget):
+		target = Ship.MandatoryTarget
 	
 	PlayerPerformingMove = true
 	
@@ -861,8 +863,12 @@ func EnemyActionSelection(Ship : BattleShipStats) -> void:
 			else:
 				actionLog.append("{0} uses {1}".format([Ship.Name, Action.GetCardName()]))
 				var SelectedAction : CardStats = Action.duplicate()
-	
-				await HandleModules(Ship, SelectedAction)
+				
+				if (SelectedAction.Type == CardStats.CardType.OFFENSIVE and Ship.MandatoryTarget):
+					await HandleModules(Ship, SelectedAction, Ship.MandatoryTarget)
+				else:
+					await HandleModules(Ship, SelectedAction)
+					
 				CardPlayed(Ship, SelectedAction)
 		
 		AvailableActions = await CheckIfToDraw(Ship, AvailableActions)
@@ -1847,7 +1853,6 @@ func ShipDamaged(amm : float, shieldAmm : float, Instigator : BattleShipStats, d
 		return
 		
 	if (IsShipFriendly(Ship)):
-		
 		if (Ship.CurrentHull < 40):
 			ActionTracker.OnActionCompleted(ActionTracker.Action.CARD_FIGHT_SHIPLOSS)
 	
@@ -1867,6 +1872,7 @@ func ShipDamaged(amm : float, shieldAmm : float, Instigator : BattleShipStats, d
 		"ShieldDamage" : shieldAmm,
 		"Direct" : direct,
 	}
+	
 	var AnimData = PassiveList.OnActionPerformed(Data)
 	if (AnimData.size() > 0):
 		for g : PassiveAnimationData in AnimData:
@@ -1896,13 +1902,12 @@ func ShipDestroyed(Ship : BattleShipStats) -> bool:
 	
 	Ship.IsDestroyed = true
 	
-	if (!Ship.Friendly):
-		FundsToWin += snappedi(Rand.InstanceRandom.RandIRange(2000, roundi(Ship.Funds * 0.5)), 1000)
+	if (!Friendly):
+		var minFunds = min(2000, Ship.Funds) #If ships is supposed to reward nothing, eg missiles
+		FundsToWin += snappedi(Rand.InstanceRandom.RandIRange(minFunds, roundi(Ship.Funds * 0.5)), 1000)
 	
 	var TurnPosition = ShipTurns.find(Ship)
-	#var Index = ShipTurns.find(Ship)
-	
-	
+
 	if (Friendly):
 		PlayerCombatants.erase(Ship)
 		PlayerCasualties.append(Ship)
@@ -1916,10 +1921,6 @@ func ShipDestroyed(Ship : BattleShipStats) -> bool:
 	GameOver = !EnemiesAlive or !PlayerAlive
 	
 	ReplaceShip(Ship, TurnPosition, Friendly)
-	
-	
-	#if (CurrentTurn > Index):
-		#CurrentTurn -= 1
 		
 	if (GameOver):
 		await Helper.wait(3)
@@ -1927,6 +1928,7 @@ func ShipDestroyed(Ship : BattleShipStats) -> bool:
 		return true
 		
 	return false
+	
 ##----------------------------------------------------------------------##
 func RemoveShip(Ship : BattleShipStats) -> void:
 	var ShipViz = Ship.ShipViz
@@ -1937,6 +1939,7 @@ func RemoveShip(Ship : BattleShipStats) -> void:
 	ShipTurns.erase(Ship)
 	PlayerCombatants.erase(Ship)
 	EnemyCombatants.erase(Ship)
+	
 ##----------------------------------------------------------------------##
 #////////////////////////////////////////////////////////////////////////////
 #██    ██ ██ 

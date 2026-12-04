@@ -13,17 +13,13 @@
 script = ExtResource("7")
 UpgradeName = 3
 UpgradeAmmount = 1.0
-PenaltyAmmount = 0.0
 CurrentValue = 1.0
-Condition = 1.0
 
 [sub_resource type="Resource" id="Resource_oj1s5"]
 script = ExtResource("7")
 UpgradeName = 4
 UpgradeAmmount = 30.0
-PenaltyAmmount = 0.0
 CurrentValue = 30.0
-Condition = 1.0
 
 [resource]
 script = ExtResource("8")
@@ -32,12 +28,9 @@ Upgrades = Array[ExtResource("7")]([SubResource("Resource_fmxhr"), SubResource("
 UpgradeVersion = ExtResource("6")
 UpgradeTime = 600.0
 disp = 2
-DispositionAmm = 0.1
 ItemName = "Flamethrower"
 ItemDesc = "WIP"
 PartType = 4
 CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("3"), ExtResource("4"), ExtResource("4"), ExtResource("5")])
 Cost = 31000
-Tier = 0
-MaxStackCount = 1
 CanTransfer = false

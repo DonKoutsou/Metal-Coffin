@@ -159,6 +159,12 @@ func DoAnimation(AnimationCard : CardStats, Data : Array[AnimationData],Performe
 					for Ship in TargetShips:
 						call_deferred("SpawnDefVisual", Ship, card, BuffText, DebuffVisualFile, col)
 						Called = true
+				
+				else : if (Mod is TauntEnemyToSelfModule):
+					var BuffText = "Taunted"
+					for Ship in TargetShips:
+						call_deferred("SpawnDefVisual", Ship, card, BuffText, FlameVisualFile, Color(1.0, 0.356, 0.16, 1.0))
+						Called = true
 						
 				else : if (Mod is BurnEnemyCardModule):
 					var BuffText = "Cards Burned"

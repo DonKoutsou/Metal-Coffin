@@ -78,6 +78,6 @@ void fragment() {
 	//COLOR = t;
 	NORMAL_MAP = finNorm;
 	//NORMAL_MAP += texture(NoiseTexture3, uv1).rgb;
-	NORMAL_MAP_DEPTH = NormalD * (1.0 - lod);
+	NORMAL_MAP_DEPTH = NormalD * (1.0 - lod) * (1.0 - patternNoise.b);
 	
 }

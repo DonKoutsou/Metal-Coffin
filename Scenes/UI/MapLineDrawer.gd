@@ -196,18 +196,28 @@ func AddExtraLines(cities : Array, L : Array) -> Array:
 			if (L.has([g, z])):
 				ConnectionAmmount += 1
 		var Dist = 2000
-		while (ConnectionAmmount < 3):
-			Dist += 500
-			if (Dist >= 4000):
-				break
+		var wantedConnections : int = 4
+		while (ConnectionAmmount < wantedConnections):
+			
 			for z in cities:
-				if (ConnectionAmmount > 2):
+				if (ConnectionAmmount >= wantedConnections):
 					break
 				if (L.has([g, z]) or L.has([z, g])):
 					continue
 				if (z.distance_to(g) < Dist):
 					L.append([g, z])
 					ConnectionAmmount += 1
+			
+			Dist += 500
+			
+			if (Dist >= 2500):
+				wantedConnections = 3
+				
+			if (Dist >= 3000):
+				wantedConnections = 2
+				
+			if (Dist > 4000):
+				wantedConnections = 1
 	return L
 	
 #OLD ALGORITH FOR LINES

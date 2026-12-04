@@ -12,12 +12,16 @@ class_name InventoryManager
 @export var CharacterPlace : Control
 @export var DescriptorPlace : Control
 @export var CaptainStatsPlace : Control
+@export var CaptainParent : Control
+@export var hideButton : Button
 
 @export_group("Event Handlers")
 @export var MissileDockEventH : MissileDockEventHandler
 @export var DroneDockEventH : DroneDockEventHandler
 @export var ControlledEventH : ShipControllerEventHandler
 @export var PlayerWallet : Wallet
+
+
 var controller : MapShip
 var CaptainStats : CaptainStatContainer
 
@@ -486,3 +490,25 @@ func ToggleInventory(t : bool) -> void:
 
 func _on_button_pressed() -> void:
 	CloseInventory()
+
+var hideTW : Tween
+var state : bool = true
+func _on_hide_pressed() -> void:
+	if (hideTW):
+		hideTW.kill()
+
+	hideTW = create_tween()
+	if (state):
+		CaptainParent.get_child(0).visible = false
+		hideTW.set_ease(Tween.EASE_IN)
+		hideTW.set_trans(Tween.TRANS_BACK)
+		hideTW.tween_property(CaptainParent, "custom_minimum_size", Vector2(0,0), 0.2)
+		hideButton.text = "<"
+	else:
+		hideTW.set_ease(Tween.EASE_OUT)
+		hideTW.set_trans(Tween.TRANS_BACK)
+		hideTW.tween_property(CaptainParent, "custom_minimum_size", Vector2(220,0), 0.2)
+		hideTW.finished.connect(CaptainParent.get_child(0).show)
+		hideButton.text = ">"
+	
+	state = !state

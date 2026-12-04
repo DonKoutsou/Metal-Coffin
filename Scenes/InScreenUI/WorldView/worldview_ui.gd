@@ -5,7 +5,7 @@ class_name WorldviewUI
 @export var WorldviewStatScene : PackedScene
 
 func _ready() -> void:
-	UiSoundManager.GetInstance().AddSelf($HBoxContainer/Button)
+	UiSoundManager.AddSelf($HBoxContainer/Button)
 	for g in WorldView.WorldviewStats:
 		var Stat = WorldviewStatScene.instantiate() as WorldviewStatUI
 		$HBoxContainer/PanelContainer/VBoxContainer.add_child(Stat)

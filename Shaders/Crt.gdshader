@@ -14,7 +14,7 @@ uniform float vignette_harshness : hint_range(0.1, 50.0, 0.01) = 2.0;
 uniform float vignette_roundness : hint_range(0.0, 0.5, 0.01) = 0.08;
 
 uniform float image_flicker : hint_range(0., 1., .01) = 1.;
-uniform float skip : hint_range(0., 10.0, .01) = 1.;
+uniform float skip : hint_range(0., 10.0, .001) = 1.;
 
 uniform float color_offset_multiplier: hint_range(0.0, 0.1) =  0.004;
 //uniform float black_offset_multiplier: hint_range(0.0, 0.1) = 0.1;

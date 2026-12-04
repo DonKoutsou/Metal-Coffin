@@ -73,7 +73,7 @@ void fragment() {
 	//fincol = mix(fincol, water, patternNoise.b);
 	fincol = mix(fincol, texColor4, patternNoise.r);
 	
-	vec3 finNorm = mix(texNormal1, texNormal2, patternNoise.g + path);
+	vec3 finNorm = mix(texNormal1, texNormal2, patternNoise.g +  path);
 	//finNorm = mix(finNorm, texNormal3, patternNoise.b);
 	
 	COLOR.rgb = mix(fincol.rgb, texture(gr, uvnoise).rgb, patternNoise.b) ;
@@ -81,6 +81,6 @@ void fragment() {
 	//COLOR = t;
 	NORMAL_MAP = finNorm;
 	//NORMAL_MAP += texture(NoiseTexture3, uv1).rgb;
-	NORMAL_MAP_DEPTH = NormalD * (1.0 - lod);
+	NORMAL_MAP_DEPTH = NormalD * (1.0 - lod) * (1.0 - patternNoise.b);
 	
 }

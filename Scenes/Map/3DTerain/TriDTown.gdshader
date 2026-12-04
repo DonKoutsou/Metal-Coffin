@@ -15,18 +15,24 @@ uniform float TXScale;
 uniform sampler2D terainCol : filter_linear_mipmap, repeat_enable;
 uniform sampler2D terainNorm : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform float TerainScale;
-uniform sampler2D ground_dip: repeat_enable, filter_linear_mipmap;
-uniform sampler2D NoiseTexture: repeat_enable, filter_linear_mipmap;  // Add noise texture
+uniform sampler2D path_BCR : filter_linear_mipmap, repeat_enable;
+uniform sampler2D path_norm : hint_normal,filter_linear_mipmap, repeat_enable;
+uniform float pathScale;
 
+uniform sampler2D ground_dip: repeat_enable, filter_linear_mipmap;
+uniform vec2 dispScale;
+uniform float dispAmm :hint_range(0.0, 1.0, 0.01);
+uniform sampler2D NoiseTexture: repeat_enable, filter_linear_mipmap;  // Add noise texture
+uniform float WaterDispAmm :hint_range(0.0, 1.0, 0.01);
+uniform float PathIn :hint_range(0.0, 1.0, 0.01);
 
 uniform float Blend;
 uniform float BlendOffset;
 uniform vec2 H = vec2(1.0,1.0);
 
-global uniform bool TriDTopography;
+
 group_uniforms LOD;
-global uniform float FADE_DISTANCE_START;
-global uniform float FADE_DISTANCE_END;
+
 uniform float startingLOD = 80.0;
 uniform float LOD = 1.0;
 uniform sampler2D gr : filter_linear_mipmap, repeat_enable;
@@ -35,24 +41,63 @@ uniform float maskLOD = 1.0;
 uniform float BlendLod = 10.0;
 uniform float blend_width : hint_range(0.01, 0.5) = 0.25;
 uniform float blend_strength : hint_range(0.0, 1.0) = 1.0;
-
+uniform float NormalD;
+uniform bool City;
+uniform vec2 of;
 //Varyings
 varying vec2 wUv;
 varying float origHeight;
 varying float height;
 
+global uniform bool TriDTopography;
+global uniform float FADE_DISTANCE_START;
+global uniform float FADE_DISTANCE_END;
+global uniform float Time;
+uniform float cell_size = 10.0;
+uniform vec2 grid_offset = vec2(0.0);
+
 void vertex() {
-	wUv = ((vec2(VERTEX.x, VERTEX.z)) * NoiseScale) * 0.001;
-	//wUv = (UV) * NoiseScale;
+	vec3 origin;
 	
-	height = texture(heightMap, wUv).r;
+	if (City)
+	{
+		vec3 local_pos = (inverse(MODEL_MATRIX) * vec4(VERTEX, 1.0)).xyz;
+
+	    vec2 center = (floor((local_pos.xz + grid_offset) / cell_size)+ 0.5) * cell_size + grid_offset;
+
+	    origin = (MODEL_MATRIX * vec4(center.x, 0.0, center.y, 1.0)).xyz;
+	}
+	else
+	{
+		origin = vec3(VERTEX.x, 0, VERTEX.z);
+	}
+	wUv = ((vec2(origin.xz)) * NoiseScale) * 0.001  + of;
+	//wUv = (UV) * NoiseScale;
 	origHeight = VERTEX.y;
 	
-	vec4 path = texture(PathMap, wUv);
-	float p = min(1, path.r + path.g);
-	float h = (height - (p * 0.01) - 0.5) * 2.0;
+	vec3 patternNoise = texture(NoiseTexture, wUv).rgb; // Sample red channel for noise; adjust scale as needed
+	float groundMask = 1.0 - min(1, patternNoise.g);
+	float waterMask = patternNoise.b;
+	//height = textureLod(heightMap, wUv, p *2.0).r;
+	height = texture(heightMap, wUv).r;
 	
-	VERTEX.y += h * H.x;
+	vec2 uv1 = wUv * dispScale;
+	float disp = 1.0 - texture(ground_dip, uv1).r;
+	float p = 0.0;
+	if (!TriDTopography)
+	{
+		vec4 path = texture(PathMap, wUv);
+		p = min(1, path.r + path.g) * (1.0 - waterMask);
+	}
+	
+	height += ((disp - 0.5) * 2.0) * dispAmm * groundMask * ( 1.0 - waterMask);
+	height -= WaterDispAmm * waterMask;
+	//height -= max(0.03, disp * dispAmm * 5.0) * waterMask;
+	//height += disp * dispAmm * 0.1 * (1.0 - patternNoise.b);
+	
+	float h = (height- (p * PathIn) - 0.5) * 2.0;
+	
+	VERTEX.y += (h * H.x) - origin.y;
 }
 
 void fragment() {
@@ -82,6 +127,8 @@ void fragment() {
 	}
 	else
 	{
+		vec2 uv5 = uv * pathScale;
+		
 		float lRev = clamp(BlendLod - l, 0.0, 10.0) * 0.1;
 	
 		float hDif = clamp((origHeight * Blend + BlendOffset) * lRev, 0, 1);
@@ -90,22 +137,28 @@ void fragment() {
 		
 		vec4 texColor1 = texture(terainCol, uv1);
 		vec4 texColor2 = texture(Sand_BCR, uv2);
+		vec4 texColor5 = texture(path_BCR, uv5);
 		
 		vec4 path = texture(PathMap, wUv);
-		float p = min(1, (path.r * 0.2) + path.g);
-		float p2 = min(1, (path.r) + path.g);
+		float p = min(1, (path.r ) + path.g);
 		
 		vec3 patternNoise = texture(NoiseTexture, uv).rgb; // Sample red channel for noise; adjust scale as needed
-		vec4 fincol = mix(texColor1, texColor2, min(1,ground_dip_mask.r + patternNoise.g + p));
+		float groundMask = 1.0 - min(1, patternNoise.r + patternNoise.g + patternNoise.b);
+		
+		vec4 fincol = mix(texColor1, texColor2, min(1,(ground_dip_mask.r * groundMask)+ patternNoise.g));
+		fincol = mix(fincol, texColor5, p * (1.0 - patternNoise.b));
 		
 		ALBEDO.rgb = mix(fincol,  texColor2, hDif).rgb;
 		
-		vec4 texNorm1 = texture(terainNorm, uv1);
-		vec4 texNorm2 = texture(norm, uv2);
+		vec3 texNorm1 = texture(terainNorm, uv1).rgb;
+		vec3 texNorm2 = texture(norm, uv2).rgb;
+		vec3 texNorm5 = texture(path_norm, uv5).rgb;
 		
-		vec4 finnorm = mix(texNorm1, texNorm2, min(1,ground_dip_mask.r + patternNoise.g + p2));
+		vec3 finNorm = mix(texNorm1, texNorm2, min(1,(ground_dip_mask.r * groundMask)+ patternNoise.g));
+		finNorm = mix(finNorm, texNorm5, min(1, p));
 		
-		NORMAL_MAP = mix(finnorm, texNorm2, hDif).rgb;
+		NORMAL_MAP = finNorm;
+		NORMAL_MAP_DEPTH = NormalD;
 		
 	}
 	

@@ -4,6 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://vx5s0p5gilpd" path="res://Scenes/Map/3DTerain/Terain.obj" id="1_kriax"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" unique_id=1717089860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 918.22974, 0, -7587.2393)
 cast_shadow = 0
 extra_cull_margin = 80.0
 mesh = ExtResource("1_kriax")

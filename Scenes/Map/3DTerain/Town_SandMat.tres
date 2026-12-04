@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://88h3cailwhnn" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual_Data.png" id="5_qaljh"]
 [ext_resource type="Texture2D" uid="uid://cw03v1o7v0lpp" path="res://Assets/Sand/Rock062_1K-PNG_Color.png" id="5_qqqy7"]
 [ext_resource type="Texture2D" uid="uid://cuyopb6vo0rnu" path="res://Assets/Sand/Rock062_1K-PNG_NormalGL.png" id="6_rvbpy"]
+[ext_resource type="Texture2D" uid="uid://brs370gvvogbo" path="res://Assets/Sand/Ground080_1K-PNG_Color.png" id="8_ipbgm"]
+[ext_resource type="Texture2D" uid="uid://75kbw3w7vl4i" path="res://Assets/Sand/Ground080_1K-PNG_NormalGL.png" id="9_jvewq"]
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_st4gk"]
 gradient = ExtResource("4_qaljh")
@@ -21,19 +23,31 @@ shader_parameter/heightMap = ExtResource("5_qaljh")
 shader_parameter/NoiseScale = 0.125
 shader_parameter/Sand_BCR = ExtResource("2_t0xrj")
 shader_parameter/norm = ExtResource("4_t0xrj")
-shader_parameter/TXScale = 100.0
+shader_parameter/TXScale = 20.0
 shader_parameter/terainCol = ExtResource("5_qqqy7")
 shader_parameter/terainNorm = ExtResource("6_rvbpy")
 shader_parameter/TerainScale = 25.0
+shader_parameter/path_BCR = ExtResource("8_ipbgm")
+shader_parameter/path_norm = ExtResource("9_jvewq")
+shader_parameter/pathScale = 1000.0
 shader_parameter/ground_dip = ExtResource("3_ivvsv")
+shader_parameter/dispScale = Vector2(10, 10)
+shader_parameter/dispAmm = 0.00999999977648
 shader_parameter/NoiseTexture = ExtResource("3_5x6dx")
+shader_parameter/WaterDispAmm = 0.0
+shader_parameter/PathIn = 0.00999999977648
 shader_parameter/Blend = 3.99
 shader_parameter/BlendOffset = -0.695
-shader_parameter/H = Vector2(100, 1)
+shader_parameter/H = Vector2(150, 1)
 shader_parameter/startingLOD = -4.0
 shader_parameter/LOD = 0.125
 shader_parameter/gr = SubResource("GradientTexture1D_st4gk")
 shader_parameter/maskLOD = 0.025
 shader_parameter/BlendLod = 50.0
-shader_parameter/blend_width = 0.25
+shader_parameter/blend_width = 0.5
 shader_parameter/blend_strength = 1.0
+shader_parameter/NormalD = 0.0
+shader_parameter/City = false
+shader_parameter/of = Vector2(0, 1)
+shader_parameter/cell_size = 10.0
+shader_parameter/grid_offset = Vector2(0, 0)

@@ -116,7 +116,6 @@ func _ready() -> void:
 func on_viewport_size_changed():
 	var mat : ShaderMaterial = $SubViewportContainer.material
 	var s = get_tree().root.size / 3.0
-	print(s)
 	mat.set_shader_parameter("DitherRes", s)
 
 func load_all_workshop_mods() -> void:

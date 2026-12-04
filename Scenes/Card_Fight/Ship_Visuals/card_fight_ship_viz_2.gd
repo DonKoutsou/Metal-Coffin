@@ -28,6 +28,7 @@ class_name CardFightShipViz2
 @export var SmokePart : GPUParticles2D
 @export var DefBuff : GPUParticles2D
 @export var DefDeBuff : GPUParticles2D
+@export var TauntLine : Line2D
 
 @export_group("Sounds")
 @export var Explosion : AudioStreamPlayer2D
@@ -214,6 +215,9 @@ func _process(delta: float) -> void:
 	ShadowPivot.rotation = -ShipIcon.rotation - deg_to_rad(90)
 	ShadowPivot.get_child(0).rotation = ShipIcon.rotation + deg_to_rad(90)
 	
+	if (Ship.MandatoryTargetTime > 0):
+		TauntLine.set_point_position(0, TauntLine.to_local(ShipIcon.global_position))
+		TauntLine.set_point_position(1, TauntLine.to_local(Ship.MandatoryTarget.ShipViz.ShipIcon.global_position))
 	
 
 func _update_pushback(delta: float) -> void:
@@ -346,7 +350,7 @@ func SetStats(S : BattleShipStats, Friendly : bool, ) -> void:
 		ShipIcon.texture = newIcon
 		ShadowPivot.get_child(0).texture = newIcon
 	
-	HullLabel.text = "{0}/{1}".format([roundi(S.CurrentHull + S.Shield), S.Hull]).replace(".0", "")
+	HullLabel.text = "{0}/{1}".format([roundi(S.CurrentHull + S.Shield), roundi(S.Hull)]).replace(".0", "")
 	HullBar.max_value = S.Hull
 	ShieldBar.max_value = S.MaxShield
 	HullBar.value = S.CurrentHull
@@ -450,6 +454,7 @@ func Refresh() -> void:
 	ToggleSpeedDebuff(Ship.SpeedDeBuff + Ship.PermaSpeedDebuff > 0)
 	ToggleDefDeBuff(Ship.DefDebuff > 0)
 	ToggleFire(Ship.IsOnFire)
+	ToggleTaunt(Ship.MandatoryTargetTime > 0)
 
 
 func UpdateStats(S : BattleShipStats) -> void:
@@ -463,7 +468,7 @@ func UpdateStats(S : BattleShipStats) -> void:
 	ShieldTween.set_trans(Tween.TRANS_QUAD)
 	ShieldTween.tween_property(ShieldBar, "value", S.Shield, 1)
 	
-	HullLabel.text = "{0}/{1}".format([roundi(S.CurrentHull + S.Shield), S.Hull]).replace(".0", "")
+	HullLabel.text = "{0}/{1}".format([roundi(S.CurrentHull + S.Shield), roundi(S.Hull)]).replace(".0", "")
 	var fp = snappedf(S.GetFirePower(), 0.1)
 	FPLabel.text = "[color=#f35033]FRPW[/color] {0}".format([fp]).replace(".0", "")
 	var sp = roundi(S.GetSpeed())
@@ -513,6 +518,12 @@ func ToggleFire(t : bool) -> void:
 func EnableSmoke() -> void:
 	SmokePart.visible = true
 
+func ToggleTaunt(t : bool) -> void:
+	TauntLine.visible = t
+	if (t):
+		var points : PackedVector2Array = [Vector2.ZERO, TauntLine.to_local(Ship.MandatoryTarget.ShipViz.global_position)]
+		TauntLine.points = points
+
 func ToggleDmgBuff(t : bool, amm : float) -> void:
 	FPBuff.amount = roundi(2.0 * amm)
 	FPBuff.visible = t
@@ -557,9 +568,10 @@ func _on_panel_container_2_mouse_entered() -> void:
 	Hovered.emit()
 
 func ToggleStatVisibility(t : bool) -> void:
-	statContainer.visible = t
-	#PassiveParent.visible = t
-	HullLabel.visible = t
+	if (statContainer):
+		statContainer.visible = t
+		#PassiveParent.visible = t
+		HullLabel.visible = t
 	
 func _on_panel_container_2_mouse_exited() -> void:
 	if (tw != null):

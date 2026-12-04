@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://dckopht84ga26" path="res://Scenes/Map/3DTerain/Town_SandMat.tres" id="4_7g1it"]
 
 [node name="TriDTown" type="Node3D" unique_id=1817730181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3138.6804, 0, -940.85297)
 script = ExtResource("1_5kpx4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=977585964]

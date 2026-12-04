@@ -131,14 +131,14 @@ void fragment() {
 	vec3 patternNoise = textureLod(NoiseTexture, uvnoise, l * maskLOD).rgb; // Sample red channel for noise; adjust scale as needed
 	if (TriDTopography)
 	{
-		
-
+		vec4 path = texture(PathMap, wUv, 6.0);
+		float p = min(1, (path.r ) + path.g);
 		float groundMask = patternNoise.g;
 		vec3 sand = texture(GroundTexture2, uv2).rgb;
 		sand = vec3(sand.r + sand.g + sand.b) / 3.0;
 		
 		ALBEDO.rgb = mix(texture(gr, vec2(1.0 - height, 0)).rgb, sand, groundMask);
-		
+		ALBEDO.rgb -= vec3(1.0,1.0,1.0) * p * 0.5;
 		vec3 texNormal2 = texture(GroundNormal2Texture, uv2).rgb;
 		NORMAL_MAP = texNormal2 * groundMask;
 		NORMAL_MAP_DEPTH = NormalD;
