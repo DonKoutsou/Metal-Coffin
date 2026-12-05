@@ -155,6 +155,7 @@ func Destroy() -> void:
 	ExplosionPart.emitting = true
 
 func HasFallen() -> void:
+	$HBoxContainer/Control.z_index = -1
 	Fell.emit()
 
 func _ready() -> void:
@@ -340,12 +341,12 @@ func SetStats(S : BattleShipStats, Friendly : bool, ) -> void:
 			
 			infl += 1
 	else:
-		var newIcon : Texture
-		if (S.ShipIcon is AnimatedTexture):
+		var newIcon : Texture = ResourceLoader.load(S.ShipIcon)
+		if (newIcon is AnimatedTexture):
 			#We make sure to duplicate it so we can pause it without pausing everything else on the world
-			newIcon = S.ShipIcon.duplicate()
-		else:
-			newIcon = S.ShipIcon
+			
+			newIcon = newIcon.duplicate()
+			newIcon.current_frame = randf_range(0, newIcon.frames - 1)
 			
 		ShipIcon.texture = newIcon
 		ShadowPivot.get_child(0).texture = newIcon
@@ -360,7 +361,7 @@ func SetStats(S : BattleShipStats, Friendly : bool, ) -> void:
 	WeightLabel.text = "[color=#828dff]WGHT[/color] {0}".format([S.GetWeight()]).replace(".0", "")
 	DefenceLabel.text = "[color=#7bb0b4]DEF[/color] {0}".format([roundi(S.GetDef())])
 	
-	var t : Texture2D = S.ShipIcon
+	var t : Texture2D = ResourceLoader.load(S.ShipIcon)
 	var tsize = t.get_size()
 	FirePart.scale.x = tsize.x / 2
 	FirePart.scale.y = FirePart.scale.x * 1.5
@@ -481,7 +482,7 @@ func UpdateStats(S : BattleShipStats) -> void:
 
 func SetStatsAnimation(S : BattleShipStats, Friendly : bool) -> void:
 	ShipNameLabel.text = S.Name
-	ShipIcon.texture = S.ShipIcon
+	ShipIcon.texture = ResourceLoader.load(S.ShipIcon)
 	TurnPanel.visible = Friendly
 
 func Dissable() -> void:

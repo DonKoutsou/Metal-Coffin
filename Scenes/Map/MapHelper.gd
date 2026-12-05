@@ -26,6 +26,8 @@ static func GetCityByName(CityName : String) -> MapSpot:
 	return CorrectCity
 
 static func GetClosestSpot(Pos : Vector2) -> MapSpot:
+	if (!Instance):
+		return null
 	var Closest : MapSpot
 	var Dist = 99999999999999999
 	for g in Instance.get_tree().get_nodes_in_group("City"):

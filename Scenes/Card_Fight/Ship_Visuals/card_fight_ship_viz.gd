@@ -15,7 +15,7 @@ func _ready() -> void:
 
 func SetStats(S : BattleShipStats) -> void:
 	ShipNameLabel.text = S.Name
-	ShipIcon.texture = S.ShipIcon
+	ShipIcon.texture = ResourceLoader.load(S.ShipIcon)
 	var Hull = var_to_str(snapped(S.Hull, 0.1)).replace(".0", "")
 	var Shield = var_to_str(snapped(S.Shield, 0.1)).replace(".0", "")
 	var Speed = var_to_str(snapped(S.Speed, 0.1)).replace(".0", "")
@@ -27,7 +27,7 @@ func SetStats(S : BattleShipStats) -> void:
 	
 func SetStatsAnimation(S : BattleShipStats, Friendly : bool) -> void:
 	ShipNameLabel.text = S.Name
-	ShipIcon.texture = S.ShipIcon
+	ShipIcon.texture = ResourceLoader.load(S.ShipIcon)
 	FriendlyPanel.visible = Friendly
 
 func Dissable() -> void:

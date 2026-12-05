@@ -70,13 +70,17 @@ var ShipTurns : Array[BattleShipStats]
 var CurrentTurn : int = 0
 
 #Combatants are ships fighting atm, ships from reserves will be pulled to fill combatants when they are less than MaxCombatants
+var OriginalTeam : Array[BattleShipStats]
 var PlayerReserves : Array[BattleShipStats]
 var PlayerCombatants : Array[BattleShipStats]
 var PlayerCasualties : Array[BattleShipStats]
 
+var OriginalEnemyTeam : Array[BattleShipStats]
 var EnemyReserves : Array[BattleShipStats]
 var EnemyCombatants : Array[BattleShipStats]
 var EnemyCasualties : Array[BattleShipStats]
+
+
 
 var WindAdvantage : float = 0
 var ActualWindDir : Vector2 = Vector2.RIGHT
@@ -151,6 +155,11 @@ func _ready() -> void:
 	
 	PlayerActionPickingEnded.connect(CurrentPlayerTurnEnded)
 	EnemyActionPickedEnded.connect(CurrentEnemyTurnEnded)
+	
+	for g in PlayerReserves:
+		OriginalTeam.append(g.GetCopy())
+	for g in EnemyReserves:
+		OriginalEnemyTeam.append(g.GetCopy())
 	
 	CreateDecks()
 	
@@ -1224,30 +1233,89 @@ func OnFightEnded(Won : bool) -> void:
 	for g in PlayerCombatants:
 		Survivors.append(g)
 		g.MandatoryTarget = null
+		if (g.ShipViz):
+			g.ShipViz.queue_free()
+	for g in PlayerCasualties:
+		g.MandatoryTarget = null
+		if (g.ShipViz):
+			g.ShipViz.queue_free()
 	for g in PlayerReserves:
 		Survivors.append(g)
 		g.MandatoryTarget = null
+		
 	for g in EnemyCombatants:
 		Survivors.append(g)
 		g.MandatoryTarget = null
+		if (g.ShipViz):
+			g.ShipViz.queue_free()
 	for g in EnemyReserves:
 		Survivors.append(g)
 		g.MandatoryTarget = null
+	for g in EnemyCasualties:
+		g.MandatoryTarget = null
+		if (g.ShipViz):
+			g.ShipViz.queue_free()
 	
 	for g in Survivors:
 		g.Cards.clear()
 		g.Cards = g.deck.GetCardList()
 	
-	var won = EnemyCombatants.size() + EnemyReserves.size() < PlayerCombatants.size() + PlayerReserves.size()
-	CardFightEnded.emit(Survivors, won, FundsToWin)
-	
 	ExternalUI.TogglePlayerCardPlacement(false)
+	ClearCards()
 	
-	await End.ContinuePressed
-	
+	var won = EnemyCombatants.size() + EnemyReserves.size() < PlayerCombatants.size() + PlayerReserves.size()
+	End.ContinuePressed.connect(OnContinuePressed.bind(Survivors, won))
+	End.RestartPressed.connect(OnRestartPressed)
+
+func OnContinuePressed(Survivors : Array[BattleShipStats], won) -> void:
+	CardFightEnded.emit(Survivors, won, FundsToWin)
 	CardFightDestroyed.emit()
-	#queue_free()
+
+func OnRestartPressed() -> void:
+	ExternalUI.TogglePlayerCardPlacement(true)
+	GameOver = false
 	
+	PlayerReserves.clear()
+	for g in OriginalTeam:
+		PlayerReserves.append(g.GetCopy())
+	EnemyReserves.clear()
+	for g in OriginalEnemyTeam:
+		EnemyReserves.append(g.GetCopy())
+		
+	PlayerCasualties.clear()
+	EnemyCasualties.clear()
+	PlayerCombatants.clear()
+	EnemyCombatants.clear()
+	ShipTurns.clear()
+	ActionList.Clear()
+	PassiveList.Clear()
+	
+	CreateDecks()
+	
+	var EnReservesAmm : int = EnemyReserves.size()
+	for g in min(MaxCombatants, EnReservesAmm):
+		var NewCombatant = EnemyReserves.pop_front()
+		EnemyCombatants.append(NewCombatant)
+		EnemyReserves.erase(NewCombatant)
+		CreateShipVisuals(NewCombatant, false)
+		PassiveList.AddShip(NewCombatant)
+		
+	var PlReservesAmm : int = PlayerReserves.size()
+	for g in min(MaxCombatants, PlReservesAmm):
+		var NewCombatant = PlayerReserves.pop_front()
+		PlayerCombatants.append(NewCombatant)
+		PlayerReserves.erase(NewCombatant)
+		CreateShipVisuals(NewCombatant, true)
+		PassiveList.AddShip(NewCombatant)
+
+	ShipTurns.append_array(EnemyCombatants)
+	ShipTurns.append_array(PlayerCombatants)
+
+	UpdateFleetSizeAmmount()
+	ExternalUI.HideInfo()
+
+	Helper.CallLater(StartFight, 2)
+
 ##----------------------------------------------------------------------##
 #/////////////////////////////////////////////////////////////////////
 #██   ██  █████  ███    ██ ██████  ██      ███████ ██████  ███████ 

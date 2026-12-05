@@ -231,10 +231,24 @@ scroll_active = false
 autowrap_mode = 2
 vertical_alignment = 1
 
-[node name="ContinueButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=809892850 groups=["DigitalButtons"]]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1736929716]
+layout_mode = 2
+theme_override_constants/separation = 72
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1306566627 groups=["DigitalButtons"]]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Retry"
+
+[node name="ContinueButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=809892850 groups=["DigitalButtons"]]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Continue"
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/ContinueButton" to="." method="_on_continue_button_pressed"]

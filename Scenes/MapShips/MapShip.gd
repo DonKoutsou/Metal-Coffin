@@ -661,7 +661,7 @@ func GetBattleStats() -> BattleShipStats:
 	stats.col = Cpt.col
 	stats.pallete = Cpt.GetHullData().hull_Pallete
 	stats.FirePower = Cpt.GetStatCurrentValue(STAT_CONST.STATS.FIREPOWER)
-	stats.ShipIcon = ResourceLoader.load(Cpt.GetHullData().hullTexture)
+	stats.ShipIcon = Cpt.GetHullData().hullTexture
 	for g in Cpt.GetHullData().cardFightHullTextures:
 		stats.cardFightIcons.append(ResourceLoader.load(g))
 	stats.CaptainIcon = Cpt.CaptainPortrait

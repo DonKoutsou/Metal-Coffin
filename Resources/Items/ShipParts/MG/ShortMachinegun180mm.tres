@@ -12,26 +12,20 @@
 script = ExtResource("6")
 UpgradeName = 3
 UpgradeAmmount = 1.0
-PenaltyAmmount = 0.0
 CurrentValue = 1.0
-Condition = 1.0
 
 [sub_resource type="Resource" id="Resource_gq0b3"]
 script = ExtResource("6")
 UpgradeName = 9
 UpgradeAmmount = 8.0
-PenaltyAmmount = 0.0
 CurrentValue = 8.0
-Condition = 1.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [sub_resource type="Resource" id="Resource_qhs60"]
 script = ExtResource("6")
 UpgradeName = 4
 UpgradeAmmount = 30.0
-PenaltyAmmount = 0.0
 CurrentValue = 30.0
-Condition = 1.0
 
 [resource]
 script = ExtResource("7")
@@ -39,13 +33,9 @@ WType = 4
 Upgrades = Array[ExtResource("6")]([SubResource("Resource_fmxhr"), SubResource("Resource_gq0b3"), SubResource("Resource_qhs60")])
 UpgradeVersion = ExtResource("5")
 UpgradeTime = 600.0
-disp = 0
-DispositionAmm = 0.1
 ItemName = "KPH -02 \"Kokti\" 180mm"
 ItemDesc = "a basic machine gun turret designed for straightforward, high-rate-of-fire engagements. It offers standard round delivery with fundamental targeting precision, providing ships with an entry-level solution for close-range defense and suppression."
 PartType = 4
 CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("3"), ExtResource("4")])
 Cost = 22000
-Tier = 0
-MaxStackCount = 1
 CanTransfer = false

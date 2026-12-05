@@ -11,9 +11,11 @@ class_name CardFightEndScene
 @export var EnemyCasualtiesLabal : RichTextLabel
 
 signal ContinuePressed
+signal RestartPressed
 
 func _ready() -> void:
-	UISoundMan.GetInstance().AddSelf($MarginContainer/VBoxContainer/ContinueButton)
+	UISoundMan.GetInstance().AddSelf($MarginContainer/VBoxContainer/HBoxContainer2/RetryButton)
+	UISoundMan.GetInstance().AddSelf($MarginContainer/VBoxContainer/HBoxContainer2/ContinueButton)
 
 func _on_continue_button_pressed() -> void:
 	ContinuePressed.emit()
@@ -43,3 +45,8 @@ func SetData(Data : BattleReportData) -> void:
 	DateLabel.text = Data.Date
 	
 	LocationLabel.text = Data.Location
+
+
+func _on_retry_button_pressed() -> void:
+	RestartPressed.emit()
+	queue_free()

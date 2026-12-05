@@ -377,7 +377,7 @@ func GetBattleStats() -> BattleShipStats:
 	stats.CurrentHull = 50
 	stats.Speed = Speed
 	stats.FirePower = Damage
-	stats.ShipIcon = ResourceLoader.load("res://Assets/ShipTextures/Missile.png")
+	stats.ShipIcon = "res://Assets/ShipTextures/Missile.png"
 	stats.CaptainIcon = "res://Assets/ShipTextures/Missile.png"
 	stats.Name = GetShipName()
 	stats.col = 0

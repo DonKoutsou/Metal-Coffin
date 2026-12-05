@@ -15,7 +15,7 @@ func _ready() -> void:
 
 func SetUpShip(Ship : BattleShipStats) -> void:
 	CaptainPortrait.texture = load(Ship.CaptainIcon)
-	ShipIcon.texture = Ship.ShipIcon
+	ShipIcon.texture = ResourceLoader.load(Ship.ShipIcon)
 	ShipName.text = Ship.Name
 	#ShipDesctext = Ship.
 	for g in Ship.Cards:

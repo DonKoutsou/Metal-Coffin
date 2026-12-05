@@ -15,212 +15,112 @@
 [sub_resource type="Resource" id="Resource_02d51"]
 script = ExtResource("1")
 StatName = 2
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_i3kn7"]
 script = ExtResource("1")
 StatName = 6
 StatBase = 90.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_qj836"]
 script = ExtResource("1")
 StatName = 3
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_yl52l"]
 resource_local_to_scene = true
 script = ExtResource("1")
 StatName = 4
 StatBase = 40.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_1iiwu"]
 script = ExtResource("1")
 StatName = 7
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_beo32"]
 script = ExtResource("1")
 StatName = 1
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_66526"]
 resource_local_to_scene = true
 script = ExtResource("1")
-StatName = 0
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_j8xsa"]
 script = ExtResource("1")
 StatName = 8
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_1kxyg"]
 script = ExtResource("1")
 StatName = 9
 StatBase = 100.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 metadata/_custom_type_script = "uid://cu0lfdj4ci6bo"
 
 [sub_resource type="Resource" id="Resource_v0j1y"]
 script = ExtResource("1")
 StatName = 5
 StatBase = 3.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_6spqc"]
 script = ExtResource("1")
 StatName = 10
 StatBase = 1.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_yctwn"]
 script = ExtResource("1")
 StatName = 11
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_yduiv"]
 script = ExtResource("1")
 StatName = 12
 StatBase = 1.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_dogpg"]
 script = ExtResource("1")
 StatName = 13
 StatBase = 1.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_05tkb"]
 script = ExtResource("1")
 StatName = 14
 StatBase = 2.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_dgaf7"]
 script = ExtResource("1")
 StatName = 15
 StatBase = 120.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_ntqid"]
 script = ExtResource("1")
 StatName = 16
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_lvqa2"]
 script = ExtResource("1")
 StatName = 17
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_3g2k8"]
 script = ExtResource("1")
 StatName = 18
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_s8vn6"]
 script = ExtResource("1")
 StatName = 19
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_enqva"]
 script = ExtResource("1")
 StatName = 20
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_f2gx3"]
 script = ExtResource("1")
 StatName = 21
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_nfjer"]
 script = ExtResource("1")
 StatName = 22
-StatBase = 0.0
-StatShipPartBuff = Array[ExtResource("2")]([])
-StatShipPartPenalty = 0.0
-CurrentValue = 0.0
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("4")
 CaptainName = "Land Unit"
-CaptainPortrait = ""
 hullData = "uid://cpc7mh0sijh5u"
-col = 0
 CaptainStats = Array[ExtResource("1")]([SubResource("Resource_02d51"), SubResource("Resource_i3kn7"), SubResource("Resource_qj836"), SubResource("Resource_yl52l"), SubResource("Resource_1iiwu"), SubResource("Resource_beo32"), SubResource("Resource_66526"), SubResource("Resource_j8xsa"), SubResource("Resource_1kxyg"), SubResource("Resource_v0j1y"), SubResource("Resource_6spqc"), SubResource("Resource_yctwn"), SubResource("Resource_yduiv"), SubResource("Resource_dogpg"), SubResource("Resource_05tkb"), SubResource("Resource_dgaf7"), SubResource("Resource_ntqid"), SubResource("Resource_lvqa2"), SubResource("Resource_3g2k8"), SubResource("Resource_s8vn6"), SubResource("Resource_enqva"), SubResource("Resource_f2gx3"), SubResource("Resource_nfjer")])
 ShipCallsign = "LP1"
 StartingItems = Array[ExtResource("5")]([ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("8"), ExtResource("9"), ExtResource("9"), ExtResource("10"), ExtResource("10"), ExtResource("10"), ExtResource("11"), ExtResource("11"), ExtResource("11")])
-CurrentPort = ""
-CheckForErrors = false
 ProvidingFunds = 20000
-ProvidingCaptains = Array[ExtResource("4")]([])
-Cards = Dictionary[ExtResource("3"), int]({})
-Repair_Parts = 0.0
-TempName = ""
-disp = Dictionary[int, float]({
-0: 0.0,
-1: 0.0,
-2: 0.0,
-3: 0.0,
-4: 0.0,
-5: 0.0
-})

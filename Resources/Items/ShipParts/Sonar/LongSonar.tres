@@ -9,26 +9,20 @@
 script = ExtResource("3")
 UpgradeName = 17
 UpgradeAmmount = 2800.0
-PenaltyAmmount = 0.0
 CurrentValue = 2800.0
-Condition = 1.0
 
 [sub_resource type="Resource" id="Resource_nmdsm"]
 script = ExtResource("3")
 UpgradeName = 9
 UpgradeAmmount = 35.0
-PenaltyAmmount = 0.0
 CurrentValue = 35.0
-Condition = 1.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [sub_resource type="Resource" id="Resource_wx5dc"]
 script = ExtResource("3")
 UpgradeName = 4
 UpgradeAmmount = 30.0
-PenaltyAmmount = 0.0
 CurrentValue = 30.0
-Condition = 1.0
 
 [resource]
 script = ExtResource("4")
@@ -41,6 +35,3 @@ ItemDesc = "A fundamental radar system offering basic detection capabilities. Id
 PartType = 2
 CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2")])
 Cost = 96000
-Tier = 0
-MaxStackCount = 1
-CanTransfer = true
