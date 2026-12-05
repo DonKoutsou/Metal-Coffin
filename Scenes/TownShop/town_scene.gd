@@ -166,8 +166,6 @@ func OnItemSold(It : Item) -> void:
 func OnItemBought(It : Item) -> void:
 	PopupManager.DoFadeNotif("{0} bought".format([It.GetItemName()]))
 	
-	var Added = false
-	
 	var possibleReceivers : Array[MapShip] = []
 	
 	for g in LandedShips:

@@ -8,12 +8,58 @@
 [ext_resource type="PackedScene" uid="uid://bgtbe464jbb7e" path="res://Scenes/Map/clouds.tscn" id="5_ph7p1"]
 [ext_resource type="Material" uid="uid://d2ti0qbbb8k8k" path="res://Shaders/Ground/GroundBlur.tres" id="6_5ixku"]
 [ext_resource type="PackedScene" uid="uid://ch28kdo2pv6ta" path="res://Scenes/Map/WeatherMan/weather_manager.tscn" id="7_ph7p1"]
+[ext_resource type="Texture2D" uid="uid://bb25m0oh1ht3q" path="res://Assets/Cards/ArrowWind.png" id="12_6fxrg"]
 [ext_resource type="PackedScene" uid="uid://caawadxe1hjwo" path="res://Scenes/Map/topography_map.tscn" id="16_w5jc1"]
 [ext_resource type="PackedScene" uid="uid://boe0re3ai5qdj" path="res://Scenes/Map/dark_blue_background.tscn" id="22_5m85t"]
 [ext_resource type="AudioStream" uid="uid://bw32ea80qadx8" path="res://Assets/Sounds/MetalClick.mp3" id="23_aktxw"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tk0jd"]
 light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_s53x3"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_qj2xa"]
+offsets = PackedFloat32Array(0, 0.54093957, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_h7q0i"]
+gradient = SubResource("Gradient_qj2xa")
+
+[sub_resource type="Curve" id="Curve_s53x3"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1.4901161e-08), 0.0, 0.0, 0, 0, Vector2(0.21328223, 0.15930909), 0.0, 0.0, 0, 0, Vector2(0.5070243, -0.2284069), 0.0, 0.0, 0, 0, Vector2(0.7637293, 0.14779276), 0.0, 0.0, 0, 0, Vector2(1, 1.4901161e-08), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_6fxrg"]
+curve = SubResource("Curve_s53x3")
+
+[sub_resource type="Curve" id="Curve_6fxrg"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_s53x3"]
+curve = SubResource("Curve_6fxrg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j2w4i"]
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(6400, 3600, 1)
+direction = Vector3(16.1, 1, 0)
+spread = 0.0
+initial_velocity_min = 1000.0
+initial_velocity_max = 1000.0
+orbit_velocity_min = 0.1000001
+orbit_velocity_max = 0.1000001
+orbit_velocity_curve = SubResource("CurveTexture_6fxrg")
+scale_min = 0.19999999
+scale_max = 0.19999999
+scale_curve = SubResource("CurveTexture_s53x3")
+color = Color(1, 1, 1, 0.22745098)
+color_ramp = SubResource("GradientTexture1D_h7q0i")
 
 [node name="ShipCamera" type="Camera2D" unique_id=1015760443 node_paths=PackedStringArray("Background", "Grid", "C", "Ground", "heightBlud", "GroundMap", "WeatherMan", "ClickSound") groups=["Clock"]]
 zoom = Vector2(0.1, 0.1)
@@ -108,3 +154,13 @@ offset_right = 14976.0
 offset_bottom = 15073.0
 Col = Color(0, 0, 0, 0.19607843)
 EventHandler = ExtResource("2_pbaxl")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1022457851]
+texture_filter = 3
+material = SubResource("CanvasItemMaterial_s53x3")
+position = Vector2(640, 360)
+amount = 40
+texture = ExtResource("12_6fxrg")
+lifetime = 2.0
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_j2w4i")

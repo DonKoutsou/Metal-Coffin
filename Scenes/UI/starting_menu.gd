@@ -189,7 +189,7 @@ func _on_command_line_start_campaign(SkipStory: bool, customSeed : int) -> void:
 	var Run = await ChooseTutorial()
 	if (!Run):
 		return
-	GameStart.emit(false, SkipStory)
+	GameStart.emit(false, SkipStory, customSeed)
 
 
 func _on_command_line_start_prologue(SkipStory: bool, customSeed : int) -> void:

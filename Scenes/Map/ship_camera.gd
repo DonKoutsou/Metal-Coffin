@@ -49,6 +49,12 @@ func _ready() -> void:
 	UIEventHandle.YDialMoved.connect(MoveCameraY)
 	UIEventHandle.XDialMoved.connect(MoveCameraX)
 	UIEventHandle.TopoPressed.connect(ToggleTopo)
+	
+	var mat : ParticleProcessMaterial = $GPUParticles2D.process_material
+	mat.direction = Vector3(WeatherMan.WindDirection.x, WeatherMan.WindDirection.y, 0)
+	mat.initial_velocity_min = (WeatherMan.WindSpeed / WeatherManage.MAX_WIND_SPEED) * 2000 #Range it from 0 to 2
+	mat.initial_velocity_max = (WeatherMan.WindSpeed / WeatherManage.MAX_WIND_SPEED) * 2000 #Range it from 0 to 2
+	
 	call_deferred("ForceZoom", zoom)
 	
 
@@ -99,6 +105,10 @@ func UpdateZoom(Zoom : Vector2) -> void:
 	#ZoomChanged.emit(Zoom.x)
 	_UpdateMapGridVisibility()
 	UpdateCameraPos(Vector2.ZERO, false)
+	var mat : ParticleProcessMaterial = $GPUParticles2D.process_material
+	#mat.emission_box_extents = Vector3(640, 360, 1) / Zoom.x
+	mat.scale_min = lerp(1.5, 0.1, Zoom.x)
+	mat.scale_max = lerp(1.5, 0.1, Zoom.x)
 	#UpdateCameraPos(Vector2.ZERO)
 
 func ForceZoom(Zoom : Vector2) -> void:
@@ -109,6 +119,10 @@ func ForceZoom(Zoom : Vector2) -> void:
 	get_tree().call_group("ZoomAffected", "UpdateCameraZoom", Zoom.x)
 	#ZoomChanged.emit(Zoom.x)
 	_UpdateMapGridVisibility()
+	var mat : ParticleProcessMaterial = $GPUParticles2D.process_material
+	#mat.emission_box_extents = Vector3(640, 360, 1) / Zoom.x
+	mat.scale_min = lerp(2.0, 0.1, Zoom.x)
+	mat.scale_max = lerp(2.0, 0.1, Zoom.x)
 	
 #////////////////////////////
 #PHONE TOUCH INPUT HANDLING
@@ -264,6 +278,10 @@ func _physics_process(delta: float) -> void:
 		CloudOffset += WeatherMan.WindDirection * (SimulationManager.SimSpeed() / 10000)
 		cloudNoise.offset.z += delta * SimulationManager.SimSpeed() / 10
 		RenderingServer.global_shader_parameter_set("Cloud_Offset", CloudOffset)
+		var mat : ParticleProcessMaterial = $GPUParticles2D.process_material
+		mat.direction = Vector3(WeatherMan.WindDirection.x, WeatherMan.WindDirection.y, 0)
+		mat.initial_velocity_min = (WeatherMan.WindSpeed / WeatherManage.MAX_WIND_SPEED) * 2000 #Range it from 0 to 2
+		mat.initial_velocity_max = (WeatherMan.WindSpeed / WeatherManage.MAX_WIND_SPEED) * 2000 #Range it from 0 to 2
 		#NoiseNormalTexture.noise.fractal_lacunarity = clamp(NoiseNormalTexture.noise.fractal_lacunarity + (randf_range(-0.001,0.001) * SimulationManager.SimSpeed()), 1, 2)
 		#CloudMat.set_shader_parameter("fractal_lacunarity", clamp(l + randf_range(-0.01,0.01), 1,2))
 	

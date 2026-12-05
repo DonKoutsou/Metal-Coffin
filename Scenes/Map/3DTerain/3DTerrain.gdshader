@@ -138,7 +138,7 @@ void fragment() {
 		sand = vec3(sand.r + sand.g + sand.b) / 3.0;
 		
 		ALBEDO.rgb = mix(texture(gr, vec2(1.0 - height, 0)).rgb, sand, groundMask);
-		ALBEDO.rgb -= vec3(1.0,1.0,1.0) * p * 0.5;
+		//ALBEDO.rgb -= vec3(1.0,1.0,1.0) * p * 0.5;
 		vec3 texNormal2 = texture(GroundNormal2Texture, uv2).rgb;
 		NORMAL_MAP = texNormal2 * groundMask;
 		NORMAL_MAP_DEPTH = NormalD;

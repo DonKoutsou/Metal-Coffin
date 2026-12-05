@@ -57,7 +57,7 @@ static func Get3DCam() -> Camera3D:
 	return instance.cam
 
 func SetTerainSize(newSize : Vector2) -> void:
-	terainSize = newSize.x
+	terainSize = roundi(newSize.x)
 	GetTerainShape().size = Vector2(terainSize, terainSize)
 	GetTerainShape().center_offset = Vector3(terainSize / 2.0, 0, terainSize / 2.0)
 

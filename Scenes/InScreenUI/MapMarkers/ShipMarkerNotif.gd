@@ -55,9 +55,9 @@ func UpdateLine(Zoom : float)-> void:
 		Line.set_point_position(0, global_position.direction_to(locp) * 30 / Zoom)
 	
 func UpdateSignRotation() -> void:
-	DetailPanel.rotation += 0.01
+	DetailPanel.rotation += 0.02
 	ShipDetailLabel.pivot_offset = ShipDetailLabel.size / 2
-	$Control/PanelContainer.rotation -= 0.01
+	$Control/PanelContainer.rotation -= 0.02
 	#$Control/PanelContainer/VBoxContainer.pivot_offset = get_closest_point_on_rect($Control/PanelContainer/VBoxContainer.get_global_rect(), c.global_position) - $Control/PanelContainer/VBoxContainer.global_position
 	var locp = get_closest_point_on_rect(ShipDetailLabel.get_global_rect(), DetailPanel.global_position)
 	Line.set_point_position(1, locp - Line.global_position)

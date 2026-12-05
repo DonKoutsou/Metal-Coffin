@@ -766,12 +766,17 @@ func OnCardSelected(C : Card, target : BattleShipStats = null) -> bool:
 		return false
 	if (!PickingMoves):
 		return false
-		
+	
 	if (TurnType == CardFightTurnType.TURN and PlayerPerformingMove):
 		PopUpManager.GetInstance().DoFadeNotif("Already performing move")
 		return false
 	
 	var Ship = GetCurrentShip()
+	
+	if (!C.CStats.CanBePlayedBy(Ship)):
+		PopUpManager.GetInstance().DoFadeNotif("Ship is blocked from using {0} cards".format([CardStats.CardType.values()[C.CStats.Type]]))
+		return false
+	
 	var Cost = C.GetCost()
 	if (C.CStats.Burned):
 		Cost = 0
@@ -871,7 +876,7 @@ func EnemyActionSelection(Ship : BattleShipStats) -> void:
 		actionLog.append("{0} tries to player card {1}".format([Ship.Name, Action.GetCardName()]))
 		AvailableActions.erase(Action)
 		
-		if (CheckConditions(Action, ActionCost, Ship, endTurnActions)): #Check if can be played
+		if (Action.CanBePlayedBy(Ship) and CheckConditions(Action, ActionCost, Ship, endTurnActions)): #Check if can be played
 			Ship.Energy -= ActionCost
 			Ship.deck.Hand.erase(Action)
 			
@@ -1274,6 +1279,7 @@ func OnContinuePressed(Survivors : Array[BattleShipStats], won) -> void:
 func OnRestartPressed() -> void:
 	ExternalUI.TogglePlayerCardPlacement(true)
 	GameOver = false
+	FundsToWin = 0
 	
 	PlayerReserves.clear()
 	for g in OriginalTeam:

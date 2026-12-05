@@ -75,7 +75,7 @@ func _process(_delta: float) -> void:
 			
 			var PrevPos = HeldCard.global_position + Vector2(HeldCard.size.x / 2.0, 0)
 			var d = PrevPos.distance_squared_to(get_global_mouse_position())
-			HeldCard.global_position = HeldCard.global_position.move_toward(get_global_mouse_position() - Vector2(HeldCard.size.x / 2.0, 0), d / 500)
+			HeldCard.global_position = HeldCard.global_position.move_toward(get_global_mouse_position() - Vector2(HeldCard.size.x / 2.0, 0), d / 250)
 			#HeldCard.global_position = get_global_mouse_position() - Vector2(HeldCard.size.x / 2.0, 0)
 			var vel = PrevPos - (HeldCard.global_position + Vector2(HeldCard.size.x /2.0, 0))
 			HeldCard.rotation = -vel.x / 250

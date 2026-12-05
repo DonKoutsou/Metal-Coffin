@@ -278,6 +278,7 @@ camera/depth_of_field/depth_of_field_bokeh_shape=0
 camera/depth_of_field/depth_of_field_bokeh_quality=0
 environment/ssao/quality=0
 environment/ssil/quality=0
+viewport/hdr_2d=true
 scaling_3d/mode=5
 scaling_3d/mode.ios=5
 scaling_3d/mode.macos=5
@@ -298,7 +299,7 @@ PathMap={
 }
 TriDTopography={
 "type": "bool",
-"value": false
+"value": true
 }
 FADE_DISTANCE_START={
 "type": "float",

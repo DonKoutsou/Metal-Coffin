@@ -212,15 +212,20 @@ func StartCageFight() -> void:
 	fight.FightEnded.connect(FightEnded.bind(fight))
 
 #-----------------------------------------------------------------------------------
-func StartGame(Load : bool, _SkipStory : bool = false) -> void:
+func StartGame(Load : bool, _SkipStory : bool = false, customSeed : int = -1) -> void:
 	#TODO enable on full release
 	#if (!ActionTracker.GetInstance().DidPrologue()):
 		#PopupManager.DoFadeNotif("Prologue needs to be completed\nbefore moving to the campaign", StMenu.GetVp())
 		#return
-		
+	
 	if (!OS.is_debug_build()):
 		PopupManager.DoFadeNotif("Not available on Demo", StMenu.GetVp())
 		return
+	
+	if (customSeed == -1):
+		Rand.customSeed = randi()
+	else:
+		Rand.customSeed = customSeed
 	
 	var WorldScene = await Helper.LoadThreaded(GameScene).Sign
 	Wor = WorldScene.instantiate() as World

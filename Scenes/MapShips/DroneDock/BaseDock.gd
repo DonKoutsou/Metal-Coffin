@@ -8,6 +8,7 @@ class_name BaseDock
 var DockedShips : Array[MapShip]
 var Captives : Array[MapShip]
 
+@warning_ignore("unused_signal")
 signal DroneAdded
 signal DroneRemoved
 

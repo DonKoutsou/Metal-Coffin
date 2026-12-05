@@ -232,7 +232,7 @@ func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening
 		
 	var available_ships: Array = sorted_captain_list.duplicate()
 	if (Patrol):
-		points *= 1.2
+		points = roundi(points * 1.2)
 	else : if (Convoy):
 		points = 50
 		available_ships = sorted_convoy_captain_list.duplicate()

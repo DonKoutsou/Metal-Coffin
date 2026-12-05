@@ -37,6 +37,7 @@ var ShowFuelRange = true
 var Docked = false
 
 signal ShipDeparted(DepartedFrom : MapSpot)
+@warning_ignore("unused_signal")
 signal ShipDockActions(Stats : String, t : bool, timel : float)
 signal StatLow(StatName : String)
 signal OnShipDamaged(Amm : float, ShowVisuals : bool)
@@ -44,9 +45,13 @@ signal OnShipDestroyed(Sh : MapShip)
 
 signal AltitudeChanged(NewAlt : float)
 signal TargetAltitudeChanged(NewAlt : float)
+@warning_ignore("unused_signal")
 signal AChanged(NewAccel : float)
+@warning_ignore("unused_signal")
 signal AForced(NewAccel : float)
+@warning_ignore("unused_signal")
 signal SteerChanged(NewSteer : float)
+@warning_ignore("unused_signal")
 signal SteerForced(NewSteer : float)
 signal Teleported
 

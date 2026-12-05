@@ -30,18 +30,18 @@ func _draw() -> void:
 			thickLines.append(Vector2(pos, lineStartingPos))
 			thickLines.append(Vector2(pos, lineStartingPos + lineSize))
 			
-			var str = Helper.AngleToDirectionShort(deg_to_rad(wrap(num - 90, 0, 360)))
-			var stringSize = f.get_string_size(str, HORIZONTAL_ALIGNMENT_CENTER, -1, 16)
+			var text = Helper.AngleToDirectionShort(deg_to_rad(wrap(num - 90, 0, 360)))
+			var stringSize = f.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, 16)
 			
-			draw_string(f, Vector2(pos + 1.0 - stringSize.x /2.0, lineStartingPos + lineSize + 15), str,HORIZONTAL_ALIGNMENT_CENTER, -1, 16, ColorManager.GetCurrentColor())
+			draw_string(f, Vector2(pos + 1.0 - stringSize.x /2.0, lineStartingPos + lineSize + 15), text,HORIZONTAL_ALIGNMENT_CENTER, -1, 16, ColorManager.GetCurrentColor())
 		else:
 			lines.append(Vector2(pos, lineStartingPos))
 			lines.append(Vector2(pos, lineStartingPos + lineSize))
 				
-			var str = var_to_str(num)
-			var stringSize = f.get_string_size(str, HORIZONTAL_ALIGNMENT_CENTER, -1, 8)
+			var text = var_to_str(num)
+			var stringSize = f.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, 8)
 			
-			draw_string(f, Vector2(pos + 1.0 - stringSize.x /2.0, lineStartingPos + lineSize + 10), str,HORIZONTAL_ALIGNMENT_CENTER, -1, 8, ColorManager.GetCurrentColor())
+			draw_string(f, Vector2(pos + 1.0 - stringSize.x /2.0, lineStartingPos + lineSize + 10), text,HORIZONTAL_ALIGNMENT_CENTER, -1, 8, ColorManager.GetCurrentColor())
 		
 
 		

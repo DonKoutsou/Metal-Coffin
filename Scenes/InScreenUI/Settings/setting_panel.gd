@@ -112,7 +112,7 @@ func _on_music_value_changed(value: float) -> void:
 
 
 func _on_fps_value_changed(value: float) -> void:
-	Engine.max_fps = value
+	Engine.max_fps = roundi(value)
 	$VBoxContainer/GridContainer/HBoxContainer/Label.text = var_to_str(roundi(value))
 
 

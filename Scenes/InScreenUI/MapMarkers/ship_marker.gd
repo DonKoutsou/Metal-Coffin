@@ -680,9 +680,9 @@ func ExitedScreen() -> void:
 	remove_from_group("ZoomAffected")
 	
 func UpdateSignRotation() -> void:
-	DetailPanel.rotation += 0.01
+	DetailPanel.rotation += 0.02
 	ShipDetailLabel.pivot_offset = ShipDetailLabel.size / 2
-	$Control/PanelContainer.rotation -= 0.01
+	$Control/PanelContainer.rotation -= 0.02
 	var locp = get_closest_point_on_rect(ShipDetailLabel.get_global_rect(), DetailPanel.global_position)
 	Line.set_point_position(1, locp - Line.global_position)
 	if (isTriD):

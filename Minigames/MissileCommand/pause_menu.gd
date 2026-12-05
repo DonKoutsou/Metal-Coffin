@@ -16,4 +16,4 @@ func _on_exit_to_menu_pressed() -> void:
 
 
 func _on_exit_pressed() -> void:
-	ExitToMenuPressed.emit()
+	ExitPressed.emit()

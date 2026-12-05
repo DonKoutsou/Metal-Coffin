@@ -52,7 +52,7 @@ func _ready() -> void:
 	
 	ToggleScreenGlitches(SettingsPanel.GetGlitch())
 
-func ThreeDViewToggled(t : bool) -> void:
+func ThreeDViewToggled(_t : bool) -> void:
 	Glitch()
 	ZoomUI.queue_redraw()
 
@@ -76,7 +76,7 @@ func GlitchOver() -> void:
 	tw.tween_property(mat, "shader_parameter/scanlines_speed", 0.4, 0.2)
 	tw.tween_property(mat, "shader_parameter/skip", 0.01, 0.2)
 
-func TopologyTriggered(t : bool) -> void:
+func TopologyTriggered(_t : bool) -> void:
 	pass
 	#AltitudeLabel.get_parent().visible = t
 
