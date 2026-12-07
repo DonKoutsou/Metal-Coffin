@@ -47,6 +47,7 @@ class_name Map
 @export var UIEventH : UIEventHandler
 @export var TwoDView : Node2D
 @export var ThreeDView : CanvasLayer
+@export var Terain : DTerain
 signal MAP_EnemyArrival(FriendlyShips : Array[MapShip] , EnemyShips : Array[MapShip], Missiles : Array[Missile])
 #Signal called when all cities have their neighbors configured
 signal MAP_NeighborsSet
@@ -81,7 +82,7 @@ func Toggle3DView(t : bool) -> void:
 	_InScreenUI.ThreeDViewToggled(t)
 
 func ToggleTopo(t : bool) -> void:
-	DTerain.instance.ToggleTopographicalView(t)
+	Terain.ToggleTopographicalView(t)
 
 func _enter_tree() -> void:
 	Instance = self
@@ -95,7 +96,7 @@ func _ready() -> void:
 	MapPointerMan.TargetSpotSelected.connect(MoveTargetSpotSelected)
 	UIEventH.TriDToggled.connect(Toggle3DView)
 	UIEventH.TopoPressed.connect(ToggleTopo)
-	UIEventH.LightToggled.connect(DTerain.instance.ToggleHeadLight)
+	UIEventH.LightToggled.connect(Terain.ToggleHeadLight)
 
 func Update(delta : float) -> void:
 	_ScreenUI.Update(delta)
@@ -363,13 +364,13 @@ func _MAP_INPUT(event: InputEvent) -> void:
 		_Camera._HANDLE_DRAG(event)
 	else : if (event.is_action_pressed("ZoomIn")):
 		if (Map.IsTriD):
-			DTerain.instance.UpdateZoom(0.25)
+			Terain.UpdateZoom(0.25)
 			UIEventH.OnZoomChangedFromScreen(0.25)
 		else:
 			_Camera._HANDLE_ZOOM(0.25)
 	else : if (event.is_action_pressed("ZoomOut")):
 		if (Map.IsTriD):
-			DTerain.instance.UpdateZoom(-0.25)
+			Terain.UpdateZoom(-0.25)
 			UIEventH.OnZoomChangedFromScreen(-0.25)
 		else:
 			_Camera._HANDLE_ZOOM(-0.25)

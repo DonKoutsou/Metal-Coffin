@@ -30,7 +30,8 @@ signal OnDeckPressed
 signal OnShipFallbackPressed
 signal OnPullReserves
 signal OnEndTurnPressed
-
+signal OnCardHovered(t : bool, C : Card)
+signal OnCardOverShip(t : bool, C : Card, S : BattleShipStats)
 #signal CardPlayed(C : CardStats)
 
 var FightScene : Card_Fight
@@ -64,11 +65,13 @@ func ShipHovered(ship : BattleShipStats) -> void:
 	HoveredShip = ship
 	if (HeldCard):
 		HoveredShip.ShipViz.HighLight(true)
+		OnCardOverShip.emit(true, HeldCard, HoveredShip)
 
 func ShipUnhovered(ship : BattleShipStats) -> void:
 	if (ship == HoveredShip):
 		if (HeldCard):
 			HoveredShip.ShipViz.HighLight(false)
+			OnCardOverShip.emit(false, HeldCard, HoveredShip)
 		HoveredShip = null
 
 func ToggleCanDraw(t : bool) -> void:
@@ -131,9 +134,13 @@ func AddCardToHand(C : Card) -> void:
 	C.SetRealistic()
 	PlayerCardPlecement.add_child(C)
 	C.OnCardPressed.connect(HoldCard)
-	C.OnCardPlayRequested.connect(InserCardtoPlay.bind(C))
+	C.OnCardPlayRequested.connect(OnCardPlayRequested.bind(C))
+	C.OnCardHovered.connect(CardHovered.bind(C))
 	#C.OnCardReleased.connect(ReleaseCard)
 	PlayCardSound()
+
+func CardHovered(t : bool, C : Card) -> void:
+	OnCardHovered.emit(t, C)
 
 func GetEnergyBar() -> SegmentedBar:
 	return EnergyBar
@@ -170,6 +177,7 @@ func ReleaseCard() -> void:
 	
 	if (HoveredShip):
 		HoveredShip.ShipViz.HighLight(false)
+		OnCardOverShip.emit(false, HeldCard, HoveredShip)
 		InserCardtoPlay(HeldCard, false)
 	
 	else: if (HeldCard.get_parent() == self):
@@ -186,7 +194,23 @@ func ReleaseCard() -> void:
 		
 	HeldCard = null
 
+func OnCardPlayRequested(C : Card) -> void:
+	if (FightScene.GetCurrentShip().Energy >= C.GetCost()):
+		InserCardtoPlay(C)
+	else:
+		PopUpManager.GetInstance().DoFadeNotif("Not enough energy")
+
 func InserCardtoPlay(C : Card, skipTransition : bool = false) -> void:
+	if (FightScene.GetCurrentShip().Energy < C.GetCost()):
+		PopUpManager.GetInstance().DoFadeNotif("Not enough energy")
+		PlayCardInsertSound(CardSoundType.BEEPNO)
+		PlayCardInsertSound(CardSoundType.EXIT)
+		C.TogglePerspective(false, 1)
+		C.scale = Vector2(1,1)
+		C.reparent(PlayerCardPlecement)
+		PlayCardSound()
+		return
+		
 	AllowEnd = false
 	var target = HoveredShip
 	C.Dissable(true)

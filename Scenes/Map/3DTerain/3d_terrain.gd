@@ -114,9 +114,9 @@ func get_mouse_world_position() -> Vector3:
 	return Vector3.INF
 
 func _physics_process(delta: float) -> void:
-	if (Engine.is_editor_hint()):
-		
-		camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
+	#if (Engine.is_editor_hint()):
+		#
+		#camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
 		
 	terain.position = Vector3(snapped(camPivot.position.x - terainSize / 2.0, terainSize / terainRes),0,snapped(camPivot.position.z - terainSize / 2.0, terainSize / terainRes))
 	

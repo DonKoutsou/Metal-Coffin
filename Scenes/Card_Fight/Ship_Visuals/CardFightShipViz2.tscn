@@ -29,6 +29,8 @@ shader_parameter/scroll_speed = 1.0
 _data = [Vector2(0, 0.2579186), 0.0, 0.19219995, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iosa8"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avrvh"]
 bg_color = Color(0, 0, 0, 1)
 border_width_left = 1
@@ -42,10 +44,28 @@ expand_margin_top = 1.0
 expand_margin_right = 1.0
 expand_margin_bottom = 1.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgyfl"]
+bg_color = Color(0.92, 0.38778004, 0.101200014, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_avrvh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wmwbv"]
 bg_color = Color(0.421311, 0.88706, 0.915024, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iosa8"]
+bg_color = Color(1, 0.7813333, 0.18, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -145,7 +165,7 @@ shader_parameter/edges_color = Color(0.5355, 0.62985, 0.85, 1)
 shader_parameter/edges_valueable = 1.0
 shader_parameter/edges_fade = 1.0
 
-[node name="CardFightShipViz" type="Control" unique_id=718270550 node_paths=PackedStringArray("ShipNameLabel", "ShipIcon", "ShadowPivot", "TurnPanel", "HasMovePanel", "ActionParent", "PassiveParent", "FirePart", "Shield", "SpeedBuff", "SpeedDeBuff", "FPBuff", "FPDeBuff", "ExplosionPart", "SmokePart", "DefBuff", "DefDeBuff", "TauntLine", "Explosion", "Land", "statContainer", "HullBar", "HullLabel", "ShieldBar", "FPLabel", "SPDLabel", "WeightLabel", "DefenceLabel")]
+[node name="CardFightShipViz" type="Control" unique_id=718270550 node_paths=PackedStringArray("ShipNameLabel", "ShipIcon", "ShadowPivot", "TurnPanel", "HasMovePanel", "ActionParent", "PassiveParent", "FirePart", "Shield", "SpeedBuff", "SpeedDeBuff", "FPBuff", "FPDeBuff", "ExplosionPart", "SmokePart", "DefBuff", "DefDeBuff", "TauntLine", "Explosion", "Land", "statContainer", "HullBar", "HullDamageBar", "HullLabel", "ShieldBar", "ShieldDamageBar", "FPLabel", "SPDLabel", "WeightLabel", "DefenceLabel")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -182,8 +202,10 @@ Explosion = NodePath("HBoxContainer/Control/ShipPivot/TextureRect/ExplosionSound
 Land = NodePath("HBoxContainer/Control/ShipPivot/TextureRect/LandSound")
 statContainer = NodePath("HBoxContainer/PanelContainer2/VBoxContainer/StatContainer")
 HullBar = NodePath("HBoxContainer/PanelContainer2/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer2/ProgressBar")
+HullDamageBar = NodePath("HBoxContainer/PanelContainer2/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer2/ProgressBar/DamageBar")
 HullLabel = NodePath("HBoxContainer/PanelContainer2/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer2/Hull")
 ShieldBar = NodePath("HBoxContainer/PanelContainer2/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer2/ProgressBar/ProgressBar2")
+ShieldDamageBar = NodePath("HBoxContainer/PanelContainer2/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer2/ProgressBar/ProgressBar2/ShieldDamageBar")
 FPLabel = NodePath("HBoxContainer/PanelContainer2/VBoxContainer/StatContainer/FirePower")
 SPDLabel = NodePath("HBoxContainer/PanelContainer2/VBoxContainer/StatContainer/Speed")
 WeightLabel = NodePath("HBoxContainer/PanelContainer2/VBoxContainer/StatContainer/Label")
@@ -291,9 +313,24 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_avrvh")
+theme_override_styles/background = SubResource("StyleBoxEmpty_iosa8")
 theme_override_styles/fill = ExtResource("6_0f0kg")
 value = 24.37
+show_percentage = false
+
+[node name="DamageBar" type="ProgressBar" parent="HBoxContainer/PanelContainer2/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer2/ProgressBar" unique_id=577953264]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_avrvh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sgyfl")
+value = 37.18
+allow_greater = true
 show_percentage = false
 
 [node name="ProgressBar2" type="ProgressBar" parent="HBoxContainer/PanelContainer2/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer2/ProgressBar" unique_id=1809309550]
@@ -306,6 +343,22 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/background = SubResource("StyleBoxEmpty_avrvh")
 theme_override_styles/fill = SubResource("StyleBoxFlat_wmwbv")
+value = 23.35
+allow_greater = true
+fill_mode = 1
+show_percentage = false
+
+[node name="ShieldDamageBar" type="ProgressBar" parent="HBoxContainer/PanelContainer2/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer2/ProgressBar/ProgressBar2" unique_id=1999674232]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_avrvh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_iosa8")
 value = 37.18
 allow_greater = true
 fill_mode = 1

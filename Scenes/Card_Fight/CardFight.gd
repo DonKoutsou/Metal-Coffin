@@ -142,6 +142,9 @@ func _ready() -> void:
 	ExternalUI.OnEndTurnPressed.connect(PlayerActionSelectionEnded)
 	ExternalUI.OnShipFallbackPressed.connect(_on_switch_ship_pressed)
 	ExternalUI.OnPullReserves.connect(_on_pull_reserves_pressed)
+	ExternalUI.OnCardHovered.connect(_on_card_hovered)
+	ExternalUI.OnCardOverShip.connect(_on_card_hovered_over_ship)
+	
 	ExternalUI.GetEnergyBar().Init(TurnEnergy)
 	ExternalUI.GetReserveBar().Init(0)
 	
@@ -2211,6 +2214,46 @@ func _on_deck_button_pressed() -> void:
 		return
 
 	await HandleDrawCard(Ship, true)
+	
+func _on_card_hovered(t : bool, C : Card) -> void:
+	if (C.CStats.Type == CardStats.CardType.OFFENSIVE):
+		var dmg : float = 0
+		var user = GetCurrentShip()
+		
+		var selfDMG : float = 0
+		if (t):
+			for g in C.CStats.OnUseModules:
+				if (g is OffensiveCardModule):
+					dmg += g.GetFinalDamage(user ,C.CStats.GetTier())
+					for d in g.OnSuccesfullAtackModules:
+						if (d is RecoilDamageModule):
+							selfDMG += d.GetRecoilAmmount(g.GetFinalDamage(user ,C.CStats.GetTier()))
+				
+		
+		user.ShipViz.ToggleShowTempDamage(t, selfDMG, user)
+		
+		var enemyTeam = GetShipEnemyTeam(user)
+		for g in enemyTeam:
+			g.ShipViz.ToggleShowTempDamage(t, dmg, g)
+
+func _on_card_hovered_over_ship(t : bool, C : Card, s : BattleShipStats) -> void:
+	if (C.CStats.Type == CardStats.CardType.OFFENSIVE):
+		var dmg : float = 0
+		var user = GetCurrentShip()
+		
+		var selfDMG : float = 0
+		if (t):
+			for g in C.CStats.OnUseModules:
+				if (g is OffensiveCardModule):
+					dmg += g.GetFinalDamage(user ,C.CStats.GetTier())
+					for d in g.OnSuccesfullAtackModules:
+						if (d is RecoilDamageModule):
+							selfDMG += d.GetRecoilAmmount(g.GetFinalDamage(user ,C.CStats.GetTier()))
+				
+		
+		user.ShipViz.ToggleShowTempDamage(t, selfDMG, user)
+		s.ShipViz.ToggleShowTempDamage(t, dmg, s)
+		
 ##----------------------------------------------------------------------##
 func _on_pull_reserves_pressed() -> void:
 	if (GameOver):

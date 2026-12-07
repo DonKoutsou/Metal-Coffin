@@ -37,8 +37,10 @@ class_name CardFightShipViz2
 @export_group("Stats")
 @export var statContainer : Control
 @export var HullBar : ProgressBar
+@export var HullDamageBar : ProgressBar
 @export var HullLabel : Label
 @export var ShieldBar : ProgressBar
+@export var ShieldDamageBar : ProgressBar
 @export var FPLabel : RichTextLabel
 @export var SPDLabel : RichTextLabel
 @export var WeightLabel : RichTextLabel
@@ -353,9 +355,13 @@ func SetStats(S : BattleShipStats, Friendly : bool, ) -> void:
 	
 	HullLabel.text = "{0}/{1}".format([roundi(S.CurrentHull + S.Shield), roundi(S.Hull)]).replace(".0", "")
 	HullBar.max_value = S.Hull
+	HullDamageBar.max_value = S.Hull
 	ShieldBar.max_value = S.MaxShield
+	ShieldDamageBar.max_value = S.MaxShield
 	HullBar.value = S.CurrentHull
+	HullDamageBar.value = S.CurrentHull
 	ShieldBar.value = 0
+	ShieldDamageBar.value = 0
 	FPLabel.text = "[color=#f35033]FRPW[/color] {0}".format([S.GetFirePower()]).replace(".0", "")
 	SPDLabel.text = "[color=#308a4d]SPD[/color] {0}".format([roundi(S.GetSpeed())])
 	WeightLabel.text = "[color=#828dff]WGHT[/color] {0}".format([S.GetWeight()]).replace(".0", "")
@@ -457,17 +463,21 @@ func Refresh() -> void:
 	ToggleFire(Ship.IsOnFire)
 	ToggleTaunt(Ship.MandatoryTargetTime > 0)
 
+var HullTween : Tween
 
 func UpdateStats(S : BattleShipStats) -> void:
-	var HullTween = create_tween()
+	if (HullTween):
+		HullTween.kill()
+		
+	HullTween = create_tween()
+	HullTween.set_parallel(true)
 	HullTween.set_ease(Tween.EASE_OUT)
 	HullTween.set_trans(Tween.TRANS_QUAD)
 	HullTween.tween_property(HullBar, "value", S.CurrentHull, 1)
+	HullTween.tween_property(ShieldBar, "value", S.Shield, 1)
 	
-	var ShieldTween = create_tween()
-	ShieldTween.set_ease(Tween.EASE_OUT)
-	ShieldTween.set_trans(Tween.TRANS_QUAD)
-	ShieldTween.tween_property(ShieldBar, "value", S.Shield, 1)
+	HullTween.tween_property(HullDamageBar, "value", S.CurrentHull, 3.0)
+	HullTween.tween_property(ShieldDamageBar, "value", S.Shield, 3.0)
 	
 	HullLabel.text = "{0}/{1}".format([roundi(S.CurrentHull + S.Shield), roundi(S.Hull)]).replace(".0", "")
 	var fp = snappedf(S.GetFirePower(), 0.1)
@@ -479,6 +489,27 @@ func UpdateStats(S : BattleShipStats) -> void:
 	var def = snapped(S.GetDef(), 0.1)
 	DefenceLabel.text = "[color=#7bb0b4]DEF[/color] {0}".format([def]).replace(".0", "")
 
+func ToggleShowTempDamage(t : bool, damage : float, S : BattleShipStats) -> void:
+	var finalHull = S.CurrentHull
+	var finalShield = S.Shield
+
+	if (t):
+		var remainingDamage = (damage - S.Shield)
+		finalShield = max(0, S.Shield - damage)
+		
+		finalHull -= remainingDamage - min(1, remainingDamage * S.GetDef())
+	
+	if (HullTween):
+		HullTween.kill()
+	HullTween = create_tween()
+	HullTween.set_parallel(true)
+	HullTween.set_ease(Tween.EASE_OUT)
+	HullTween.set_trans(Tween.TRANS_QUAD)
+	HullTween.tween_property(HullBar, "value", finalHull, 0.25)
+	HullTween.tween_property(ShieldBar, "value", finalShield, 0.25)
+	HullDamageBar.value = S.CurrentHull
+	ShieldDamageBar.value = S.Shield
+	HullLabel.text = "{0}/{1}".format([roundi(finalHull + finalShield), roundi(S.Hull)]).replace(".0", "")
 
 func SetStatsAnimation(S : BattleShipStats, Friendly : bool) -> void:
 	ShipNameLabel.text = S.Name
