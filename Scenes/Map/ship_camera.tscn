@@ -52,13 +52,13 @@ direction = Vector3(16.1, 1, 0)
 spread = 0.0
 initial_velocity_min = 1000.0
 initial_velocity_max = 1000.0
-orbit_velocity_min = 0.1000001
-orbit_velocity_max = 0.1000001
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
 orbit_velocity_curve = SubResource("CurveTexture_6fxrg")
 scale_min = 0.19999999
 scale_max = 0.19999999
 scale_curve = SubResource("CurveTexture_s53x3")
-color = Color(1, 1, 1, 0.22745098)
+color = Color(1, 1, 1, 0.14509805)
 color_ramp = SubResource("GradientTexture1D_h7q0i")
 
 [node name="ShipCamera" type="Camera2D" unique_id=1015760443 node_paths=PackedStringArray("Background", "Grid", "C", "Ground", "heightBlud", "GroundMap", "WeatherMan", "ClickSound") groups=["Clock"]]
@@ -159,7 +159,7 @@ EventHandler = ExtResource("2_pbaxl")
 texture_filter = 3
 material = SubResource("CanvasItemMaterial_s53x3")
 position = Vector2(640, 360)
-amount = 40
+amount = 20
 texture = ExtResource("12_6fxrg")
 lifetime = 2.0
 draw_order = 0

@@ -59,6 +59,7 @@ func NotifyNotEnough() -> void:
 	LabelTween.tween_property($Control/Label,"scale", Vector2.ONE, 0.55)
 
 func UpdateAmmount(OldAmmd : int, NewAmm : int) -> void:
+	
 	if (SegmentTween and SegmentTween.is_running()):
 		SegmentTween.kill()
 	SegmentTween = create_tween()

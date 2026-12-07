@@ -819,8 +819,8 @@ func OnCardSelected(C : Card, target : BattleShipStats = null) -> bool:
 	CardPlayed(Ship, card)
 	
 	PlayerPerformingMove = false
-	#if (Ship.deck.Hand.size() == 0 and Ship.Energy == 0 and Ship.EnergyReserves == 0):
-		#PlayerActionSelectionEnded()
+	if (Ship.deck.Hand.size() == 0 and Ship.Energy == 0 and Ship.EnergyReserves == 0):
+		PlayerActionSelectionEnded()
 	
 	#else: if (Ship.deck.Hand.size() > 0 and Ship.Energy == 0):
 		#ActionTracker.OnActionCompleted(ActionTracker.Action.CARD_FIGHT_CARD_RECYCLE)
@@ -2139,6 +2139,7 @@ func EnergyUpdated(Ship : BattleShipStats, energyAdded : int) -> void:
 	#var RoundedEnergy = roundi(NewEnergy)
 	#Ship.Energy = RoundedEnergy
 	if (GetCurrentShip() == Ship):
+		ExternalUI.ToggleCanDraw(Ship.Energy > 0)
 		ExternalUI.GetEnergyBar().UpdateAmmount(OldEnergy, Ship.Energy)
 		if (Ship.Energy > ExternalUI.GetEnergyBar().GetSegmentAmm()):
 			ExternalUI.GetEnergyBar().ChangeSegmentAmm(Ship.Energy)

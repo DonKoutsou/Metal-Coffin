@@ -8,7 +8,8 @@ class_name ExternalCardFightUI
 @export var EnergyBar : SegmentedBar
 @export var ReservesBar : SegmentedBar
 @export var PlayCardInsert : Control
-@export var DrawCardInsert : Control
+@export var CanDrawLight : Light
+#@export var DrawCardInsert : Control
 @export var DiscardInsert : Control
 @export var PlayerCardPlacementInputBlocker : Control
 @export var HardCardLabel : Label
@@ -46,9 +47,11 @@ func HideInfo() -> void:
 	ReservesBar.HideAmm()
 	DeckUI.HideAmm()
 	DiscardPile.HideAmm()
+	CanDrawLight.Toggle(false)
 
 func _ready() -> void:
 	#set_physics_process(false)
+	CanDrawLight.Toggle(false)
 	Instance = self
 	PlayerCardPlecement.visible = true
 	PlayerCardPlacementInputBlocker.visible = false
@@ -67,7 +70,12 @@ func ShipUnhovered(ship : BattleShipStats) -> void:
 		if (HeldCard):
 			HoveredShip.ShipViz.HighLight(false)
 		HoveredShip = null
-		
+
+func ToggleCanDraw(t : bool) -> void:
+	if (t):
+		CanDrawLight.Toggle(true, t)
+	else:
+		CanDrawLight.ToggleNoAnim(true, t)
 
 func _process(_delta: float) -> void:
 	if (HeldCard != null):
@@ -82,6 +90,7 @@ func _process(_delta: float) -> void:
 			
 		if (!Input.is_action_pressed("Click")):
 			ReleaseCard()
+	
 
 func TogglePlayerCardPlacement(t : bool) -> void:
 	PlayerCardPlecement.visible = t
@@ -104,8 +113,8 @@ func GetCardsInHand() -> Array[Card]:
 		HandList.append(g)
 	for g in PlayCardInsert.get_children():
 		HandList.append(g.get_child(0))
-	for g in DrawCardInsert.get_children():
-		HandList.append(g.get_child(0))
+	#for g in DrawCardInsert.get_children():
+		#HandList.append(g.get_child(0))
 	for g in DiscardInsert.get_children():
 		HandList.append(g.get_child(0))
 	return HandList
@@ -122,6 +131,7 @@ func AddCardToHand(C : Card) -> void:
 	C.SetRealistic()
 	PlayerCardPlecement.add_child(C)
 	C.OnCardPressed.connect(HoldCard)
+	C.OnCardPlayRequested.connect(InserCardtoPlay.bind(C))
 	#C.OnCardReleased.connect(ReleaseCard)
 	PlayCardSound()
 
@@ -322,19 +332,19 @@ func OnCardDrawn(C : Card) -> void:
 	var Cont = Control.new()
 	C.SetRealistic()
 	#C.get_parent().remove_child(C)
-	DrawCardInsert.add_child(Cont)
+	PlayCardInsert.add_child(Cont)
 	Cont.add_child(C)
 	C.ForcePersp(true)
 	C.TogglePerspective(false, 1)
-	Cont.size = DrawCardInsert.size
-	var xPos = (DrawCardInsert.size.x - C.size.x) / 2
+	Cont.size = PlayCardInsert.size
+	var xPos = (PlayCardInsert.size.x - C.size.x) / 2
 	C.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	C.position = Vector2(xPos, -5)
-	Cont.size = Vector2(DrawCardInsert.size.x, 0)
+	Cont.size = Vector2(PlayCardInsert.size.x, 0)
 	var tw = create_tween()
 	tw.set_ease(Tween.EASE_OUT)
 	tw.set_trans(Tween.TRANS_QUAD)
-	tw.tween_property(Cont, "size", Vector2(DrawCardInsert.size), 0.55)
+	tw.tween_property(Cont, "size", Vector2(PlayCardInsert.size), 0.55)
 	
 	await tw.finished
 	#await Helper.GetInstance().wait(0.25)
@@ -353,7 +363,7 @@ func _on_switch_ship_pressed() -> void:
 
 
 func _on_button_pressed() -> void:
-	if (PlayCardInsert.get_child_count() > 1 or DrawCardInsert.get_child_count() > 1 or DiscardInsert.get_child_count() > 1):
+	if (PlayCardInsert.get_child_count() > 1 or DiscardInsert.get_child_count() > 1):
 		PopUpManager.GetInstance().DoFadeNotif("Can't End Turn while playing a card")
 		return
 	OnEndTurnPressed.emit()

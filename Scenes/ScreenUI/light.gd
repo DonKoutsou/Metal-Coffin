@@ -18,6 +18,7 @@ func Toggle(t : bool, green : bool = false):
 		$AnimationPlayer.stop()
 
 func ToggleNoAnim(t : bool, green : bool = false):
+	$AnimationPlayer.stop()
 	if t :
 		if green:
 			texture = Green
