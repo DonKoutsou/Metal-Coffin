@@ -20,7 +20,7 @@ translations_plugin/localistation_dir="res://Localisations"
 [application]
 
 config/name="Metal Coffin"
-config/version="0.8.14"
+config/version="0.8.15"
 run/main_scene="uid://cqxnjihcai1kd"
 config/use_custom_user_dir=true
 config/features=PackedStringArray("4.7", "Mobile")
@@ -316,4 +316,8 @@ Cloud_Offset={
 Time={
 "type": "float",
 "value": 0.0
+}
+TopographyVisualData={
+"type": "sampler2D",
+"value": "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Full_Visual_Data.png"
 }

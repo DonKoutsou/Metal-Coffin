@@ -12,15 +12,13 @@
 [ext_resource type="Texture2D" uid="uid://ct7m62wgvc8g5" path="res://Assets/Sand/Snow008A_1K-PNG_Color.png" id="8_s4l8x"]
 [ext_resource type="Texture2D" uid="uid://brs370gvvogbo" path="res://Assets/Sand/Ground080_1K-PNG_Color.png" id="10_3tssw"]
 [ext_resource type="Texture2D" uid="uid://bih6x8swa3dhe" path="res://Scenes/Map/WeatherMan/Noises/Ground/TEX_GroundVisualNoiseMask.png" id="10_r12mi"]
-[ext_resource type="Gradient" uid="uid://dhwvlder62dkh" path="res://Scenes/Map/WeatherMan/Noises/Topography/3D_Tex_Grad.tres" id="11_eus13"]
+[ext_resource type="Gradient" uid="uid://dhwvlder62dkh" path="res://Scenes/Map/WeatherMan/Noises/Topography/Gradients/3D_Tex_Grad.tres" id="11_eus13"]
 [ext_resource type="Texture2D" uid="uid://cgv0gmhv2v36u" path="res://Assets/Sand/Rock062_1K-PNG_AmbientOcclusion.png" id="12_k78xa"]
-[ext_resource type="Texture2D" uid="uid://88h3cailwhnn" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual_Data.png" id="13_my31p"]
+[ext_resource type="Gradient" uid="uid://c0qahrufpausy" path="res://Scenes/Map/WeatherMan/Noises/Topography/Gradients/SeaGrad.tres" id="15_3tssw"]
 [ext_resource type="Texture2D" uid="uid://c1q2m1rfiefc7" path="res://Assets/Sand/Water.png" id="16_3tssw"]
-[ext_resource type="Texture2D" uid="uid://lrmhiq146558" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual.png" id="16_qit02"]
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_st4gk"]
 gradient = ExtResource("11_eus13")
-width = 128
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_n3feo"]
 frequency = 0.0007
@@ -29,6 +27,9 @@ frequency = 0.0007
 noise = SubResource("FastNoiseLite_n3feo")
 seamless = true
 seamless_blend_skirt = 1.0
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kriax"]
+gradient = ExtResource("15_3tssw")
 
 [resource]
 render_priority = 0
@@ -56,7 +57,6 @@ shader_parameter/Scale4 = Vector2(200, 200)
 shader_parameter/GroundNormal5Texture = ExtResource("4_3tssw")
 shader_parameter/GroundTexture5 = ExtResource("10_3tssw")
 shader_parameter/Scale5 = Vector2(1000, 1000)
-shader_parameter/heightMap = ExtResource("13_my31p")
 shader_parameter/NoiseScale = 0.125
 shader_parameter/gr = SubResource("GradientTexture1D_st4gk")
 shader_parameter/NoiseTexture = ExtResource("10_r12mi")
@@ -66,7 +66,7 @@ shader_parameter/dispScale = Vector2(10, 10)
 shader_parameter/dispAmm = 0.00999999977648
 shader_parameter/WaterDispAmm = 0.00999999977648
 shader_parameter/of = Vector2(0, 1)
-shader_parameter/topoAlb = ExtResource("16_qit02")
+shader_parameter/topoAlb = SubResource("GradientTexture1D_kriax")
 shader_parameter/albedo = Color(0.44640002, 0.58527994, 0.62, 1)
 shader_parameter/water_texture1 = ExtResource("16_3tssw")
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_4tlck")

@@ -64,7 +64,7 @@ TurnEnergy = 5
 UIEventH = ExtResource("16_734e5")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=212615134]
-position = Vector2(445, 311)
+position = Vector2(613, 340)
 color = Color(0.78999025, 1, 1, 1)
 energy = 0.8
 blend_mode = 2
@@ -132,6 +132,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1753464219]
+visible = false
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 1
 anchors_preset = 10
@@ -206,6 +207,7 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="Control" type="Control" parent="VBoxContainer4/VBoxContainer2" unique_id=952041932]
+visible = false
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
@@ -220,7 +222,7 @@ Vertical = true
 metadata/_custom_type_script = "uid://bm68ow8pgjukx"
 
 [node name="Control2" type="Control" parent="VBoxContainer4/VBoxContainer2" unique_id=619771845]
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer4" unique_id=432327581]
@@ -248,6 +250,7 @@ metadata/_custom_type_script = "uid://bm68ow8pgjukx"
 layout_mode = 2
 
 [node name="Control" type="Control" parent="VBoxContainer4/VBoxContainer3" unique_id=1213333661]
+visible = false
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
@@ -262,7 +265,7 @@ Vertical = true
 metadata/_custom_type_script = "uid://bm68ow8pgjukx"
 
 [node name="Control2" type="Control" parent="VBoxContainer4/VBoxContainer3" unique_id=1298166318]
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 
 [node name="TargetSelect" type="PanelContainer" parent="." unique_id=1032550551 node_paths=PackedStringArray("ShipVizContainer")]
@@ -308,6 +311,7 @@ layout_mode = 2
 text = "Cancel"
 
 [node name="CardSelect" type="PanelContainer" parent="." unique_id=647099741 node_paths=PackedStringArray("Title", "CardContainer")]
+visible = false
 z_index = 2
 layout_mode = 1
 anchors_preset = 8

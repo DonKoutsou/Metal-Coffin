@@ -2,7 +2,8 @@ shader_type canvas_item;
 
 render_mode unshaded;
 
-uniform sampler2D NoiseTexture2: repeat_disable, filter_linear_mipmap;  // Add noise texture
+global uniform sampler2D TopographyVisualData: repeat_disable, filter_linear_mipmap;
+uniform sampler2D grad : filter_nearest_mipmap;
 
 uniform vec2 offset;
 uniform float col;
@@ -13,9 +14,11 @@ uniform int colors : hint_range(1, 32);
 void fragment()
 {
 	vec2 uv = (UV - vec2(0.5, 0.5) + offset) * z + vec2(0, 1.0);
+	
+	float height = 1.0 - texture(TopographyVisualData, uv).r;
 
 	// Sample the screen pixel
-	vec4 n = texture(NoiseTexture2, uv);
+	vec4 n = texture(grad, vec2(height, 0.0));
 
 	// Dither each channel (r, g, and b) to the number of color quantizations via dither value
 	vec4 quantized_col;

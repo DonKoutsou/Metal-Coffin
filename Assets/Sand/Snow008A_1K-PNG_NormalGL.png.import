@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://j0kg2p3bnoqn"
-path.s3tc="res://.godot/imported/Snow008A_1K-PNG_NormalGL.png-6627de019c696c79b4712b54b7bc6259.s3tc.ctex"
-path.etc2="res://.godot/imported/Snow008A_1K-PNG_NormalGL.png-6627de019c696c79b4712b54b7bc6259.etc2.ctex"
+path="res://.godot/imported/Snow008A_1K-PNG_NormalGL.png-6627de019c696c79b4712b54b7bc6259.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://Assets/Sand/Snow008A_1K-PNG_NormalGL.png"
-dest_files=["res://.godot/imported/Snow008A_1K-PNG_NormalGL.png-6627de019c696c79b4712b54b7bc6259.s3tc.ctex", "res://.godot/imported/Snow008A_1K-PNG_NormalGL.png-6627de019c696c79b4712b54b7bc6259.etc2.ctex"]
+dest_files=["res://.godot/imported/Snow008A_1K-PNG_NormalGL.png-6627de019c696c79b4712b54b7bc6259.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

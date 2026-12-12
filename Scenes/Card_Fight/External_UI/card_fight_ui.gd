@@ -2,7 +2,7 @@ extends Control
 
 class_name ExternalCardFightUI
 
-@export var PlayerCardPlecement : Control
+@export var PlayerCardPlecement : FanCardHandContainer
 
 @export var EventH : UIEventHandler
 @export var EnergyBar : SegmentedBar
@@ -174,6 +174,7 @@ func ReleaseCard() -> void:
 	#mouse_filter = Control.MOUSE_FILTER_IGNORE
 	InScreenCursor.Instance.ToggleMouse(true)
 	ToggleHandInput(true)
+	HeldCard.Dissable(false)
 	
 	if (HoveredShip):
 		HoveredShip.ShipViz.HighLight(false)
@@ -281,7 +282,13 @@ func ToggleHandInput(t : bool) -> void:
 		PlayerCardPlecement.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	PlayerCardPlacementInputBlocker.visible = !t
 
-func InsertCardToDiscard(C : Card, skipTransition : bool = false, manually : bool = true) -> void:
+func MergeCardsInHand() -> void:
+	PlayerCardPlecement.Merge(true)
+
+func RestoreHand() -> void:
+	PlayerCardPlecement.Merge(false)
+
+func InsertCardToDiscard(C : Card, skipTransition : bool = false, manually : bool = true, timeOverride : float = 0.55) -> void:
 	AllowEnd = false
 	C.Dissable(true)
 	C.rotation = 0
@@ -307,6 +314,7 @@ func InsertCardToDiscard(C : Card, skipTransition : bool = false, manually : boo
 	#Cont.scale.y = 0.8
 	C.get_parent().remove_child(C)
 	DiscardInsert.add_child(Cont)
+	DiscardInsert.move_child(Cont,0)
 	Cont.add_child(C)
 	C.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	
@@ -314,10 +322,10 @@ func InsertCardToDiscard(C : Card, skipTransition : bool = false, manually : boo
 	var tw = create_tween()
 	tw.set_ease(Tween.EASE_IN)
 	tw.set_trans(Tween.TRANS_QUAD)
-	tw.tween_property(Cont, "size", Vector2(DiscardInsert.size.x, 0), 0.55)
-	PlayCardInsertSound(CardSoundType.DISCARD)
+	tw.tween_property(Cont, "size", Vector2(DiscardInsert.size.x, 0), timeOverride)
+	PlayCardInsertSound(CardSoundType.DISCARD, false)
 	await tw.finished
-	PlayCardInsertSound(CardSoundType.BEEP)
+	PlayCardInsertSound(CardSoundType.BEEP, false)
 	
 	if (!FightScene.OnCardDiscarded(C, manually)):
 		PlayCardInsertSound(CardSoundType.BEEPNO)

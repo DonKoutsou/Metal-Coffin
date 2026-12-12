@@ -35,7 +35,6 @@ class_name Map
 @export_file("*.tres") var EnemyShipNameList : String
 #@export var MapGenerationDistanceCurve : Curve
 @export var MapShape : Texture2D
-@export var MapVisual : Texture2D
 @export var MapSize : int
 @export var VillageAmm : int
 @export var CapitalAmm : int = 3
@@ -431,7 +430,7 @@ func MoveTargetSelected(Target : MapShip) -> void:
 
 
 func GenerateMap(premadeSpots : Array[Resource] = []) -> void:
-	TopographyMap.SetData(MapShape, MapVisual)
+	TopographyMap.SetData(MapShape)
 	MinDistanceSQ = MinDistance * MinDistance
 	MaxDistanceSQ = MaxDistance * MaxDistance
 	#if (SpotList.size() == 0):
@@ -652,7 +651,7 @@ func _is_valid(point: Vector2, region_size: Vector2, cell_size: float, grid: Arr
 
 func IsOnLand(point : Vector2) -> bool:
 	var alt = TopographyMap.GetAltitudeAtGlobalPosition(point)
-	return alt > -500
+	return alt > 0
 
 func _grid_cell(point: Vector2,cell_size: float,region_size: Vector2,grid_size: Vector2) -> Vector2i:
 

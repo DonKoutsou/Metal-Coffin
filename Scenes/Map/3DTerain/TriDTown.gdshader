@@ -7,7 +7,8 @@ global uniform sampler2D PathMap: repeat_enable, filter_linear_mipmap;
 
 //MAPS
 group_uniforms Maps;
-uniform sampler2D heightMap : filter_linear_mipmap, repeat_enable;
+
+global uniform sampler2D TopographyVisualData: repeat_enable, filter_linear_mipmap;
 uniform float NoiseScale;
 uniform sampler2D Sand_BCR : filter_linear_mipmap, repeat_enable;
 uniform sampler2D norm : hint_normal,filter_linear_mipmap, repeat_enable;
@@ -79,7 +80,7 @@ void vertex() {
 	float groundMask = 1.0 - min(1, patternNoise.g);
 	float waterMask = patternNoise.b;
 	//height = textureLod(heightMap, wUv, p *2.0).r;
-	height = texture(heightMap, wUv).r;
+	height = clamp(texture(TopographyVisualData, wUv).r, 0.4, 1.0);
 	
 	vec2 uv1 = wUv * dispScale;
 	float disp = 1.0 - texture(ground_dip, uv1).r;

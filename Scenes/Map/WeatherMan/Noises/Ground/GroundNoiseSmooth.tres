@@ -1,9 +1,0 @@
-[gd_resource type="FastNoiseLite" format=3 uid="uid://leao7qviytif"]
-
-[resource]
-noise_type = 3
-frequency = 0.0061
-fractal_type = 0
-fractal_octaves = 1
-cellular_distance_function = 2
-cellular_return_type = 2

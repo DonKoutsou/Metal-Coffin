@@ -2,7 +2,7 @@
 
 [ext_resource type="Material" uid="uid://ylp0ab88vpy8" path="res://Shaders/Ground/GroundMap.tres" id="1_y6j18"]
 [ext_resource type="Script" uid="uid://cgli52vwau8wk" path="res://Scenes/Map/topography_map.gd" id="2_rs2j3"]
-[ext_resource type="Texture2D" uid="uid://bv6n2q8gcrwnh" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Data.png" id="3_rs2j3"]
+[ext_resource type="Texture2D" uid="uid://bee10esrew063" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Full_Visual_Data.png" id="3_rs2j3"]
 
 [node name="TopographyMap" type="ColorRect" unique_id=472618370]
 texture_filter = 1

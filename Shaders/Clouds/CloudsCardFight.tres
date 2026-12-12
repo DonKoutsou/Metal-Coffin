@@ -8,11 +8,11 @@
 shader = ExtResource("1_701nx")
 shader_parameter/noise_texture = ExtResource("2_634q1")
 shader_parameter/noise_texturenormal = ExtResource("3_yo4tc")
-shader_parameter/density = 2.000000095
+shader_parameter/density = 1.962000093195
 shader_parameter/Camera_Offset = Vector2(0, 0)
 shader_parameter/Offset = Vector2(0, 0)
 shader_parameter/WindDir = Vector2(0, 0)
-shader_parameter/NormalStr = -0.82
+shader_parameter/NormalStr = -1.43
 shader_parameter/Light = 0.92
 shader_parameter/Alpha = 1.0
 shader_parameter/shadow_strength = 0.370000017575

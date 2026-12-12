@@ -14,14 +14,22 @@ const SIZE : Vector2 = Vector2(9000,9000)
 static var DataTexture : Image
 static var Mat : ShaderMaterial
 
-static func SetData(data : Texture2D, visual : Texture2D) -> void:
+static func SetData(data : Texture2D) -> void:
+	RenderingServer.global_shader_parameter_set("TopographyVisualData", data)
 	DataTexture = data.get_image()
-	Mat.set_shader_parameter("NoiseTexture2", visual)
+	DataTexture.clear_mipmaps()
+	if (DataTexture.is_compressed()):
+		DataTexture.decompress()
+	DataTexture.resize(GROUND_TEXTURE_RESOLUTION, GROUND_TEXTURE_RESOLUTION, Image.INTERPOLATE_BILINEAR)
 
 #-----------------------------------------------------------------------------------------------------------------
 func _ready() -> void:
 	DataTexture = DataTextureFile.get_image()
-
+	DataTexture.clear_mipmaps()
+	if (DataTexture.is_compressed()):
+		DataTexture.decompress()
+	DataTexture.resize(GROUND_TEXTURE_RESOLUTION, GROUND_TEXTURE_RESOLUTION, Image.INTERPOLATE_BILINEAR)
+	
 	Mat = material
 
 #-----------------------------------------------------------------------------------------------------------------
@@ -90,9 +98,10 @@ static func GetAltitudeAtGlobalPosition(pos: Vector2) -> float:
 	var PixelCoords = Vector2i(pixelX, pixelY)
 	
 	#grab value from texture
-	var Alt = DataTexture.get_pixelv(PixelCoords).r
+	var Alt = clamp(DataTexture.get_pixelv(PixelCoords).r, 0.3, 1.0)
 	#Bring to -1/1 range
 	var RangedAlt = (Alt - 0.5) * 2.0
+	RangedAlt = Helper.mapf(RangedAlt, -0.4, 1, 0, 1)
 	
 	return RangedAlt * STAT_CONST.MAX_ALT
 

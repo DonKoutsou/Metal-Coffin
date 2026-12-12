@@ -29,7 +29,7 @@ uniform sampler2D GroundNormal5Texture: hint_normal, filter_linear_mipmap, repea
 uniform sampler2D GroundTexture5: repeat_enable, filter_linear_mipmap;
 uniform vec2 Scale5;
 
-uniform sampler2D heightMap : filter_linear_mipmap, repeat_disable;
+global uniform sampler2D TopographyVisualData: repeat_disable, filter_linear_mipmap;
 uniform float NoiseScale;
 uniform sampler2D gr : filter_linear_mipmap, repeat_enable;
 uniform sampler2D NoiseTexture: repeat_disable, filter_linear_mipmap;  // Add noise texture
@@ -49,6 +49,7 @@ global uniform sampler2D PathMap: repeat_disable, filter_linear_mipmap;
 //Varying
 varying vec2 wUv;
 varying float height ;
+varying float orig_height ;
 uniform vec2 of;
 
 
@@ -75,8 +76,9 @@ void vertex() {
 	vec3 patternNoise = texture(NoiseTexture, wUv).rgb; // Sample red channel for noise; adjust scale as needed
 	float groundMask = 1.0 - min(1, patternNoise.g);
 	float waterMask = patternNoise.b;
-	//height = textureLod(heightMap, wUv, p *2.0).r;
-	height = texture(heightMap, wUv).r;
+	
+	orig_height = texture(TopographyVisualData, wUv).r;
+	height = clamp(orig_height, 0.4, 1.0);
 	
 	vec2 uv1 = wUv * dispScale;
 	float disp = 1.0 - texture(ground_dip, uv1).r;
@@ -196,7 +198,7 @@ void fragment() {
     vec3 water_color2 = mix(vec3(1.0), albedo, 1.0 - texture(water_texture1, scrolledUV2).r);
     vec3 blended_water_color = mix(water_color1, water_color2, blend_factor);
 	
-	blended_water_color = mix(blended_water_color, texture(topoAlb, uvnoise, l * maskLOD).rgb, 0.6);
+	blended_water_color = mix(blended_water_color, texture(topoAlb, vec2(1.0 - orig_height, 0.0), l * maskLOD).rgb, 0.6);
 	
     ALBEDO = mix(blended_water_color.rgb, ALBEDO, 1.0 - patternNoise.b);
 }

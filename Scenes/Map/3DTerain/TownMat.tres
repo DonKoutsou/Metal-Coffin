@@ -2,13 +2,11 @@
 
 [ext_resource type="Shader" uid="uid://6p3ltlqga14h" path="res://Scenes/Map/3DTerain/TriDTown.gdshader" id="1_wam34"]
 [ext_resource type="Texture2D" uid="uid://bih6x8swa3dhe" path="res://Scenes/Map/WeatherMan/Noises/Ground/TEX_GroundVisualNoiseMask.png" id="2_5ns6u"]
-[ext_resource type="Texture2D" uid="uid://88h3cailwhnn" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual_Data.png" id="2_wam34"]
 [ext_resource type="Texture2D" uid="uid://cgv0gmhv2v36u" path="res://Assets/Sand/Rock062_1K-PNG_AmbientOcclusion.png" id="3_we7pe"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_wam34")
-shader_parameter/heightMap = ExtResource("2_wam34")
 shader_parameter/NoiseScale = 0.125
 shader_parameter/TXScale = 20.0
 shader_parameter/TerainScale = 25.0

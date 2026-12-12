@@ -12,7 +12,6 @@ metadata/_custom_type_script = "uid://ddob0fen8r2j2"
 script = ExtResource("5_6ufsw")
 txFile = "uid://rwsuhwjsb2ti"
 CardName = "Shield Surge"
-AllowDuplicates = true
 OnUseModules = Array[ExtResource("2_skuv8")]([SubResource("Resource_w7l7e")])
 Type = 1
 UseConditions = Array[int]([2])

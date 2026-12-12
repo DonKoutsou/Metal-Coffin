@@ -160,6 +160,12 @@ func DoAnimation(AnimationCard : CardStats, Data : Array[AnimationData],Performe
 						call_deferred("SpawnDefVisual", Ship, card, BuffText, DebuffVisualFile, col)
 						Called = true
 				
+				else : if (Mod is BlockCardTypeModule):
+					var BuffText = "{0} Cards\nBlocked".format([CardStats.CardType.keys()[Mod.type]])
+					for Ship in TargetShips:
+						call_deferred("SpawnDefVisual", Ship, card, BuffText, FlameVisualFile, Color(1.0, 0.356, 0.16, 1.0))
+						Called = true
+				
 				else : if (Mod is TauntEnemyToSelfModule):
 					var BuffText = "Taunted"
 					for Ship in TargetShips:
@@ -233,19 +239,20 @@ func TweenEnded(Target : Node, DeffenceCard : Card, FloaterText : String) -> voi
 		var d = DamageFloater.instantiate()
 		d.modulate = Color(1,0,0,1)
 		d.text = FloaterText
-		d.connect("Ended", AnimEnded)
+		d.connect("Ended", queue_free)
 		add_child(d)
 		d.global_position = (Target.global_position) - d.size / 2.
 
 		if (DamageReductionCard != null):
 			DamageReductionCard.KillCard(0.5, false)
 			DeffenceCardDestroyed.emit()
+		AnimEnded()
 	else :
 		var d = DamageFloater.instantiate()
 		d.text = "Blocked"
 		d.modulate = Color(1,1,1,1)
 		
-		d.connect("Ended", AnimEnded)
+		d.connect("Ended", queue_free)
 		add_child(d)
 		d.global_position = (DeffenceCard.global_position + (DeffenceCard.size / 2)) - d.size / 2
 		DeffenceCard.KillCard(0.5, false)
@@ -255,6 +262,7 @@ func TweenEnded(Target : Node, DeffenceCard : Card, FloaterText : String) -> voi
 		add_child(ShieldEff)
 		ShieldEff.global_position = (DeffenceCard.global_position + (DeffenceCard.size / 2))
 		ShieldEff.burst()
+		AnimEnded()
 
 #-----------------------------------------------------------------------------------
 func BuffTweenEnded(target : Node, FloaterText : String, col : Color) -> void:
@@ -264,7 +272,8 @@ func BuffTweenEnded(target : Node, FloaterText : String, col : Color) -> void:
 	DFloater.modulate = col
 	add_child(DFloater)
 	DFloater.global_position = (target.global_position) - DFloater.size / 2
-	DFloater.Ended.connect(AnimEnded)
+	AnimEnded()
+	DFloater.Ended.connect(queue_free)
 
 #-----------------------------------------------------------------------------------
 func DoSelection(C : CardStats, Performer : BattleShipStats, User : Control) -> void:
@@ -343,6 +352,6 @@ func AnimEnded() -> void:
 	Finished = true
 	Fin = true
 	AnimationFinished.emit()
-	queue_free()
+	#queue_free()
 	#print("Animation Finised Emitted")
 	

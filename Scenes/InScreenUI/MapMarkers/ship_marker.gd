@@ -380,7 +380,7 @@ func Update3D(IsControlled : bool, delta : float) -> void:
 	if (AltitudeChangeCooldown == 0 and LandingNotif != null):
 		LandingNotif.queue_free()
 	
-	var triD = Vector3(CurrentShip.global_position.x, 0, CurrentShip.global_position.y) / 4.5 + Vector3(0, ((CurrentShip.Altitude) / 8000.0)  * 100.0, 0)
+	var triD = Vector3(CurrentShip.global_position.x, 0, CurrentShip.global_position.y) / 4.5 + Vector3(0, ((CurrentShip.Altitude / 8000.0) - 0.4)  * DTerain.instance.terainHeight, 0)
 	if (CurrentShip is MapShip):
 		if (!CurrentShip.Friendly()):
 			if (CurrentShip.Docked or DTerain.Get3DCam().is_position_behind(triD)):
@@ -445,7 +445,7 @@ func Update3D(IsControlled : bool, delta : float) -> void:
 					RemoveSelf.emit()
 				else:
 					UpdateTime(timepast)
-					var lastSeenTriD = Vector3(CurrentShip.LastSeenPos.x, 0, CurrentShip.LastSeenPos.z) / 4.5 + Vector3(0, ((CurrentShip.LastSeenPos.y) / 8000.0)  * 100.0, 0)
+					var lastSeenTriD = Vector3(CurrentShip.LastSeenPos.x, 0, CurrentShip.LastSeenPos.z) / 4.5 + Vector3(0, ((CurrentShip.LastSeenPos.y) / 8000.0)  * DTerain.instance.terainHeight, 0)
 					global_position = DTerain.Get3DCam().unproject_position(lastSeenTriD)
 		else:
 			var isControlled = ShipContoller.GetInstance().ControlledShip == CurrentShip

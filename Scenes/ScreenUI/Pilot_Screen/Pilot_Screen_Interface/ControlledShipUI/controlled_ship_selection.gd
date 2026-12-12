@@ -28,7 +28,9 @@ func _updateUI() -> void:
 		return
 	
 	var currentMaxFuel = currentShip.Cpt.GetStatFinalValue(STAT_CONST.STATS.FUEL_TANK) - currentShip.Cpt.GetStatShipPartDamage(STAT_CONST.STATS.FUEL_TANK)
-	var percentFuel = currentShip.Cpt.GetStatCurrentValue(STAT_CONST.STATS.FUEL_TANK) / currentMaxFuel * 100
+	var percentFuel : float = 0
+	if (currentMaxFuel > 0):
+		percentFuel = currentShip.Cpt.GetStatCurrentValue(STAT_CONST.STATS.FUEL_TANK) / currentMaxFuel * 100
 	var currentMaxHull = currentShip.Cpt.GetStatFinalValue(STAT_CONST.STATS.HULL) - currentShip.Cpt.GetStatShipPartDamage(STAT_CONST.STATS.HULL)
 	var percentHull = currentShip.Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL) / currentMaxHull * 100
 

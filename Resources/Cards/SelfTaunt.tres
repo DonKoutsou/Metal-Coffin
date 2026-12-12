@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="CardStats" format=3 uid="uid://bonpqrpgsi0xw"]
 
 [ext_resource type="Script" uid="uid://bw3dl4f88d2ri" path="res://MetalEngineBase/Cardfight/Card/Card_Modules/CardModule.gd" id="1_8yr6b"]
-[ext_resource type="Script" uid="uid://c4p5ur132vdkj" path="res://MetalEngineBase/Cardfight/DamageInfo.gd" id="2_bm02o"]
 [ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="2_d64dd"]
 [ext_resource type="Script" uid="uid://db6oeje1lqri" path="res://MetalEngineBase/Cardfight/Card/Card_Modules/TauntEnemyToSelfCardModule.gd" id="3_r25wt"]
 [ext_resource type="Script" uid="uid://cp4u0xqx1hi1a" path="res://MetalEngineBase/Cardfight/Card/Card_Modules/DeBuffSelfCardModule.gd" id="4_umwpc"]
@@ -21,7 +20,7 @@ metadata/_custom_type_script = "uid://cp4u0xqx1hi1a"
 [resource]
 script = ExtResource("2_d64dd")
 txFile = "uid://d3mqr34v3ispw"
-CardName = "Taunt"
+CardName = "Target Override"
 Energy = 1
 OnUseModules = Array[ExtResource("1_8yr6b")]([SubResource("Resource_8yr6b"), SubResource("Resource_d64dd")])
 Type = 2

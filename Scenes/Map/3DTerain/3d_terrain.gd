@@ -104,7 +104,7 @@ func get_mouse_world_position() -> Vector3:
 	while distance < max_distance:
 		var pos = origin + direction * distance
 
-		var height = ((TopographyMap.GetAltitudeAtGlobalPosition(Vector2(pos.x, pos.z)) + 500) / STAT_CONST.MAX_ALT) * terainHeight
+		var height = (((TopographyMap.GetAltitudeAtGlobalPosition(Vector2(pos.x, pos.z)) - 0.4) + 500) / STAT_CONST.MAX_ALT) * terainHeight
 
 		if pos.y <= height:
 			return Vector3(pos.x, height, pos.z)
@@ -252,9 +252,9 @@ func UpdateZoom(z : float) -> void:
 func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 	#print(pos)
 	#$SubViewport/CamPivor.rotation.y = -(rot - (PI/2.0)) + PI
-	var norm = (H + 500) / 8000.0
+	var norm = (H / 8000.0 )- 0.4
 	#camRotationPivot.rotation.y = -(rot - (PI/2.0)) + PI
-	camPivot.position.y = norm * 100.0
+	camPivot.position.y = norm * terainHeight
 	camPivot.position.z = (pos.y) / 4.5
 	camPivot.position.x = (pos.x) / 4.5
 	#var p =(pos / 9000)
@@ -304,7 +304,7 @@ func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 	for g in townPosition:
 		if (g.distance_squared_to(pos) < 25000000 and !spawnedTowns.has(g)):
 			var newTown : TriDTown = townScene.instantiate()
-			newTown.position = Vector3(g.x, 0, g.y) / 4.5 + Vector3(0, (TopographyMap.GetAltitudeAtGlobalPosition(g) / 8000.0)  * terainHeight, 0)
+			newTown.position = Vector3(g.x, 0, g.y) / 4.5 + Vector3(0, ((TopographyMap.GetAltitudeAtGlobalPosition(g) - 0.4) / 8000.0)  * terainHeight, 0)
 			add_child(newTown)
 			
 			spawnedTowns[g] = newTown

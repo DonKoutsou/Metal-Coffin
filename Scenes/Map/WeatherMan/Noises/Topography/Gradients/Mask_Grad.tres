@@ -2,5 +2,5 @@
 
 [resource]
 interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.19955654, 0.5496009, 0.705)
+offsets = PackedFloat32Array(0, 0.19955654, 0.59063447, 0.705)
 colors = PackedColorArray(1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1)

@@ -1,11 +1,14 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://ylp0ab88vpy8"]
 
 [ext_resource type="Shader" uid="uid://dri1tg43herg" path="res://Scenes/Map/MapBG.gdshader" id="1_66mk7"]
-[ext_resource type="Texture2D" uid="uid://lrmhiq146558" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual.png" id="2_s0sa5"]
+[ext_resource type="Gradient" uid="uid://bv1iymd8vyj6y" path="res://Scenes/Map/WeatherMan/Noises/Topography/Gradients/Topology_Grad.tres" id="3_l2w2l"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6fxrg"]
+gradient = ExtResource("3_l2w2l")
 
 [resource]
 shader = ExtResource("1_66mk7")
-shader_parameter/NoiseTexture2 = ExtResource("2_s0sa5")
+shader_parameter/grad = SubResource("GradientTexture1D_6fxrg")
 shader_parameter/offset = Vector2(0, 0)
 shader_parameter/col = 0.15
 shader_parameter/z = 0.25

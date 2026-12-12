@@ -317,6 +317,7 @@ func SetStats(S : BattleShipStats, Friendly : bool, ) -> void:
 			var pivot = TailBone2D.new()
 			pivot.influence = infl
 			lastParent.add_child(pivot)
+			lastParent.move_child(pivot, 0)
 			var partIcon = Sprite2D.new()
 			partIcon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 			partIcon.texture = S.cardFightIcons[icon]
@@ -411,6 +412,10 @@ func ActionPicked(C : CardStats, Targets : Array[BattleShipStats] = []) -> void:
 	TexNode.mouse_exited.connect(OnActionUnhovered.bind())
 	ActionParent.add_child(TexNode)
 
+var passiveTextures : Array[TextureRect] = []
+var tauntTexture : TextureRect
+var blockTexture : TextureRect
+
 func PassiveAdded(C : CardStats) -> void:
 	var TexNode = TextureRect.new()
 	TexNode.texture = ResourceLoader.load(C.txFile)
@@ -422,10 +427,49 @@ func PassiveAdded(C : CardStats) -> void:
 	TexNode.mouse_entered.connect(OnActionHovered.bind(C))
 	TexNode.mouse_exited.connect(OnActionUnhovered.bind())
 	TexNode.modulate = Color("f58800ff")
+	passiveTextures.append(TexNode)
 	PassiveParent.add_child(TexNode)
 
+func TauntAdded(C : CardStats) -> void:
+	if (tauntTexture):
+		tauntTexture.queue_free()
+	tauntTexture = TextureRect.new()
+	tauntTexture.texture = ResourceLoader.load(C.txFile)
+	tauntTexture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tauntTexture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	
+	tauntTexture.custom_minimum_size = Vector2(38,22)
+	tauntTexture.mouse_filter = Control.MOUSE_FILTER_PASS
+	tauntTexture.mouse_entered.connect(OnActionHovered.bind(C))
+	tauntTexture.mouse_exited.connect(OnActionUnhovered.bind())
+	tauntTexture.modulate = Color("ff3c22")
+	PassiveParent.add_child(tauntTexture)
+
+func ClearTaunt() -> void:
+	tauntTexture.queue_free()
+	tauntTexture = null
+
+func BlockAdded(C : CardStats) -> void:
+	if (blockTexture):
+		blockTexture.queue_free()
+	blockTexture = TextureRect.new()
+	blockTexture.texture = ResourceLoader.load(C.txFile)
+	blockTexture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	blockTexture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	
+	blockTexture.custom_minimum_size = Vector2(38,22)
+	blockTexture.mouse_filter = Control.MOUSE_FILTER_PASS
+	blockTexture.mouse_entered.connect(OnActionHovered.bind(C))
+	blockTexture.mouse_exited.connect(OnActionUnhovered.bind())
+	blockTexture.modulate = Color("ff3c22")
+	PassiveParent.add_child(blockTexture)
+
+func ClearBlock() -> void:
+	blockTexture.queue_free()
+	blockTexture = null
+
 func ClearPassives() -> void:
-	for g in PassiveParent.get_children():
+	for g in passiveTextures:
 		g.queue_free()
 
 func OnActionHovered(C : CardStats, Targets : Array[BattleShipStats] = []) -> void:

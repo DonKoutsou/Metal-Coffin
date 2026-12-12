@@ -1,128 +1,227 @@
 [gd_resource type="Resource" script_class="Captain" format=3 uid="uid://cnqhhk0a4yp6e"]
 
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="2_lo6bp"]
-[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="2_uknc0"]
-[ext_resource type="Script" uid="uid://cu0lfdj4ci6bo" path="res://MetalEngineBase/Inventory/Stats/ShipStat.gd" id="2_wx6fp"]
-[ext_resource type="Script" uid="uid://bwut58f7k5pk1" path="res://MetalEngineBase/Inventory/Scripts/Item.gd" id="3_4yl3g"]
-[ext_resource type="Script" uid="uid://dqled6iv7xaxp" path="res://MetalEngineBase/Inventory/Stats/Captain.gd" id="3_knux0"]
-[ext_resource type="Resource" uid="uid://css6e78uhfsfa" path="res://Resources/Items/ShipParts/MG/ShortMachinegun100mm.tres" id="10_0xigk"]
-[ext_resource type="Resource" uid="uid://cnrek2mbia331" path="res://Resources/Items/Ammo/ProxyFuseAmmoMagazine100mm.tres" id="10_l1t0x"]
-[ext_resource type="Resource" uid="uid://c8wthdbwacfhe" path="res://Resources/Items/ShipParts/Engines/EfficientSlowEngine/Engine2.tres" id="10_th4ne"]
-[ext_resource type="Resource" uid="uid://cwoay1furrmi7" path="res://Resources/Items/ShipParts/FuelTank/LightFuelTank/SPT-100.tres" id="10_uiwrn"]
+[ext_resource type="Script" uid="uid://cu0lfdj4ci6bo" path="res://MetalEngineBase/Inventory/Stats/ShipStat.gd" id="1"]
+[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="2"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="3"]
+[ext_resource type="Script" uid="uid://dqled6iv7xaxp" path="res://MetalEngineBase/Inventory/Stats/Captain.gd" id="4"]
+[ext_resource type="Script" uid="uid://bwut58f7k5pk1" path="res://MetalEngineBase/Inventory/Scripts/Item.gd" id="5"]
+[ext_resource type="Resource" uid="uid://c8wthdbwacfhe" path="res://Resources/Items/ShipParts/Engines/EfficientSlowEngine/Engine2.tres" id="6"]
+[ext_resource type="Resource" uid="uid://cwoay1furrmi7" path="res://Resources/Items/ShipParts/FuelTank/LightFuelTank/SPT-100.tres" id="7"]
+[ext_resource type="Resource" uid="uid://css6e78uhfsfa" path="res://Resources/Items/ShipParts/MG/ShortMachinegun100mm.tres" id="8"]
+[ext_resource type="Resource" uid="uid://cnrek2mbia331" path="res://Resources/Items/Ammo/ProxyFuseAmmoMagazine100mm.tres" id="9"]
 
 [sub_resource type="Resource" id="Resource_8ea6t"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 2
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_u83uq"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 6
 StatBase = 90.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_bwrmv"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 5
 StatBase = 8.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_ltk5n"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 3
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_qggik"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 4
 StatBase = 200.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_dgqvy"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 1
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_5stch"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
+StatName = 0
+StatBase = 20.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_s68ix"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 7
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_th4ne"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 9
 StatBase = 20.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 metadata/_custom_type_script = "uid://cu0lfdj4ci6bo"
 
 [sub_resource type="Resource" id="Resource_l1t0x"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 10
 StatBase = 1.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 metadata/_custom_type_script = "uid://cu0lfdj4ci6bo"
 
 [sub_resource type="Resource" id="Resource_uiwrn"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 11
 StatBase = 1.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 metadata/_custom_type_script = "uid://cu0lfdj4ci6bo"
 
 [sub_resource type="Resource" id="Resource_jyevb"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 12
 StatBase = 1.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 metadata/_custom_type_script = "uid://cu0lfdj4ci6bo"
 
 [sub_resource type="Resource" id="Resource_lhxpm"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 13
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 metadata/_custom_type_script = "uid://cu0lfdj4ci6bo"
 
 [sub_resource type="Resource" id="Resource_xpidn"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 14
 StatBase = 2.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 metadata/_custom_type_script = "uid://cu0lfdj4ci6bo"
 
 [sub_resource type="Resource" id="Resource_ddhgu"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 8
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_lm82u"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 15
 StatBase = 120.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_dm1by"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 16
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_4mk7e"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 17
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_f7h2b"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 22
 StatBase = 120.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 metadata/_custom_type_script = "uid://cu0lfdj4ci6bo"
 
 [sub_resource type="Resource" id="Resource_orxwj"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 18
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_wxver"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 19
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_akw8l"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 20
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [sub_resource type="Resource" id="Resource_obun7"]
-script = ExtResource("2_wx6fp")
+script = ExtResource("1")
 StatName = 21
+StatBase = 0.0
+StatShipPartBuff = Array[ExtResource("2")]([])
+StatShipPartPenalty = 0.0
+CurrentValue = 0.0
 
 [resource]
-script = ExtResource("3_knux0")
+script = ExtResource("4")
 CaptainName = "Corkan"
 CaptainPortrait = "uid://c5rf570oonbbc"
 hullData = "uid://4o51ulpr27l"
-CaptainStats = Array[ExtResource("2_wx6fp")]([SubResource("Resource_8ea6t"), SubResource("Resource_u83uq"), SubResource("Resource_bwrmv"), SubResource("Resource_ltk5n"), SubResource("Resource_qggik"), SubResource("Resource_dgqvy"), SubResource("Resource_5stch"), SubResource("Resource_s68ix"), SubResource("Resource_th4ne"), SubResource("Resource_l1t0x"), SubResource("Resource_uiwrn"), SubResource("Resource_jyevb"), SubResource("Resource_lhxpm"), SubResource("Resource_xpidn"), SubResource("Resource_ddhgu"), SubResource("Resource_lm82u"), SubResource("Resource_dm1by"), SubResource("Resource_4mk7e"), SubResource("Resource_f7h2b"), SubResource("Resource_orxwj"), SubResource("Resource_wxver"), SubResource("Resource_akw8l"), SubResource("Resource_obun7")])
-StartingItems = Array[ExtResource("3_4yl3g")]([ExtResource("10_th4ne"), ExtResource("10_uiwrn"), ExtResource("10_0xigk"), ExtResource("10_0xigk"), ExtResource("10_l1t0x"), ExtResource("10_l1t0x"), ExtResource("10_l1t0x"), ExtResource("10_l1t0x")])
+col = 0
+CaptainStats = Array[ExtResource("1")]([SubResource("Resource_8ea6t"), SubResource("Resource_u83uq"), SubResource("Resource_bwrmv"), SubResource("Resource_ltk5n"), SubResource("Resource_qggik"), SubResource("Resource_dgqvy"), SubResource("Resource_5stch"), SubResource("Resource_s68ix"), SubResource("Resource_th4ne"), SubResource("Resource_l1t0x"), SubResource("Resource_uiwrn"), SubResource("Resource_jyevb"), SubResource("Resource_lhxpm"), SubResource("Resource_xpidn"), SubResource("Resource_ddhgu"), SubResource("Resource_lm82u"), SubResource("Resource_dm1by"), SubResource("Resource_4mk7e"), SubResource("Resource_f7h2b"), SubResource("Resource_orxwj"), SubResource("Resource_wxver"), SubResource("Resource_akw8l"), SubResource("Resource_obun7")])
+ShipCallsign = "P"
+StartingItems = Array[ExtResource("5")]([ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("8"), ExtResource("9"), ExtResource("9"), ExtResource("9"), ExtResource("9")])
+CurrentPort = ""
 CheckForErrors = true
+ProvidingFunds = 0
+ProvidingCaptains = Array[ExtResource("4")]([])
+Cards = Dictionary[ExtResource("3"), int]({})
+Repair_Parts = 0.0
+TempName = ""
+disp = Dictionary[int, float]({
+0: 0.0,
+1: 0.0,
+2: 0.0,
+3: 0.0,
+4: 0.0,
+5: 0.0
+})

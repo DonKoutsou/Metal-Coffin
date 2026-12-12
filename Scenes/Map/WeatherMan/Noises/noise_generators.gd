@@ -2,7 +2,6 @@
 extends TextureRect
 
 @export var NoiseText : NoiseTexture2D
-@export var NoiseTextSmooth : NoiseTexture2D
 @export var HFNoiseText : NoiseTexture2D
 @export var NoiseSize : int = 1024
 @export var SeaMask : Texture2D
@@ -17,10 +16,8 @@ extends TextureRect
 @export var TopoDataNoiseSize : int = 256
 @export var TopoVisualDataNoiseSize : int = 256
 @export var DataGrad : Gradient
-
+@export var FullRangeDataGrad : Gradient
 @export_group("Topography")
-
-
 
 @export_tool_button("Generate Topology Texture") var TopologyRegenAction = GenerateTopologyTexture
 @export_group("Weather")
@@ -60,20 +57,30 @@ func GenerateTopologyTexture() -> void:
 	var maskSaveLoc : String = "res://Scenes/Map/WeatherMan/Noises/Ground/TEX_GroundVisualNoiseMask.png"
 	maskth.start(GenerateTopologyTextureTH.bind(maskth, MaskGrad, Vector2(MaskSize, MaskSize), maskSaveLoc))
 	
-	var visualTH = Thread.new()
-	threads.append(visualTH)
-	var visualSaveLoc = "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual.png"
-	visualTH.start(GenerateTopologyTextureTH.bind(visualTH, ColorGrad, Vector2(TopoVisualNoiseSize, TopoVisualNoiseSize), visualSaveLoc, Image.FORMAT_RGBA8, true))
-	
-	var dataTH = Thread.new()
-	threads.append(dataTH)
-	var dataSaveLoc = "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual_Data.png"
-	dataTH.start(GenerateTopologyTextureTH.bind(dataTH, DataGrad, Vector2(TopoVisualDataNoiseSize, TopoVisualDataNoiseSize), dataSaveLoc))
-	
-	var data2TH = Thread.new()
-	threads.append(data2TH)
-	var data2SaveLoc = "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Data.png"
-	data2TH.start(GenerateTopologyTextureTH.bind(data2TH, DataGrad, Vector2(TopoDataNoiseSize, TopoDataNoiseSize), data2SaveLoc))
+	#var visualTH = Thread.new()
+	#threads.append(visualTH)
+	#var visualSaveLoc = "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual.png"
+	#visualTH.start(GenerateTopologyTextureTH.bind(visualTH, ColorGrad, Vector2(TopoVisualNoiseSize, TopoVisualNoiseSize), visualSaveLoc, Image.FORMAT_RGBA8, true))
+	#
+	#var dataTH = Thread.new()
+	#threads.append(dataTH)
+	#var dataSaveLoc = "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Visual_Data.png"
+	#dataTH.start(GenerateTopologyTextureTH.bind(dataTH, DataGrad, Vector2(TopoVisualDataNoiseSize, TopoVisualDataNoiseSize), dataSaveLoc, Image.FORMAT_RF))
+	#
+	#var data2TH = Thread.new()
+	#threads.append(data2TH)
+	#var data2SaveLoc = "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Data.png"
+	#data2TH.start(GenerateTopologyTextureTH.bind(data2TH, DataGrad, Vector2(TopoDataNoiseSize, TopoDataNoiseSize), data2SaveLoc, Image.FORMAT_RF))
+	#
+	#var fullRangeDataTh = Thread.new()
+	#threads.append(fullRangeDataTh)
+	#var fullRangeSaveLoc = "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Full_Data.png"
+	#fullRangeDataTh.start(GenerateTopologyTextureTH.bind(fullRangeDataTh, FullRangeDataGrad, Vector2(TopoDataNoiseSize, TopoDataNoiseSize), fullRangeSaveLoc, Image.FORMAT_RF))
+	#
+	var fullRangeData2Th = Thread.new()
+	threads.append(fullRangeData2Th)
+	var fullRange2SaveLoc = "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Full_Visual_Data.png"
+	fullRangeData2Th.start(GenerateTopologyTextureTH.bind(fullRangeData2Th, FullRangeDataGrad, Vector2(TopoVisualDataNoiseSize, TopoVisualDataNoiseSize), fullRange2SaveLoc, Image.FORMAT_RF, true))
 	
 func GenerateTopologyTextureTH(th : Thread, gradient : Gradient,  s : Vector2, saveLoc : String, format : Image.Format = Image.FORMAT_RGBA8, drawProgress : bool = false) -> void:
 	var im = ImageGradient(gradient, s, drawProgress)

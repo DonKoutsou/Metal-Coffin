@@ -777,7 +777,7 @@ func OnCardSelected(C : Card, target : BattleShipStats = null) -> bool:
 	var Ship = GetCurrentShip()
 	
 	if (!C.CStats.CanBePlayedBy(Ship)):
-		PopUpManager.GetInstance().DoFadeNotif("Ship is blocked from using {0} cards".format([CardStats.CardType.values()[C.CStats.Type]]))
+		PopUpManager.GetInstance().DoFadeNotif("Ship is blocked from using\n{0} cards".format([CardStats.CardType.keys()[C.CStats.Type]]))
 		return false
 	
 	var Cost = C.GetCost()
@@ -1009,14 +1009,23 @@ func PlayerActionSelectionEnded() -> void:
 	ship.SetEnergy(0)
 	ship.SetReserves(ship.EnergyReserves + en)
 	
-	for g : Card in ExternalUI.GetPlayerCardPlecement().get_children():
-		await ExternalUI.InsertCardToDiscard(g, true, false)
-		if (is_instance_valid(g.CStats.OnLeftOnHandModule)):
-			await HandleOnLeftOnHandModules(ship, g.CStats)
-		#ship.deck.DiscardCard(g.CStats)
+	var cardsToDiscard = ExternalUI.GetPlayerCardPlecement().get_children()
+	if (cardsToDiscard.size() > 0):
+		ExternalUI.MergeCardsInHand()
+		await Helper.wait(0.25)
+
+		for g in range(cardsToDiscard.size() - 1, -1, -1):
+			var card : Card = cardsToDiscard[g]
+			ExternalUI.InsertCardToDiscard(card, false, false, 0.55)
+			#await Helper.wait(0.1)
+			if (is_instance_valid(card.CStats.OnLeftOnHandModule)):
+				await HandleOnLeftOnHandModules(ship, card.CStats)
+			#ship.deck.DiscardCard(g.CStats)
+		await Helper.wait(1.0)
+		ExternalUI.RestoreHand()
 		
 	ExternalUI.ToggleHandInput(true)
-		
+	
 	ship.deck.Hand.clear()
 	#GetShipViz(ShipTurns[CurrentTurn]).Dissable()
 	PlayerActionPickingEnded.emit()
@@ -1804,17 +1813,23 @@ func DoCardAnim(Action : CardStats, Data : Array[AnimationData], Performer : Bat
 	#anim.DeffenceCardDestroyed.connect(BurnSound)
 	anim.DoAnimation(Action, Data, Performer, FriendShip)
 	
+	var allCallables : Array[Callable] = []
 	if (!Action.Burned):
 		for g in Data:
-			for C in g.Callables:
-				await anim.Connected
-				C.call()
+			allCallables.append_array(g.Callables)
+	
+	anim.Connected.connect(DoNextCall.bind(allCallables))
 	
 	await anim.AnimationFinished
 	#finished anim")
-	anim.visible = false
-	anim.queue_free()
-	
+	#anim.visible = false
+	#anim.queue_free()
+
+func DoNextCall(calls : Array[Callable]) -> void:
+	var c = calls.pop_front()
+	if (c):
+		c.call()
+
 ##----------------------------------------------------------------------##
 func DoCardSelectAnimation(Action : CardStats, Performer : BattleShipStats, User : Control) -> void:
 	var ActionAnim : PackedScene = ResourceLoader.load(ActionAnimFile)

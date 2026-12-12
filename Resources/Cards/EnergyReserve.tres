@@ -14,6 +14,5 @@ script = ExtResource("4_udpuf")
 txFile = "uid://cngvmnworwmqg"
 CardName = "Energy Reserve"
 Energy = 3
-AllowDuplicates = true
 OnUseModules = Array[ExtResource("2_o4ebt")]([SubResource("Resource_vivg1")])
 Type = 2
