@@ -64,7 +64,7 @@ func OnShipSelected(ShipIndex : int) -> void:
 
 func _on_buy_pressed() -> void:
 	if (PlWaller.Funds > CurrentShip.GetValue()):
-		var s = PopUpManager.GetInstance().DoConfirm("Buy ship for {0} drahma?".format([CurrentShip.GetValue()]), "Yes", null)
+		var s = PopUpManager.GetInstance().DoConfirm("Buy ship for {0} drahma?".format([CurrentShip.GetValue()]), "Yes", "No", null)
 		s.Sign.connect(OnBuyConfirmed)
 	else:
 		PopUpManager.GetInstance().DoFadeNotif("Not enough funds")

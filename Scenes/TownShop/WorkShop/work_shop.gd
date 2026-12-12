@@ -407,7 +407,7 @@ func _on_sell_pressed() -> void:
 	#if (CurrentShip is PlayerShip):
 		#PopUpManager.GetInstance().DoFadeNotif("Flagship can't be sold")
 		#return
-	var s = PopUpManager.GetInstance().DoConfirm("Sell ship for {0} drahma?".format([CurrentShip.Cpt.GetValue()]), "Yes", null)
+	var s = PopUpManager.GetInstance().DoConfirm("Sell ship for {0} drahma?".format([CurrentShip.Cpt.GetValue()]), "Yes", "No", null)
 	s.Sign.connect(SellConfirmed)
 
 func SellConfirmed(t : bool) -> void:

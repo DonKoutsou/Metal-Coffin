@@ -458,6 +458,8 @@ enum CardSoundType{
 }
 
 func _on_pause_pressed() -> void:
+	if (FightScene.SurenderResponse):
+		return
 	EventH.OnPausePressed()
 	PlayerCardPlecement.visible = !get_tree().paused
 

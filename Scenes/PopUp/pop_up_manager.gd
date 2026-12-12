@@ -19,9 +19,9 @@ func _physics_process(_delta: float) -> void:
 		return
 	DoNext()
 	
-func DoConfirm(Text : String, ConfirmText : String, Parent : Node) -> SignalObject:
+func DoConfirm(Text : String, ConfirmText : String, DeclineText : String, Parent : Node = null) -> SignalObject:
 	var dig = customConfirm.instantiate() as CustomConfirm
-	var signa = dig.DoChoice(ConfirmText, "No", Text)
+	var signa = dig.DoChoice(ConfirmText, DeclineText, Text)
 	if (is_instance_valid(Parent)):
 		Parent.add_child(dig)
 	else:

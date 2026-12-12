@@ -657,7 +657,7 @@ func _is_valid(point: Vector2, region_size: Vector2, cell_size: float, grid: Arr
 
 func IsOnLand(point : Vector2) -> bool:
 	var alt = TopographyMap.GetAltitudeAtGlobalPosition(point)
-	return alt > 0
+	return alt > 25
 
 func _grid_cell(point: Vector2,cell_size: float,region_size: Vector2,grid_size: Vector2) -> Vector2i:
 

@@ -118,6 +118,25 @@ static func GetAltitudeAtPixel(pixel: Vector2i) -> float:
 
 #-----------------------------------------------------------------------------------------------------------------
 ##runs a trace to check the line of sight, positions in global
+#static func Trace(radar_pos: Vector2,radar_height: float,ship_pos: Vector2,ship_height: float) -> TraceData:
+	##figure out the ammount of samples based on distance
+	#var samples : int = roundi(Vector2(radar_pos.x, radar_pos.y).distance_to(Vector2(ship_pos.x, ship_pos.y)) / 20)
+	##get the height dif of the 2 points
+	#var HeightDif : float = ship_height - radar_height
+	#
+	##check each sample pos
+	#for i in range(samples + 1):
+		#var t := float(i) / float(samples)
+		##get sample pos
+		#var pos := radar_pos.lerp(ship_pos, t)
+		##sample the height of the position
+		#var terrain_height := GetAltitudeAtGlobalPosition(pos)
+		##calculate height trace will have at sample pos
+		#var expected_height : float = radar_height + (HeightDif / samples) * i
+		##check for collision
+		#if terrain_height > expected_height:
+			#return TraceData.NewData(true, pos, terrain_height)
+	#return TraceData.NewData(false, ship_pos, ship_height)
 static func Trace(radar_pos: Vector2,radar_height: float,ship_pos: Vector2,ship_height: float) -> TraceData:
 
 	var cell_size := 36000.0 / GROUND_TEXTURE_RESOLUTION

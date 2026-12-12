@@ -225,6 +225,7 @@ func GetRecruitPointsForPosition(YPos : float) -> int:
 func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening.GameStage) -> Array[CaptainSpawnInfo]:
 	var fleet : Array[CaptainSpawnInfo] = []
 	var fleetFuelStats : Array[Dictionary]
+	
 	var MinimumRange = 0
 	
 	if (Patrol):
@@ -270,6 +271,12 @@ func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening
 			if (!CanAddToFleet(ship, points, Convoy, fleet.size())):
 				available_ships.erase(ship)
 				continue
+			
+			##we start with a damage dealer
+			if (!Convoy and fleet.size() == 0):
+				var ShipFirePower = ship.Cpt.GetFirepower()
+				if (ShipFirePower == 0):
+					continue
 			
 			var ShipRange = ship.Cpt.GetFuelStats()
 			
@@ -333,6 +340,11 @@ func GetFleetRange(OriginalFleetFuelStats : Array[Dictionary], NewShip : Diction
 	var effective_efficiency = fleetsize / inverse_ef_sum
 	# Calculate average efficiency for the group
 	return (total_fuel * effective_efficiency) / fleetsize
+
+func GetFleetFirePower() -> void:
+	
+	
+	pass
 
 #------------------------------------------------------------------------
 # Custom sort function: Sort by cost descending

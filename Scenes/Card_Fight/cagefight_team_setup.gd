@@ -103,7 +103,7 @@ func _on_ready_pressed() -> void:
 		PopUpManager.GetInstance().DoFadeNotif("Can't start fight\n Enemy Team is empty")
 		return
 	
-	var s = PopUpManager.GetInstance().DoConfirm("Start Fight ?", "Yes", self)
+	var s = PopUpManager.GetInstance().DoConfirm("Start Fight ?", "Yes", "No", self)
 	s.Sign.connect(StartConfirmed)
 
 

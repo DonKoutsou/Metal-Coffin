@@ -48,6 +48,7 @@ func _ready() -> void:
 	#S.attenuation = SoundNode.attenuation
 	S.volume_db = -5
 	S.play()
+	S.bus = "Sounds"
 	S.pitch_scale = randf_range(0.8, 1.2)
 	
 	set_process(false)
@@ -126,6 +127,7 @@ func _process(delta: float) -> void:
 		S.stream = ExplosionSound
 		get_parent().get_parent().add_child(S)
 		S.play()
+		S.bus = "Sounds"
 		S.volume_db = 5
 		S.pitch_scale = randf_range(0.8, 1.2)
 		await EndingParticle.Finished

@@ -616,6 +616,7 @@ func ShipVizPressed(Ship : BattleShipStats) -> void:
 #/////////////////////////////////////////////////
 
 var GameOver : bool = false
+var SurenderResponse : bool = false
 
 signal NewTurnStarted
 signal PlayerActionPickingEnded
@@ -732,7 +733,7 @@ func RunShipsTurn(Ship : BattleShipStats) -> void:
 
 ##----------------------------------------------------------------------##
 func OnCardDiscarded(C : Card, manually : bool = false) -> bool:
-	if (GameOver):
+	if (GameOver or SurenderResponse):
 		return false
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")
@@ -756,7 +757,7 @@ func OnCardDiscarded(C : Card, manually : bool = false) -> bool:
 	
 ##----------------------------------------------------------------------##
 func OnCardSelected(C : Card, target : BattleShipStats = null) -> bool:
-	if (GameOver):
+	if (GameOver or SurenderResponse):
 		return false
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")
@@ -987,7 +988,7 @@ func TeamHasFP(team : Array[BattleShipStats]) -> bool:
 
 ##----------------------------------------------------------------------##
 func PlayerActionSelectionEnded() -> void:
-	if (GameOver):
+	if (GameOver or SurenderResponse):
 		return
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")
@@ -1939,8 +1940,9 @@ func GetFightingUnitAmmount(Ships : Array[BattleShipStats]) -> int:
 	for g in Ships:
 		if (g == null):
 			continue
-		if (!g.Convoy):
+		if (!g.Convoy and g.FirePower > 0):
 			CombatantAmmount += 1
+	
 	return CombatantAmmount
 	
 ##----------------------------------------------------------------------##
@@ -2026,17 +2028,35 @@ func ShipDestroyed(Ship : BattleShipStats) -> bool:
 	var EnemiesAlive = GetFightingUnitAmmount(EnemyCombatants) > 0 or GetFightingUnitAmmount(EnemyReserves) > 0
 	var PlayerAlive = GetFightingUnitAmmount(PlayerCombatants) > 0 or GetFightingUnitAmmount(PlayerReserves) > 0
 	
+	ReplaceShip(Ship, TurnPosition, Friendly)
+	
+	if (!EnemiesAlive and EnemyCombatants.size() + EnemyReserves.size() > 0):
+		SurenderResponse = true
+		var res = await PopUpManager.GetInstance().DoConfirm("The enemy has offered to surender. Do you accept?", "Accept", "Decline").Sign
+		SurenderResponse = false
+		if (res):
+			for g in EnemyCombatants:
+				FundsToWin += g.Funds
+			EnemyCasualties.append_array(EnemyCombatants)
+			EnemyCombatants.clear()
+			for g in EnemyReserves:
+				FundsToWin += g.Funds
+			EnemyCasualties.append_array(EnemyReserves)
+			EnemyReserves.clear()
+			
+			GameOver = true
+			call_deferred("OnFightEnded", PlayerAlive)
+			return true
+		
 	GameOver = !EnemiesAlive or !PlayerAlive
 	
-	ReplaceShip(Ship, TurnPosition, Friendly)
-		
 	if (GameOver):
 		await Helper.wait(3)
 		call_deferred("OnFightEnded", PlayerAlive)
 		return true
 		
 	return false
-	
+
 ##----------------------------------------------------------------------##
 func RemoveShip(Ship : BattleShipStats) -> void:
 	var ShipViz = Ship.ShipViz
@@ -2199,7 +2219,7 @@ func NotifyFullHandStage2() -> void:
 	HandCountTween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK).set_parallel(true)
 ##----------------------------------------------------------------------##
 func _on_deck_button_pressed() -> void:
-	if (GameOver):
+	if (GameOver or SurenderResponse):
 		ExternalUI.CardDrawFail()
 		return
 	if (SelectingTarget):
@@ -2271,7 +2291,7 @@ func _on_card_hovered_over_ship(t : bool, C : Card, s : BattleShipStats) -> void
 		
 ##----------------------------------------------------------------------##
 func _on_pull_reserves_pressed() -> void:
-	if (GameOver):
+	if (GameOver or SurenderResponse):
 		return
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")
@@ -2292,7 +2312,7 @@ func _on_pull_reserves_pressed() -> void:
 	currentship.SetReserves(0)
 ##----------------------------------------------------------------------##
 func _on_switch_ship_pressed() -> void:
-	if (GameOver):
+	if (GameOver or SurenderResponse):
 		return
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")

@@ -13,3 +13,4 @@ func _physics_process(_delta: float) -> void:
 		#if (alt < 0):
 			#print(alt)
 		text = "{0}KM".format([snappedf(alt / 1000, 0.1)])
+		
