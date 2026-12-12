@@ -1,0 +1,7 @@
+[gd_resource type="GradientTexture1D" format=3 uid="uid://dhxehvurtpqsh"]
+
+[ext_resource type="Gradient" uid="uid://cdh1hlvixq4ue" path="res://Scenes/Map/WeatherMan/Noises/Topography/Gradients/Mask_Grad.tres" id="1_81gaa"]
+
+[resource]
+gradient = ExtResource("1_81gaa")
+width = 128

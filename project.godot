@@ -299,7 +299,7 @@ PathMap={
 }
 TriDTopography={
 "type": "bool",
-"value": true
+"value": false
 }
 FADE_DISTANCE_START={
 "type": "float",

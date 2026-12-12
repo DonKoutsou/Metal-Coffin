@@ -23,7 +23,8 @@ uniform float pathScale;
 uniform sampler2D ground_dip: repeat_enable, filter_linear_mipmap;
 uniform vec2 dispScale;
 uniform float dispAmm :hint_range(0.0, 1.0, 0.01);
-uniform sampler2D NoiseTexture: repeat_enable, filter_linear_mipmap;  // Add noise texture
+uniform sampler2D MaskGr : repeat_disable, filter_linear_mipmap;
+//uniform sampler2D NoiseTexture: repeat_enable, filter_linear_mipmap;  // Add noise texture
 uniform float WaterDispAmm :hint_range(0.0, 1.0, 0.01);
 uniform float PathIn :hint_range(0.0, 1.0, 0.01);
 
@@ -48,6 +49,7 @@ uniform vec2 of;
 //Varyings
 varying vec2 wUv;
 varying float origHeight;
+varying float heightData;
 varying float height;
 
 global uniform bool TriDTopography;
@@ -56,6 +58,10 @@ global uniform float FADE_DISTANCE_END;
 global uniform float Time;
 uniform float cell_size = 10.0;
 uniform vec2 grid_offset = vec2(0.0);
+
+float remap(float value, float in_min, float in_max, float out_min, float out_max) {
+    return out_min + (value - in_min) * (out_max - out_min) / (in_max - in_min);
+}
 
 void vertex() {
 	vec3 origin;
@@ -70,17 +76,23 @@ void vertex() {
 	}
 	else
 	{
-		origin = vec3(VERTEX.x, 0, VERTEX.z);
+		origin = vec3(VERTEX.x, MODEL_MATRIX[3].y, VERTEX.z);
 	}
 	wUv = ((vec2(origin.xz)) * NoiseScale) * 0.001  + of;
 	//wUv = (UV) * NoiseScale;
 	origHeight = VERTEX.y;
 	
-	vec3 patternNoise = texture(NoiseTexture, wUv).rgb; // Sample red channel for noise; adjust scale as needed
+	
+	heightData = texture(TopographyVisualData, wUv).r;
+	
+	height = (heightData - 0.5) * 2.0;
+	height = remap(height, - 0.4, 1.0, 0.0, 1.0);
+	height = clamp(height, 0.0, 1.0);
+	
+	vec3 patternNoise = texture(MaskGr, vec2(1.0 - heightData, 0)).rgb; // Sample red channel for noise; adjust scale as needed
 	float groundMask = 1.0 - min(1, patternNoise.g);
 	float waterMask = patternNoise.b;
 	//height = textureLod(heightMap, wUv, p *2.0).r;
-	height = clamp(texture(TopographyVisualData, wUv).r, 0.4, 1.0);
 	
 	vec2 uv1 = wUv * dispScale;
 	float disp = 1.0 - texture(ground_dip, uv1).r;
@@ -96,7 +108,7 @@ void vertex() {
 	//height -= max(0.03, disp * dispAmm * 5.0) * waterMask;
 	//height += disp * dispAmm * 0.1 * (1.0 - patternNoise.b);
 	
-	float h = (height- (p * PathIn) - 0.5) * 2.0;
+	float h = height - (p * PathIn);
 	
 	VERTEX.y += (h * H.x) - origin.y;
 }
@@ -143,7 +155,7 @@ void fragment() {
 		vec4 path = texture(PathMap, wUv);
 		float p = min(1, (path.r ) + path.g);
 		
-		vec3 patternNoise = texture(NoiseTexture, uv).rgb; // Sample red channel for noise; adjust scale as needed
+		vec3 patternNoise = texture(MaskGr, vec2(1.0 - heightData, 0.0)).rgb; // Sample red channel for noise; adjust scale as needed
 		float groundMask = 1.0 - min(1, patternNoise.r + patternNoise.g + patternNoise.b);
 		
 		vec4 fincol = mix(texColor1, texColor2, min(1,(ground_dip_mask.r * groundMask)+ patternNoise.g));

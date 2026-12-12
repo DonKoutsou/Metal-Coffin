@@ -24,7 +24,7 @@ var FuelText : String = ""
 var HullText : String = ""
 
 var Showspeed : bool = false
-var TimeLastSeen : float
+
 
 var ElintNotif : ShipMarkerNotif
 var LandingNotif : ShipMarkerNotif
@@ -306,10 +306,10 @@ func Update(IsControlled : bool, CamPos : Vector2, delta : float) -> void:
 					HideTrajectory()
 					
 				ClearTime()
-				SetTime()
+				CurrentShip.TimeLastSeen = Clock.GetTimeInHours() 
 			else :
 				modulate.a = 0.5
-				var timepast = Clock.GetHoursSince(TimeLastSeen)
+				var timepast = Clock.GetHoursSince(CurrentShip.TimeLastSeen)
 				if (timepast > 24):
 					RemoveSelf.emit()
 				else:
@@ -360,10 +360,10 @@ func Update(IsControlled : bool, CamPos : Vector2, delta : float) -> void:
 			UpdateTrajectory(CurrentShip.global_rotation)
 			UpdateSpeed(CurrentShip.GetAffectedSpeed())
 			ClearTime()
-			SetTime()
+			CurrentShip.TimeLastSeen = Clock.GetTimeInHours() 
 		else :
 			modulate.a = 0.5
-			var timepast = Clock.GetHoursSince(TimeLastSeen)
+			var timepast = Clock.GetHoursSince(CurrentShip.TimeLastSeen)
 			if (timepast > 2):
 				RemoveSelf.emit()
 			else:
@@ -380,7 +380,7 @@ func Update3D(IsControlled : bool, delta : float) -> void:
 	if (AltitudeChangeCooldown == 0 and LandingNotif != null):
 		LandingNotif.queue_free()
 	
-	var triD = Vector3(CurrentShip.global_position.x, 0, CurrentShip.global_position.y) / 4.5 + Vector3(0, ((CurrentShip.Altitude / 8000.0) - 0.4)  * DTerain.instance.terainHeight, 0)
+	var triD = Vector3(CurrentShip.global_position.x, 0, CurrentShip.global_position.y) / 4.5 + Vector3(0, (CurrentShip.Altitude / 8000.0)  * DTerain.instance.terainHeight, 0)
 	if (CurrentShip is MapShip):
 		if (!CurrentShip.Friendly()):
 			if (CurrentShip.Docked or DTerain.Get3DCam().is_position_behind(triD)):
@@ -437,10 +437,10 @@ func Update3D(IsControlled : bool, delta : float) -> void:
 					HideTrajectory()
 					
 				ClearTime()
-				SetTime()
+				CurrentShip.TimeLastSeen = Clock.GetTimeInHours() 
 			else :
 				modulate.a = 0.5
-				var timepast = Clock.GetHoursSince(TimeLastSeen)
+				var timepast = Clock.GetHoursSince(CurrentShip.TimeLastSeen)
 				if (timepast > 24):
 					RemoveSelf.emit()
 				else:
@@ -503,10 +503,10 @@ func Update3D(IsControlled : bool, delta : float) -> void:
 			UpdateTrajectory(CurrentShip.global_rotation)
 			UpdateSpeed(CurrentShip.GetAffectedSpeed())
 			ClearTime()
-			SetTime()
+			CurrentShip.TimeLastSeen = Clock.GetTimeInHours() 
 		else :
 			modulate.a = 0.5
-			var timepast = Clock.GetHoursSince(TimeLastSeen)
+			var timepast = Clock.GetHoursSince(CurrentShip.TimeLastSeen)
 			if (timepast > 2):
 				RemoveSelf.emit()
 			else:
@@ -710,8 +710,8 @@ func ToggleVisualContactProgress(t : bool) -> void:
 func ClearTime() -> void:
 	TimeSeenText = ""
 
-func SetTime() -> void:
-	TimeLastSeen = Clock.GetTimeInHours() 
+#func SetTime() -> void:
+	#TimeLastSeen = Clock.GetTimeInHours() 
 
 func UpdateTime(timepast : float):
 	TimeSeenText = "{0}h ago".format([snappedf((timepast) , 0.01)])
@@ -740,7 +740,7 @@ func UpdateSpeed(Spd : float):
 func GetSaveData() -> SD_ShipMarker:
 	var Data = SD_ShipMarker.new()
 	Data.ShipName = ShipNameText
-	Data.TimeLastSeen = TimeLastSeen
+	#Data.TimeLastSeen = TimeLastSeen
 	Data.Pos = global_position
 	Data.Trajectory = Direction.rotation
 	

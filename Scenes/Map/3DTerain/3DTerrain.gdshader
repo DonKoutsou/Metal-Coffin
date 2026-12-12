@@ -19,9 +19,6 @@ uniform vec2 Scale1;
 uniform sampler2D GroundNormal2Texture: hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D GroundTexture2: repeat_enable, filter_linear_mipmap;
 uniform vec2 Scale2;
-uniform sampler2D GroundNormal3Texture: hint_normal, filter_linear_mipmap, repeat_enable;
-uniform sampler2D GroundTexture3: repeat_enable, filter_linear_mipmap;
-uniform vec2 Scale3;
 uniform sampler2D GroundNormal4Texture: repeat_enable, filter_linear_mipmap;
 uniform sampler2D GroundTexture4: repeat_enable, filter_linear_mipmap;
 uniform vec2 Scale4;
@@ -31,8 +28,9 @@ uniform vec2 Scale5;
 
 global uniform sampler2D TopographyVisualData: repeat_disable, filter_linear_mipmap;
 uniform float NoiseScale;
-uniform sampler2D gr : filter_linear_mipmap, repeat_enable;
-uniform sampler2D NoiseTexture: repeat_disable, filter_linear_mipmap;  // Add noise texture
+uniform sampler2D gr : filter_linear_mipmap, repeat_disable;
+uniform sampler2D MaskGr : filter_linear_mipmap, repeat_disable;
+//uniform sampler2D NoiseTexture: repeat_disable, filter_linear_mipmap;  // Add noise texture
 uniform float NormalD;
 
 group_uniforms Detail;
@@ -52,7 +50,6 @@ varying float height ;
 varying float orig_height ;
 uniform vec2 of;
 
-
 group_uniforms Water;
 uniform sampler2D topoAlb: repeat_disable, filter_linear_mipmap;
 uniform vec3 albedo : source_color;
@@ -69,16 +66,24 @@ uniform float TimeMulti : hint_range(0.0, 10.0, 0.1) = 1.0;
 
 global uniform float Time;
 
+
+float remap(float value, float in_min, float in_max, float out_min, float out_max) {
+    return out_min + (value - in_min) * (out_max - out_min) / (in_max - in_min);
+}
+
 void vertex() {
 	wUv = ((vec2(VERTEX.x, VERTEX.z)) * NoiseScale) * 0.001  + of;
 	//wUv = (UV) * NoiseScale;
 	
-	vec3 patternNoise = texture(NoiseTexture, wUv).rgb; // Sample red channel for noise; adjust scale as needed
+	orig_height = texture(TopographyVisualData, wUv).r;
+	
+	height = (orig_height - 0.5) * 2.0;
+	height = remap(height, - 0.4, 1.0, 0.0, 1.0);
+	height = clamp(height, 0.0, 1.0);
+	
+	vec3 patternNoise = texture(MaskGr, vec2(1.0 - orig_height, 0.0)).rgb; // Sample red channel for noise; adjust scale as needed
 	float groundMask = 1.0 - min(1, patternNoise.g);
 	float waterMask = patternNoise.b;
-	
-	orig_height = texture(TopographyVisualData, wUv).r;
-	height = clamp(orig_height, 0.4, 1.0);
 	
 	vec2 uv1 = wUv * dispScale;
 	float disp = 1.0 - texture(ground_dip, uv1).r;
@@ -94,7 +99,7 @@ void vertex() {
 	//height -= max(0.03, disp * dispAmm * 5.0) * waterMask;
 	//height += disp * dispAmm * 0.1 * (1.0 - patternNoise.b);
 	
-	float h = (height- (p * PathIn) - 0.5) * 2.0;
+	float h = height- (p * PathIn);
 	
 	VERTEX.y = h * H.x;
 	
@@ -118,19 +123,17 @@ void fragment() {
 		}
 	}
 	
-
-	
 	
 	vec2 uv = wUv;
 	// Scale the UVs for the main textures
 	vec2 uv1 = uv * Scale1;
 	vec2 uv2 = uv * Scale2;
-	vec2 uv3 = uv * Scale3;
+
 	vec2 uv4 = uv * Scale4;
 	vec2 uv5 = uv * Scale5;
 	vec2 uvnoise = uv;
 	float l = max(0, fade_distance - startingLOD);
-	vec3 patternNoise = textureLod(NoiseTexture, uvnoise, l * maskLOD).rgb; // Sample red channel for noise; adjust scale as needed
+	vec3 patternNoise = textureLod(MaskGr, vec2(1.0 - orig_height, 0.0), l * maskLOD).rgb; // Sample red channel for noise; adjust scale as needed
 	if (TriDTopography)
 	{
 		vec4 path = texture(PathMap, wUv, 6.0);
@@ -150,7 +153,7 @@ void fragment() {
 		// Sample colors from the textures
 		vec4 texColor1 = texture(GroundTexture, uv1);
 		vec4 texColor2 = texture(GroundTexture2, uv2);
-		vec4 texColor3 = texture(GroundTexture3, uv3);
+
 		vec4 texColor4 = texture(GroundTexture4, uv4);
 		vec4 texColor5 = texture(GroundTexture5, uv5);
 		
@@ -158,7 +161,7 @@ void fragment() {
 		
 		vec3 texNormal1 = texture(GroundNormalTexture, uv1).rgb;
 		vec3 texNormal2 = texture(GroundNormal2Texture, uv2).rgb;
-		vec3 texNormal3 = texture(GroundNormal3Texture, uv3).rgb;
+
 		vec3 texNormal4 = texture(GroundNormal4Texture, uv4).rgb;
 		vec3 texNormal5 = texture(GroundNormal5Texture, uv5).rgb;
 		
@@ -173,12 +176,12 @@ void fragment() {
 		vec4 fincol = mix(texColor1, texColor2, min(1,(ground_dip_mask.r * groundMask)+ patternNoise.g));
 		//vec4 fincol = mix(texColor1, texColor2, patternNoise.g);
 		
-		fincol = mix(fincol, texColor3, patternNoise.b);
+
 		fincol = mix(fincol, texColor4, patternNoise.r);
 		fincol = mix(fincol, texColor5, p * (1.0 - patternNoise.b));
 		
 		vec3 finNorm = mix(texNormal1, texNormal2, min(1,(ground_dip_mask.r * groundMask)+ patternNoise.g));
-		finNorm = mix(finNorm, texNormal3, patternNoise.b);
+
 		finNorm = mix(finNorm, texNormal4, patternNoise.r);
 		finNorm = mix(finNorm, texNormal5, min(1, p2));
 		

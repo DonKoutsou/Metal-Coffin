@@ -29,6 +29,7 @@ var RefugeSpot : MapSpot
 #Filled with player ships when they can see this ship
 var VisibleBy : Array[Node2D]
 var LastSeenPos : Vector3
+var TimeLastSeen : float
 #var LOD : int = 0
 var Captured : bool
 var BTree : BeehaveTree
@@ -480,15 +481,17 @@ func OnShipSeen(SeenBy : Node2D) -> void:
 	VisibleBy.append(SeenBy)
 	if (VisibleBy.size() > 1):
 		return
+	MapPointerManager.GetInstance().AddShip(self, false, Clock.GetHoursSince(TimeLastSeen) > 0.25)
 	
-	MapPointerManager.GetInstance().AddShip(self, false, true)
 	for g : HostileShip in GetDock().GetDockedShips():
 		g.VisibleBy.append(SeenBy)
 		MapPointerManager.GetInstance().AddShip(g, false)
 		
-	SimulationManager.GetInstance().SpeedToggle(false)
+	if (Clock.GetHoursSince(TimeLastSeen) > 0.25):
+		SimulationManager.GetInstance().SpeedToggle(false)
+		Map.GetInstance().GetCamera().FrameCamToPos(global_position,1, false)
 	
-	Map.GetInstance().GetCamera().FrameCamToPos(global_position,1, false)
+	TimeLastSeen = Clock.GetTimeInHours()
 
 func wait(seconds : float) -> Signal:
 	return get_tree().create_timer(seconds).timeout

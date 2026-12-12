@@ -251,6 +251,6 @@ func LoadSaveData(Data : SaveData) -> void:
 			var Name = S.GetShipName()
 			if (SavedName == Name):
 				var marker = AddShip(S, false, false)
-				marker.TimeLastSeen = D.TimeLastSeen
+				#marker.TimeLastSeen = D.TimeLastSeen
 				marker.global_position = D.Pos
 				marker.UpdateTrajectory(D.Trajectory)

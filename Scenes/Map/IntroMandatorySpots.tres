@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="MandatorySpots" format=3 uid="uid://c5c5occ73kb0q"]
+
+[ext_resource type="Script" uid="uid://cr0pe4xns3yge" path="res://Scenes/Map/MandatorySpots.gd" id="1_oxkt8"]
+
+[resource]
+script = ExtResource("1_oxkt8")

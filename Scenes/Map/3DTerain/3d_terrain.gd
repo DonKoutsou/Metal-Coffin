@@ -252,7 +252,7 @@ func UpdateZoom(z : float) -> void:
 func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 	#print(pos)
 	#$SubViewport/CamPivor.rotation.y = -(rot - (PI/2.0)) + PI
-	var norm = (H / 8000.0 )- 0.4
+	var norm = ((H + 100) / 8000.0)
 	#camRotationPivot.rotation.y = -(rot - (PI/2.0)) + PI
 	camPivot.position.y = norm * terainHeight
 	camPivot.position.z = (pos.y) / 4.5

@@ -138,7 +138,7 @@ ControllerEvH = ExtResource("4_t450r")
 curTime = 20.645
 terainSize = 8077
 terainRes = 75
-terainHeight = 200
+terainHeight = 300
 
 [node name="CamPivor" type="Node3D" parent="." unique_id=247184554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3163.8936, 184.42905, -2916.8374)

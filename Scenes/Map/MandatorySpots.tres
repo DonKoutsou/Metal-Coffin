@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MandatorySpots" format=3 uid="uid://bcv0psd0aidoe"]
+
+[ext_resource type="Script" uid="uid://cr0pe4xns3yge" path="res://Scenes/Map/MandatorySpots.gd" id="1_v1f3k"]
+
+[resource]
+script = ExtResource("1_v1f3k")
+Spots = PackedVector2Array(32633.334, -28800, 32900, -33600)

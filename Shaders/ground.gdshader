@@ -11,9 +11,10 @@ global uniform sampler2D PathMap: repeat_enable, filter_linear_mipmap;
 
 uniform sampler2D ground_dip: repeat_enable, filter_linear_mipmap;
 global uniform sampler2D TopographyVisualData: repeat_enable, filter_linear_mipmap;
-uniform sampler2D gr : filter_nearest_mipmap;
+uniform sampler2D gr : filter_nearest_mipmap, repeat_disable;
+uniform sampler2D maskgr : filter_linear_mipmap, repeat_disable;
 
-uniform sampler2D NoiseTexture: repeat_enable, filter_linear_mipmap;  // Add noise texture
+//uniform sampler2D NoiseTexture: repeat_enable, filter_linear_mipmap;  // Add noise texture
 // Normal texture
 uniform sampler2D GroundNormalTexture: hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D GroundNormal2Texture: hint_normal, filter_linear_mipmap, repeat_enable;
@@ -45,15 +46,16 @@ void fragment() {
 	vec2 uvnoise = uv;
 	// Sample noise texture
 	//float t = abs(1.0 - texture(GroundTextureMask, uv).r) * 5.0;
-
+	
+	float h = texture(TopographyVisualData, uvnoise).r;
 	//float texColormask = clamp(t, 0.0, 1.0);
-	vec3 patternNoise = texture(NoiseTexture, uvnoise).rgb; // Sample red channel for noise; adjust scale as needed
+	vec3 patternNoise = texture(maskgr, vec2(1.0 - h, 0.0)).rgb; // Sample red channel for noise; adjust scale as needed
 
 	// Normalize noise to [0, 1] if necessary
 	// patternNoise = (patternNoise + 1.0) / 2.0; // Uncomment if your noise texture has values in range [-1, 1]
 
 	// Sample colors from the textures
-	float h = texture(TopographyVisualData, uvnoise).r;
+	
 	float lod = (1.0 - (h * 2.0 - 0.5));
 	vec4 texColor1 = textureLod(GroundTexture, uv1, lod * LOD);
 	vec4 texColor2 = textureLod(GroundTexture2, uv2, lod * LOD);

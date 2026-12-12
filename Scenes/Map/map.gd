@@ -26,6 +26,7 @@ class_name Map
 @export var TownSpotScene : PackedScene
 @export var EnemyScene : PackedScene
 @export var TutorialTrigger : PackedScene
+@export var MandSpots : MandatorySpots
 
 @export_file("*.tres") var VillageType : String
 @export_file("*.tres") var CityType : String
@@ -442,7 +443,7 @@ func GenerateMap(premadeSpots : Array[Resource] = []) -> void:
 func GenerateMapThreaded(premadeSpots : Array[Resource]) -> void:
 	print("||||||||||||||||||||||| SPAWNING SPOTS |||||||||||||||||||||||")
 	
-	var town_positions = poisson_disk_sampling(premadeSpots, SpawningBounds, MapSize)
+	var town_positions = poisson_disk_sampling(premadeSpots, MandSpots.Spots, SpawningBounds, MapSize)
 	
 	var GeneratedSpots : Array[Town] = []
 	
@@ -564,7 +565,7 @@ func sort_positions_by_y(positions: Array) -> Array:
 
 #--------------------------------------------------------------------------------
 ##Generation of map points
-func poisson_disk_sampling(premadeSpots : Array[Resource], region_size: Vector2, max_samples: int = 0) -> Array:
+func poisson_disk_sampling(premadeSpots : Array[Resource], mandatorySpots : PackedVector2Array, region_size: Vector2, max_samples: int = 0) -> Array:
 	const K := 90 # samples per point
 	
 	var cell_size = MinDistance / sqrt(2)
@@ -591,6 +592,11 @@ func poisson_disk_sampling(premadeSpots : Array[Resource], region_size: Vector2,
 			points.append(g.TownLoc)
 			spawn_points.append(g.TownLoc)
 			grid[_grid_index(g.TownLoc, cell_size, grid_size, region_size)] = g.TownLoc
+	
+	for g in mandatorySpots:
+		points.append(g)
+		#spawn_points.append(g)
+		grid[_grid_index(g, cell_size, grid_size, region_size)] = g
 	
 	while spawn_points.size() > 0:
 		var spawn_index = Rand.InstanceRandom.RandI() % spawn_points.size()

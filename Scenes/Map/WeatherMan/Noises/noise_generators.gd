@@ -1,5 +1,5 @@
 @tool
-extends TextureRect
+extends ColorRect
 
 @export var NoiseText : NoiseTexture2D
 @export var HFNoiseText : NoiseTexture2D
@@ -27,6 +27,22 @@ extends TextureRect
 @export var WeatherVisualNoiseSize : int = 1024
 @export_tool_button("Generate Weather Texture") var WeatherRegenAction = RegenWeatherNoiseTexture
 
+@export_group("Mandatory Spot COnfiguration")
+@export var conf : MandatorySpots
+@export var SpotParent : Node2D
+@export_tool_button("Configure Mandatory Spots") var ConfigureSpotsAction = ConfigureSpots
+
+func ConfigureSpots() -> void:
+	var m : MandatorySpots = MandatorySpots.new()
+	var sp : PackedVector2Array = []
+	m.Spots = sp
+	for g : Node2D in SpotParent.get_children():
+		var pos = (g.position / size) * 36000
+		sp.append(pos)
+	
+	ResourceSaver.save(m, "res://Scenes/Map/MandatorySpots.tres")
+	conf = ResourceLoader.load("res://Scenes/Map/MandatorySpots.tres")
+	
 func RegenWeatherNoiseTexture() -> void:
 	var WeatherData = WeatherDataNoise.get_image()
 	WeatherData.resize(WeatherDataNoiseSize, WeatherDataNoiseSize ,Image.INTERPOLATE_NEAREST)
@@ -52,10 +68,10 @@ func GenerateTopologyTexture() -> void:
 	
 	print("---------- Starting Generating Map Data ----------")
 	mut = Mutex.new()
-	var maskth = Thread.new()
-	threads.append(maskth)
-	var maskSaveLoc : String = "res://Scenes/Map/WeatherMan/Noises/Ground/TEX_GroundVisualNoiseMask.png"
-	maskth.start(GenerateTopologyTextureTH.bind(maskth, MaskGrad, Vector2(MaskSize, MaskSize), maskSaveLoc))
+	#var maskth = Thread.new()
+	#threads.append(maskth)
+	#var maskSaveLoc : String = "res://Scenes/Map/WeatherMan/Noises/Ground/TEX_GroundVisualNoiseMask.png"
+	#maskth.start(GenerateTopologyTextureTH.bind(maskth, MaskGrad, Vector2(MaskSize, MaskSize), maskSaveLoc))
 	
 	#var visualTH = Thread.new()
 	#threads.append(visualTH)
@@ -79,7 +95,7 @@ func GenerateTopologyTexture() -> void:
 	#
 	var fullRangeData2Th = Thread.new()
 	threads.append(fullRangeData2Th)
-	var fullRange2SaveLoc = "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Full_Visual_Data.png"
+	var fullRange2SaveLoc = "res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Full_Visual_Data"
 	fullRangeData2Th.start(GenerateTopologyTextureTH.bind(fullRangeData2Th, FullRangeDataGrad, Vector2(TopoVisualDataNoiseSize, TopoVisualDataNoiseSize), fullRange2SaveLoc, Image.FORMAT_RF, true))
 	
 func GenerateTopologyTextureTH(th : Thread, gradient : Gradient,  s : Vector2, saveLoc : String, format : Image.Format = Image.FORMAT_RGBA8, drawProgress : bool = false) -> void:
@@ -87,7 +103,8 @@ func GenerateTopologyTextureTH(th : Thread, gradient : Gradient,  s : Vector2, s
 	im.clear_mipmaps()
 	im.resize(s.x, s.y, Image.INTERPOLATE_BILINEAR)
 	im.convert(format)
-	im.save_png(saveLoc)
+	im.save_png(saveLoc + ".png")
+	#im.save_exr(saveLoc + ".exr")
 	print("Topology Texture Saved in : {0}".format([saveLoc]))
 
 	call_deferred("GenerationFinished", th, saveLoc, drawProgress)
@@ -99,8 +116,10 @@ func GenerationFinished(th : Thread, saveLoc : String, drawProgress : bool) -> v
 		mut = null
 		EditorInterface.get_resource_filesystem().scan_sources();
 		print("---------- Generating Map Data Finished ----------")
-	if (drawProgress):
-		texture = load(saveLoc)
+	#if (drawProgress):
+		#var mat : ShaderMaterial = material
+		#mat.set_shader_parameter("shader_parameter/heightData", load(saveLoc))
+
 	
 func ImageGradient(grad : Gradient, s : Vector2, drawProgress : bool = false) -> Image:
 	var width = s.x
@@ -147,17 +166,18 @@ func ImageGradient(grad : Gradient, s : Vector2, drawProgress : bool = false) ->
 		p += 1
 		if p > 20:
 			p = 0
-			if (drawProgress):
-				call_deferred("TextureUpdated", result)
+			#if (drawProgress):
+				#call_deferred("TextureUpdated", result)
 				
 	#if (drawProgress):
 		#result = generate_rivers(result, originalHeight, highFreqDetails, seaImage, 50)
 	
 	return result
 
-func TextureUpdated(t : Image) -> void:
-	texture = ImageTexture.create_from_image(t)
-	queue_redraw()
+#func TextureUpdated(t : Image) -> void:
+	#var mat : ShaderMaterial = material
+	#mat.set_shader_parameter("shader_parameter/heightData", ImageTexture.create_from_image(t))
+	#queue_redraw()
 
 func Desaturate(col : Color) -> float:
 	return (col.r + col.g + col.b) / 3.0

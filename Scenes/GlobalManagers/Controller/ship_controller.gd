@@ -142,7 +142,7 @@ func SetControlledShipSpeed(value: float) -> void:
 		ControlledShip.AccelerationChanged(value, false)
 
 func SetControlledShipElevation(value: float) -> void:
-	var newalt = Helper.mapvalue(value, -1000, STAT_CONST.MAX_ALT)
+	var newalt = Helper.mapvalue(value, 0, STAT_CONST.MAX_ALT)
 	if (ControlledShip.Docked):
 		ControlledShip.Command.SetTargetAltitude(newalt)
 	else:
