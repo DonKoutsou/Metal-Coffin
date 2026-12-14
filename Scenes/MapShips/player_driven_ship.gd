@@ -411,14 +411,14 @@ func Damage(amm : float, ShowVisuals : bool = true) -> void:
 	while (remainingDamage > 0 and shipParts.size() > 1):
 		var index = Rand.InstanceRandom.RandWeighted(shipPartWeights)
 		if (index >= shipParts.size()):
-			var damageAmm = min(Rand.InstanceRandom.RandFRange(min(remainingDamage, 5) ,20), currentHull) #Damage between 5 and 20
+			var damageAmm = min(min(Rand.InstanceRandom.RandFRange(5 ,20), remainingDamage), currentHull) #Damage between 5 and 20
 			currentHull -= damageAmm
 			shipPartWeights[index] = currentHull * 2 #Hull should have bigger chance to be hit
 			Cpt.ConsumeResource(STAT_CONST.STATS.HULL, damageAmm)
 			remainingDamage -= damageAmm
 		else:
 			var shipPartToDamage = shipParts[index]
-			var damageAmm = min(Rand.InstanceRandom.RandFRange(min(remainingDamage, 5) ,20), shipPartToDamage.GetPartCondition()) #Damage between 5 and 20
+			var damageAmm = min(min(Rand.InstanceRandom.RandFRange(5 ,20), remainingDamage), shipPartToDamage.GetPartCondition()) #Damage between 5 and 20
 			if (damageAmm == 0):
 				shipParts.remove_at(index)
 			else:

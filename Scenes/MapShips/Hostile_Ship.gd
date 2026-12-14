@@ -564,10 +564,13 @@ func BodyLeftBody(Body : Area2D) -> void:
 
 func GetBattleStats() -> BattleShipStats:
 	var stats = BattleShipStats.new()
-	stats.Hull = Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL)
-	stats.CurrentHull = Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL)
-	stats.FirePower = Cpt.GetStatCurrentValue(STAT_CONST.STATS.FIREPOWER)
-	stats.Speed = (Cpt.GetStatCurrentValue(STAT_CONST.STATS.THRUST) * 1000) / Cpt.GetStatFinalValue(STAT_CONST.STATS.WEIGHT)
+	stats.Hull = Cpt.GetStatBaseValue(STAT_CONST.STATS.HULL)
+	stats.CurrentHull = Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL, false)
+	stats.hullData = Cpt.hullData
+	for g in Cpt.StartingItems:
+		if (g is ShipPart):
+			stats.shipParts.append(g.GetBattleStats())
+	
 	stats.ShipIcon = Cpt.GetHullData().hullTexture
 	stats.col = Cpt.col
 	stats.pallete = Cpt.GetHullData().hull_Pallete
@@ -576,8 +579,8 @@ func GetBattleStats() -> BattleShipStats:
 	stats.CaptainIcon = Cpt.CaptainPortrait
 	stats.Name = GetShipName()
 	stats.Funds = Cpt.GetValue()
-	stats.Weight = Cpt.GetStatFinalValue(STAT_CONST.STATS.WEIGHT)
-	stats.MaxShield =  Cpt.GetStatCurrentValue(STAT_CONST.STATS.MAX_SHIELD)
+	stats.Weight = Cpt.GetStatBaseValue(STAT_CONST.STATS.WEIGHT)
+	stats.MaxShield =  Cpt.GetStatBaseValue(STAT_CONST.STATS.MAX_SHIELD)
 	UpdateShipWindManipulationModifier()
 	stats.WindPenalty = GetWindPenalty()
 	stats.Convoy = Convoy
@@ -637,6 +640,21 @@ func LoadSaveData(Dat : SD_HostileShip) -> void:
 
 #When Killed outside of battle (With missile) enemies will leave behind wreck, then this bool will be true
 var Destroyed : bool
+
+func SetCondition(amm : float, ShowVisuals : bool = true) -> void:
+	OnShipDamaged.emit(amm, ShowVisuals)
+	Cpt.ConsumeBaseResource(STAT_CONST.STATS.HULL, amm)
+	if (IsDead()):
+		Kill()
+
+func ApplyBattleStats(stats : BattleShipStats) -> void:
+	SetCondition(Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL) - stats.CurrentHull, false)
+	#for g in stats.shipParts:
+		#g.ApplyDamage()
+
+	FigureOutInventory(Cpt.GetCharacterInventory(), stats.Cards)
+	if (IsDead()):
+		DestroyEnemyDebry()
 
 func IsDamaged() -> bool:
 	for g in GetDock().GetDockedShips():

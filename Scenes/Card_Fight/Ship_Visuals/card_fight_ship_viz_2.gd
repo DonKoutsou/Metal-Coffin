@@ -81,6 +81,7 @@ const StatText = "[color=#ffc315]HULL[/color][p][color=#6be2e9]SHIELD[/color][p]
 
 signal OnFallbackPressed()
 signal Hovered()
+signal Clicked()
 signal Unhovered()
 signal ActionHovered()
 signal ActionUnhovered()
@@ -257,7 +258,7 @@ func apply_damage_pushback(amm : float, _shieldamm : float, Instigator : BattleS
 		direction = Vector2.RIGHT
 
 	direction = direction.normalized()
-	var percent = abs(amm / Ship.Hull) * 100 # Push dependant on max health, pushing heavier ships less
+	var percent = abs(amm / Ship.GetMaxHull()) * 100 # Push dependant on max health, pushing heavier ships less
 	pushback_velocity += direction * 40 * min(percent, 50)
 	damage_wobble = 1.0
 
@@ -354,13 +355,15 @@ func SetStats(S : BattleShipStats, Friendly : bool, ) -> void:
 		ShipIcon.texture = newIcon
 		ShadowPivot.get_child(0).texture = newIcon
 	
-	HullLabel.text = "{0}/{1}".format([roundi(S.CurrentHull + S.Shield), roundi(S.Hull)]).replace(".0", "")
-	HullBar.max_value = S.Hull
-	HullDamageBar.max_value = S.Hull
-	ShieldBar.max_value = S.MaxShield
-	ShieldDamageBar.max_value = S.MaxShield
-	HullBar.value = S.CurrentHull
-	HullDamageBar.value = S.CurrentHull
+	var currentHull = S.GetCurrentHull()
+	
+	HullLabel.text = "{0}/{1}".format([roundi(currentHull + S.Shield), roundi(S.GetMaxHull())]).replace(".0", "")
+	HullBar.max_value = S.GetMaxHull()
+	HullDamageBar.max_value = S.GetMaxHull()
+	ShieldBar.max_value = S.GetMaxShield()
+	ShieldDamageBar.max_value = S.GetMaxShield()
+	HullBar.value = currentHull
+	HullDamageBar.value = currentHull
 	ShieldBar.value = 0
 	ShieldDamageBar.value = 0
 	FPLabel.text = "[color=#f35033]FRPW[/color] {0}".format([S.GetFirePower()]).replace(".0", "")
@@ -512,18 +515,20 @@ var HullTween : Tween
 func UpdateStats(S : BattleShipStats) -> void:
 	if (HullTween):
 		HullTween.kill()
-		
+	
+	var currentHull = S.GetCurrentHull()
+	
 	HullTween = create_tween()
 	HullTween.set_parallel(true)
 	HullTween.set_ease(Tween.EASE_OUT)
 	HullTween.set_trans(Tween.TRANS_QUAD)
-	HullTween.tween_property(HullBar, "value", S.CurrentHull, 1)
+	HullTween.tween_property(HullBar, "value", currentHull, 1)
 	HullTween.tween_property(ShieldBar, "value", S.Shield, 1)
 	
-	HullTween.tween_property(HullDamageBar, "value", S.CurrentHull, 3.0)
+	HullTween.tween_property(HullDamageBar, "value", currentHull, 3.0)
 	HullTween.tween_property(ShieldDamageBar, "value", S.Shield, 3.0)
 	
-	HullLabel.text = "{0}/{1}".format([roundi(S.CurrentHull + S.Shield), roundi(S.Hull)]).replace(".0", "")
+	HullLabel.text = "{0}/{1}".format([roundi(currentHull + S.Shield), roundi(S.GetMaxHull())]).replace(".0", "")
 	var fp = snappedf(S.GetFirePower(), 0.1)
 	FPLabel.text = "[color=#f35033]FRPW[/color] {0}".format([fp]).replace(".0", "")
 	var sp = roundi(S.GetSpeed())
@@ -534,7 +539,7 @@ func UpdateStats(S : BattleShipStats) -> void:
 	DefenceLabel.text = "[color=#7bb0b4]DEF[/color] {0}".format([def]).replace(".0", "")
 
 func ToggleShowTempDamage(t : bool, damage : float, S : BattleShipStats) -> void:
-	var finalHull = S.CurrentHull
+	var finalHull = S.GetCurrentHull()
 	var finalShield = S.Shield
 
 	if (t):
@@ -551,9 +556,9 @@ func ToggleShowTempDamage(t : bool, damage : float, S : BattleShipStats) -> void
 	HullTween.set_trans(Tween.TRANS_QUAD)
 	HullTween.tween_property(HullBar, "value", finalHull, 0.25)
 	HullTween.tween_property(ShieldBar, "value", finalShield, 0.25)
-	HullDamageBar.value = S.CurrentHull
+	HullDamageBar.value = S.GetCurrentHull()
 	ShieldDamageBar.value = S.Shield
-	HullLabel.text = "{0}/{1}".format([roundi(finalHull + finalShield), roundi(S.Hull)]).replace(".0", "")
+	HullLabel.text = "{0}/{1}".format([roundi(finalHull + finalShield), roundi(S.GetMaxHull())]).replace(".0", "")
 
 func SetStatsAnimation(S : BattleShipStats, Friendly : bool) -> void:
 	ShipNameLabel.text = S.Name
@@ -632,6 +637,10 @@ func _on_button_pressed() -> void:
 	OnFallbackPressed.emit()
 
 var tw : Tween
+
+func _on_h_box_container_gui_input(event: InputEvent) -> void:
+	if (event.is_action_pressed("Click")):
+		Clicked.emit()
 
 func _on_panel_container_2_mouse_entered() -> void:
 	if (tw != null):

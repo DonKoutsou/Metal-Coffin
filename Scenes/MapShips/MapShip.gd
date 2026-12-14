@@ -416,6 +416,48 @@ func Damage(amm : float, ShowVisuals : bool = true) -> void:
 	if (IsDead()):
 		Kill()
 
+func SetCondition(amm : float, ShowVisuals : bool = true) -> void:
+	OnShipDamaged.emit(amm, ShowVisuals)
+	Cpt.ConsumeBaseResource(STAT_CONST.STATS.HULL, amm)
+	if (IsDead()):
+		Kill()
+
+func ApplyBattleStats(stats : BattleShipStats) -> void:
+	SetCondition(Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL) - stats.CurrentHull, false)
+	for g in stats.shipParts:
+		g.ApplyDamage()
+
+	FigureOutInventory(Cpt.GetCharacterInventory(), stats.Cards)
+
+#--------------------------------------------------------
+#Make sure to remove all items that their cards have been used
+func FigureOutInventory(CharInv : CharacterInventory, Cards : Array[CardStats]):
+	#get inventory contents, make sure to duplicate so that removing elements doesent fuck with this
+	var Contents = CharInv.GetInventoryContents().duplicate()
+	for It : Item in Contents.keys():
+		if (It is AmmoItem and !CharInv.HasWeapon(It.WType)):
+			continue
+			
+		for g in Contents[It]:
+			#if item doesent provide a card then it def didnt get used
+			if (It.CardProviding.size() > 0):
+				for c in It.CardProviding:
+				#if it did remove it from dictionary and leave ininside inventory
+					var CartToCompare = c.duplicate() as CardStats
+					CartToCompare.Tier = It.Tier
+					
+					var CardToRemove : CardStats
+					for C in Cards:
+						if (C.IsSame(CartToCompare)):
+							CardToRemove = C
+							break
+					if (CardToRemove != null):
+						Cards.erase(CardToRemove)
+					
+				#if it was used and we cant find it in the dictionary then remove it from inventory
+					else:
+						CharInv.RemoveItem(It)
+
 func Kill() -> void:
 	InventoryManager.GetInstance().OnCharacterRemoved(Cpt)
 	OnShipDestroyed.emit(self)
@@ -660,20 +702,25 @@ func GetFuelRangeWithExtraFuel(ExtraFuel : float) -> float:
 func GetBattleStats() -> BattleShipStats:
 	
 	var stats = BattleShipStats.new()
-	stats.Hull = Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL)
-	stats.CurrentHull = Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL)
-	stats.Speed = (Cpt.GetStatCurrentValue(STAT_CONST.STATS.THRUST) * 1000) / Cpt.GetStatFinalValue(STAT_CONST.STATS.WEIGHT)
+	stats.hullData = Cpt.hullData
+	stats.Hull = Cpt.GetStatBaseValue(STAT_CONST.STATS.HULL)
+	stats.CurrentHull = Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL, false)
+	#stats.Speed = (Cpt.GetStatCurrentValue(STAT_CONST.STATS.THRUST) * 1000) / Cpt.GetStatFinalValue(STAT_CONST.STATS.WEIGHT)
 	stats.col = Cpt.col
 	stats.pallete = Cpt.GetHullData().hull_Pallete
-	stats.FirePower = Cpt.GetStatCurrentValue(STAT_CONST.STATS.FIREPOWER)
+	#stats.FirePower = Cpt.GetStatCurrentValue(STAT_CONST.STATS.FIREPOWER)
 	stats.ShipIcon = Cpt.GetHullData().hullTexture
 	for g in Cpt.GetHullData().cardFightHullTextures:
 		stats.cardFightIcons.append(ResourceLoader.load(g))
+	
+	for g in Cpt.GetCharacterInventory().GetShipParts():
+		stats.shipParts.append(g.GetBattleStats())
+	
 	stats.CaptainIcon = Cpt.CaptainPortrait
 	stats.Name = GetShipName()
 	stats.Cards = Cpt.GetCharacterInventory().GetCards()
-	stats.Weight = Cpt.GetStatFinalValue(STAT_CONST.STATS.WEIGHT)
-	stats.MaxShield =  Cpt.GetStatCurrentValue(STAT_CONST.STATS.MAX_SHIELD)
+	stats.Weight = Cpt.GetStatBaseValue(STAT_CONST.STATS.WEIGHT)
+	stats.MaxShield =  Cpt.GetStatBaseValue(STAT_CONST.STATS.MAX_SHIELD)
 	stats.WindPenalty = GetWindPenalty()
 	#stats.Ammo = Cpt.GetCharacterInventory().GetCardAmmo()
 	stats.Funds = Cpt.GetValue()

@@ -610,5 +610,6 @@ scale = Vector2(512, 512)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 
+[connection signal="gui_input" from="HBoxContainer" to="." method="_on_h_box_container_gui_input"]
 [connection signal="mouse_entered" from="HBoxContainer" to="." method="_on_panel_container_2_mouse_entered"]
 [connection signal="mouse_exited" from="HBoxContainer" to="." method="_on_panel_container_2_mouse_exited"]

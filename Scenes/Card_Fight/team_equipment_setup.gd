@@ -237,7 +237,8 @@ func _physics_process(_delta: float) -> void:
 	if (Closest == null):
 		return
 	if (Desc.DescribedItem != Closest.Itm):
-		Desc.SetMerchData(Closest.Itm, [], true)
+		var arr : Array[MapShip] = []
+		Desc.SetMerchData(Closest.Itm, arr, true)
 
 #----------------------------------------------------------------------
 func _on_cancel_button_pressed() -> void:

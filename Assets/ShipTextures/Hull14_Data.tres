@@ -6,4 +6,5 @@
 script = ExtResource("1_gsyeo")
 hullTexture = "uid://1nyfueymoorg"
 hull_Pallete = "uid://dowk5dl1ujud8"
+EngineLocations = PackedVector2Array(0, 0, 250, 250)
 metadata/_custom_type_script = "uid://c4yha6c6o132m"

@@ -38,6 +38,10 @@ class_name Card_Fight
 @export var TargetSelect : CardFightTargetSelection
 #UI for selecting a card to discard
 @export var CardSelect : CardFightDiscardSelection
+
+@export var SlotVisual : ShipSlotVisualiser
+@export var SlotVisualDesc : RichTextLabel
+@export var SlotVisualParent : Control
 #UI for action declaration
 @export var cloudRect : ColorRect
 @export var CloudNoise : FastNoiseLite
@@ -616,6 +620,7 @@ func ShipVizPressed(Ship : BattleShipStats) -> void:
 #/////////////////////////////////////////////////
 
 var GameOver : bool = false
+var ShipInspect : bool = false
 var SurenderResponse : bool = false
 
 signal NewTurnStarted
@@ -733,7 +738,7 @@ func RunShipsTurn(Ship : BattleShipStats) -> void:
 
 ##----------------------------------------------------------------------##
 func OnCardDiscarded(C : Card, manually : bool = false) -> bool:
-	if (GameOver or SurenderResponse):
+	if (GameOver or SurenderResponse or ShipInspect):
 		return false
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")
@@ -757,7 +762,7 @@ func OnCardDiscarded(C : Card, manually : bool = false) -> bool:
 	
 ##----------------------------------------------------------------------##
 func OnCardSelected(C : Card, target : BattleShipStats = null) -> bool:
-	if (GameOver or SurenderResponse):
+	if (GameOver or SurenderResponse or ShipInspect):
 		return false
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")
@@ -988,7 +993,7 @@ func TeamHasFP(team : Array[BattleShipStats]) -> bool:
 
 ##----------------------------------------------------------------------##
 func PlayerActionSelectionEnded() -> void:
-	if (GameOver or SurenderResponse):
+	if (GameOver or SurenderResponse or ShipInspect):
 		return
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")
@@ -1940,7 +1945,7 @@ func GetFightingUnitAmmount(Ships : Array[BattleShipStats]) -> int:
 	for g in Ships:
 		if (g == null):
 			continue
-		if (!g.Convoy and g.FirePower > 0):
+		if (!g.Convoy and g.GetFirePower() > 0):
 			CombatantAmmount += 1
 	
 	return CombatantAmmount
@@ -1988,7 +1993,7 @@ func ShipDamaged(amm : float, shieldAmm : float, Instigator : BattleShipStats, d
 		for g : PassiveAnimationData in AnimData:
 			HandlePassiveModules(g.Performer, g.OriginalCard, g.Targets)
 	
-	if (Ship.CurrentHull <= 0):
+	if (Ship.GetCurrentHull() <= 0):
 		ShipDestroyed(Ship)
 
 ##----------------------------------------------------------------------##
@@ -2036,11 +2041,12 @@ func ShipDestroyed(Ship : BattleShipStats) -> bool:
 		SurenderResponse = false
 		if (res):
 			for g in EnemyCombatants:
-				FundsToWin += g.Funds
+				FundsToWin += roundi(g.Funds * g.GetRemainingHullNormalised())
 			EnemyCasualties.append_array(EnemyCombatants)
 			EnemyCombatants.clear()
+			
 			for g in EnemyReserves:
-				FundsToWin += g.Funds
+				FundsToWin += roundi(g.Funds * g.GetRemainingHullNormalised())
 			EnemyCasualties.append_array(EnemyReserves)
 			EnemyReserves.clear()
 			
@@ -2084,6 +2090,7 @@ func CreateShipVisuals(BattleS : BattleShipStats, Friendly : bool) -> CardFightS
 	
 	ShipVisuals.Hovered.connect(ShipVisualHovered.bind(BattleS))
 	ShipVisuals.Unhovered.connect(ShipVisualUnHovered.bind(BattleS))
+	ShipVisuals.Clicked.connect(ShipVisualClicked.bind(BattleS))
 	ShipVisuals.ActionHovered.connect(ShipActionHovered)
 	ShipVisuals.ActionUnhovered.connect(ShipActionUnhovered)
 	
@@ -2107,6 +2114,19 @@ func CreateShipVisuals(BattleS : BattleShipStats, Friendly : bool) -> CardFightS
 	NewTurnStarted.connect(ShipVisuals.OnNewTurnStarted)
 	
 	return ShipVisuals
+
+func ShipVisualClicked(ship : BattleShipStats) -> void:
+	SlotVisual.cam.zoom = Vector2(0.5, 0.5)
+	SlotVisual.ZoomUpdated()
+	SlotVisual.ConfigureSlotsFromBattleStats(ship)
+	SlotVisualParent.visible = true
+	SlotVisual.grab_focus()
+	SlotVisualDesc.text = ship.GetStatText()
+	ShipInspect = true
+
+func _on_close_visualiser_pressed() -> void:
+	SlotVisualParent.visible = false
+	ShipInspect = false
 
 func ShipVisualHovered(ship : BattleShipStats) -> void:
 	ExternalUI.ShipHovered(ship)
@@ -2219,7 +2239,7 @@ func NotifyFullHandStage2() -> void:
 	HandCountTween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK).set_parallel(true)
 ##----------------------------------------------------------------------##
 func _on_deck_button_pressed() -> void:
-	if (GameOver or SurenderResponse):
+	if (GameOver or SurenderResponse or ShipInspect):
 		ExternalUI.CardDrawFail()
 		return
 	if (SelectingTarget):
@@ -2291,7 +2311,7 @@ func _on_card_hovered_over_ship(t : bool, C : Card, s : BattleShipStats) -> void
 		
 ##----------------------------------------------------------------------##
 func _on_pull_reserves_pressed() -> void:
-	if (GameOver or SurenderResponse):
+	if (GameOver or SurenderResponse or ShipInspect):
 		return
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")
@@ -2312,7 +2332,7 @@ func _on_pull_reserves_pressed() -> void:
 	currentship.SetReserves(0)
 ##----------------------------------------------------------------------##
 func _on_switch_ship_pressed() -> void:
-	if (GameOver or SurenderResponse):
+	if (GameOver or SurenderResponse or ShipInspect):
 		return
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")

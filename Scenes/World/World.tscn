@@ -77,4 +77,3 @@ VillageAmm = 10
 CapitalAmm = 6
 MaxDistance = 8000.0
 SpawningBounds = Vector2(36000, 36000)
-SpawningOffsets = Vector2(18000, -2000)

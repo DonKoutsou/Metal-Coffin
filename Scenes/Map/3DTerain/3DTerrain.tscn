@@ -4,6 +4,9 @@
 [ext_resource type="Shader" uid="uid://dqerqvrf6xaxi" path="res://Shaders/Sky.gdshader" id="3_4tlck"]
 [ext_resource type="PackedScene" uid="uid://ctrfrfcoujnb4" path="res://Scenes/Map/3DTerain/TriDTown.tscn" id="3_yc30l"]
 [ext_resource type="Resource" uid="uid://056ui1umqqh0" path="res://Scenes/EventHandlers/ShipControllerEventHandler.tres" id="4_t450r"]
+[ext_resource type="Texture2D" uid="uid://ceb4xlntsucdl" path="res://Scenes/Map/3DTerain/2k_sun.jpg" id="5_8qr1i"]
+[ext_resource type="FastNoiseLite" uid="uid://dd7ll1b0sinpv" path="res://Shaders/Clouds/CloudNoise.tres" id="5_51go2"]
+[ext_resource type="Texture2D" uid="uid://jexfsumgj6b3" path="res://Scenes/Map/3DTerain/2k_moon.jpg" id="5_wg255"]
 [ext_resource type="Texture2D" uid="uid://cap2yaenaecop" path="res://Assets/ShipTextures/2_Spaceship2_BaseColor.png" id="8_n3feo"]
 [ext_resource type="Texture2D" uid="uid://b0jba4cdv74pa" path="res://Assets/ShipTextures/2_Spaceship2_Normal.png" id="9_rqrwk"]
 [ext_resource type="Texture2D" uid="uid://q2ecrg6xhmgq" path="res://Assets/ShipTextures/2_Spaceship2_OcclusionRoughnessMetallic.png" id="10_qvt2d"]
@@ -14,24 +17,49 @@
 [ext_resource type="PackedScene" uid="uid://b11jmplof2gt4" path="res://Scenes/Map/3DTerain/mesh_instance_3d.tscn" id="14_51go2"]
 [ext_resource type="PackedScene" uid="uid://dkk3hl8k7sp70" path="res://Scenes/Map/3DTerain/Rain.tscn" id="15_4tlck"]
 
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xnugn"]
+width = 256
+height = 256
+noise = ExtResource("5_51go2")
+seamless = true
+invert = true
+in_3d_space = true
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n3feo"]
 shader = ExtResource("3_4tlck")
-shader_parameter/sky_top_color = Color(0.26207095, 0.24119413, 0.21252999, 1)
-shader_parameter/sky_horizon_color = Color(0.20965676, 0.1929553, 0.170024, 1)
+shader_parameter/sky_top_color = Color(0.23575634, 0.21697575, 0.21252999, 1)
+shader_parameter/sky_horizon_color = Color(0.18860507, 0.1735806, 0.170024, 1)
 shader_parameter/inv_sky_curve = 1.5691697086585603
-shader_parameter/ground_bottom_color = Color(0.26207095, 0.24119413, 0.21252999, 1)
-shader_parameter/ground_horizon_color = Color(0.20965676, 0.1929553, 0.170024, 1)
+shader_parameter/ground_bottom_color = Color(0.23575634, 0.21697575, 0.21252999, 1)
+shader_parameter/ground_horizon_color = Color(0.18860507, 0.1735806, 0.170024, 1)
 shader_parameter/inv_ground_curve = 5.034000191615
 shader_parameter/sun_angle_max = 3.0
 shader_parameter/inv_sun_curve = 100.0
 shader_parameter/exposure = 1.0
+shader_parameter/sun_texture = ExtResource("5_8qr1i")
+shader_parameter/use_sun_texture = true
+shader_parameter/sun_radius = 2.00000009430148
+shader_parameter/sun_brightness = 5.0
+shader_parameter/sun_glow_size = 8.454000401565
+shader_parameter/sun_glow_strength = 0.454000021565
+shader_parameter/sun_glow_curve = 8.0
+shader_parameter/moon_texture = ExtResource("5_wg255")
+shader_parameter/use_moon_texture = true
+shader_parameter/moon_radius = 1.00000004680148
+shader_parameter/moon_brightness = 2.000000095
+shader_parameter/moon_glow_size = 3.5270001675325
+shader_parameter/moon_glow_strength = 0.50000002375
+shader_parameter/moon_glow_curve = 1.970000046075
+shader_parameter/moon_rotation = -128.2909975438225
 shader_parameter/add_clouds = true
+shader_parameter/cloud_noise = SubResource("NoiseTexture2D_xnugn")
+shader_parameter/noise_texture_scale = 0.1
 shader_parameter/cloud_scale = 0.15999999642368
 shader_parameter/speed = 0.010000000475
-shader_parameter/cloud_dark = -0.018789720535278276
-shader_parameter/cloud_light = 0.70999998413008
-shader_parameter/cloud_cover = 0.999999977648
-shader_parameter/cloud_alpha = 9.99999977648
+shader_parameter/cloud_dark = -0.040198218822479204
+shader_parameter/cloud_light = 0.13970267176628115
+shader_parameter/cloud_cover = 0.0
+shader_parameter/cloud_alpha = 3.6499999184152
 shader_parameter/sky_tint = 1.0
 shader_parameter/height_offset = 0.150000007125
 shader_parameter/sky_contribution = 0.5
@@ -52,17 +80,17 @@ sky = SubResource("Sky_my31p")
 ambient_light_source = 3
 ambient_light_color = Color(1, 1, 1, 1)
 reflected_light_source = 1
-tonemap_agx_contrast = 2.0
+tonemap_mode = 4
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.26207095, 0.24119413, 0.21252999, 1)
+fog_light_color = Color(0.23575634, 0.21697575, 0.21252999, 1)
 fog_density = 1.0
 fog_sky_affect = 0.0
-fog_height = 100.65
+fog_height = 100.0
 fog_height_density = 0.005
 fog_depth_curve = 0.18946466
 fog_depth_begin = 0.0
-fog_depth_end = 1500.0
+fog_depth_end = 1175.7
 adjustment_enabled = true
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_bbpbo"]
@@ -120,25 +148,28 @@ gravity = Vector3(0, 0, 0)
 radial_segments = 4
 rings = 2
 
-[node name="3dTerrain" type="Node3D" unique_id=425524108 node_paths=PackedStringArray("terain", "cam", "sunLight", "MoonLight", "spotLight", "camRotationPivot", "camPivot", "windRotationPivot", "UIM") groups=["Pausable"]]
+[node name="3dTerrain" type="Node3D" unique_id=425524108 node_paths=PackedStringArray("terain", "camRotationPivot", "camPivot", "windRotationPivot", "UIM", "cam", "sunLight", "MoonLight", "spotLight", "rain_Particles", "dust_Particles", "dust_cloud_Particles") groups=["Pausable"]]
 script = ExtResource("1_6gcdf")
-terain = NodePath("MeshInstance3D")
-cam = NodePath("CamPivor/CamRotPivot/Camera3D")
 townScene = ExtResource("3_yc30l")
-sunLight = NodePath("DirectionalLight3D")
-MoonLight = NodePath("DirectionalLight3D2")
-env = SubResource("Environment_1vivr")
-spotLight = NodePath("CamPivor/CamRotPivot/Camera3D/SpotLight3D")
+ControllerEvH = ExtResource("4_t450r")
+TopoColor = Color(0.26700002, 0.2868, 0.3, 1)
+terainSize = 8077
+terainRes = 75
+terainHeight = 300
+curTime = 0.925
+terain = NodePath("MeshInstance3D")
 camRotationPivot = NodePath("CamPivor/CamRotPivot")
 camPivot = NodePath("CamPivor")
 windRotationPivot = NodePath("CamPivor/WindRotPivot")
 UIM = NodePath("TriDUiMan")
-TopoColor = Color(0.26700002, 0.2868, 0.3, 1)
-ControllerEvH = ExtResource("4_t450r")
-curTime = 20.645
-terainSize = 8077
-terainRes = 75
-terainHeight = 300
+cam = NodePath("CamPivor/CamRotPivot/Camera3D")
+env = SubResource("Environment_1vivr")
+sunLight = NodePath("DirectionalLight3D")
+MoonLight = NodePath("DirectionalLight3D2")
+spotLight = NodePath("CamPivor/CamRotPivot/Camera3D/SpotLight3D")
+rain_Particles = NodePath("CamPivor/GPUParticles3D3")
+dust_Particles = NodePath("CamPivor/WindRotPivot/GPUParticles3D")
+dust_cloud_Particles = NodePath("CamPivor/WindRotPivot/GPUParticles3D2")
 
 [node name="CamPivor" type="Node3D" parent="." unique_id=247184554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3163.8936, 184.42905, -2916.8374)
@@ -191,9 +222,9 @@ cast_shadow = 0
 [node name="GPUParticles3D3" parent="CamPivor" unique_id=1381331229 instance=ExtResource("15_4tlck")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1896535191]
-transform = Transform3D(-1.2461598e-08, 0.4174705, 0.9086904, 1.3720845e-07, 0.9086904, -0.4174705, -1, 1.1947763e-07, -6.8604216e-08, 0, 0, 0)
-visible = false
-light_color = Color(0.31448513, 0.26531354, 0.21252999, 1)
+transform = Transform3D(7.54688e-08, 0.9998072, 0.019633742, 2.964613e-09, 0.019633742, -0.9998072, -1, 7.5512446e-08, -1.4823064e-09, 0, 0, 0)
+light_color = Color(0.2829076, 0.23867333, 0.21252999, 1)
+light_energy = 0.0
 light_angular_distance = 6.0
 light_specular = 0.0
 light_bake_mode = 0
@@ -201,8 +232,8 @@ shadow_caster_mask = 4293935105
 directional_shadow_mode = 0
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1929997284]
-transform = Transform3D(-4.371139e-08, -0.4174706, 0.90869045, 0, 0.90869045, 0.4174706, -1, 1.8248219e-08, -3.972012e-08, 0, 0, 0)
-light_color = Color(0.26207095, 0.24119413, 0.22315648, 1)
+transform = Transform3D(-4.371139e-08, -0.99980724, 0.019633656, 0, 0.019633656, 0.99980724, -1, 4.370296e-08, -8.582144e-10, 0, 0, 0)
+light_color = Color(0.23575634, 0.21697575, 0.22315648, 1)
 light_angular_distance = 3.0
 light_specular = 0.0
 light_bake_mode = 0

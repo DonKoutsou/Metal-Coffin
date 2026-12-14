@@ -455,12 +455,7 @@ func CardFightEnded(Survivors : Array[BattleShipStats], won : bool, wondFunds : 
 		for Surv in Survivors:
 			var Nam = Surv.Name
 			if (Unit.GetShipName() == Nam):
-				Unit.Damage(Unit.Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL) - Surv.CurrentHull, false)
-				if (Unit is PlayerDrivenShip):
-					FigureOutInventory(Unit.Cpt.GetCharacterInventory(), Surv.Cards)
-				else: if (Unit.IsDead()):
-					Unit.DestroyEnemyDebry()
-					
+				Unit.ApplyBattleStats(Surv)
 				Survived = true
 				break
 		if (!Survived):
@@ -651,34 +646,7 @@ func HappeningFinished(Recruited : bool, CapmaignFin : bool, Events : Array[Over
 		
 	OnShipLanded(Ship, true)
 
-#--------------------------------------------------------
-#Make sure to remove all items that their cards have been used
-func FigureOutInventory(CharInv : CharacterInventory, Cards : Array[CardStats]):
-	#get inventory contents, make sure to duplicate so that removing elements doesent fuck with this
-	var Contents = CharInv.GetInventoryContents().duplicate()
-	for It : Item in Contents.keys():
-		if (It is AmmoItem and !CharInv.HasWeapon(It.WType)):
-			continue
-			
-		for g in Contents[It]:
-			#if item doesent provide a card then it def didnt get used
-			if (It.CardProviding.size() > 0):
-				for c in It.CardProviding:
-				#if it did remove it from dictionary and leave ininside inventory
-					var CartToCompare = c.duplicate() as CardStats
-					CartToCompare.Tier = It.Tier
-					
-					var CardToRemove : CardStats
-					for C in Cards:
-						if (C.IsSame(CartToCompare)):
-							CardToRemove = C
-							break
-					if (CardToRemove != null):
-						Cards.erase(CardToRemove)
-					
-				#if it was used and we cant find it in the dictionary then remove it from inventory
-					else:
-						CharInv.RemoveItem(It)
+
 
 #---------------------------------------------------
 #Save data
