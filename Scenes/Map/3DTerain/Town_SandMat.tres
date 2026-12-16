@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dckopht84ga26"]
 
-[ext_resource type="Shader" uid="uid://6p3ltlqga14h" path="res://Scenes/Map/3DTerain/TriDTown.gdshader" id="1_60fx6"]
+[ext_resource type="Shader" uid="uid://6p3ltlqga14h" path="res://Shaders/TriDTown.gdshader" id="1_60fx6"]
 [ext_resource type="Texture2D" uid="uid://4g7x31f80h3k" path="res://Assets/Sand/Ground033_1K-PNG_Color.png" id="2_t0xrj"]
 [ext_resource type="Texture2D" uid="uid://dhxehvurtpqsh" path="res://Scenes/Map/WeatherMan/Noises/Ground/MaskGradientTexture.tres" id="2_w6mgw"]
 [ext_resource type="Texture2D" uid="uid://cgv0gmhv2v36u" path="res://Assets/Sand/Rock062_1K-PNG_AmbientOcclusion.png" id="3_ivvsv"]

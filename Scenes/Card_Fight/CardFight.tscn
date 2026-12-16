@@ -30,7 +30,7 @@ content_margin_top = 10.0
 content_margin_right = 10.0
 content_margin_bottom = 10.0
 
-[node name="CardFight" type="Control" unique_id=488380150 node_paths=PackedStringArray("SelectedCardPlecement", "AnimationPlecement", "EnemyShipVisualPlecement", "PlayerShipVisualPlecement", "TargetSelect", "CardSelect", "SlotVisual", "SlotVisualDesc", "SlotVisualParent", "cloudRect", "PlayerFleetSizeLabel", "EnemyFleetSizeLabel", "CurrentPlayerLabel") groups=["CardFight"]]
+[node name="CardFight" type="Control" unique_id=488380150 node_paths=PackedStringArray("SelectedCardPlecement", "AnimationPlecement", "EnemyShipVisualPlecement", "PlayerShipVisualPlecement", "TargetSelect", "CardSelect", "SlotVisual", "SlotVisualDesc", "SlotVisualParent", "SlotVisualEffectParent", "cloudRect", "PlayerFleetSizeLabel", "EnemyFleetSizeLabel", "CurrentPlayerLabel") groups=["CardFight"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,9 +54,10 @@ EnemyShipVisualPlecement = NodePath("VBoxContainer4/VBoxContainer3/EnemyShipPlec
 PlayerShipVisualPlecement = NodePath("VBoxContainer4/VBoxContainer2/PlayerShipPlecement")
 TargetSelect = NodePath("TargetSelect")
 CardSelect = NodePath("CardSelect")
-SlotVisual = NodePath("ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer/PanelContainer/ShipSlotVisualiser")
-SlotVisualDesc = NodePath("ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer")
+SlotVisual = NodePath("ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2/PanelContainer/ShipSlotVisualiser")
+SlotVisualDesc = NodePath("ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer2/VBoxContainer")
 SlotVisualParent = NodePath("ColorRect2")
+SlotVisualEffectParent = NodePath("ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer2/VBoxContainer")
 cloudRect = NodePath("Clouds")
 CloudNoise = ExtResource("6_fwh7v")
 PlayerFleetSizeLabel = NodePath("Label2")
@@ -355,7 +356,8 @@ script = ExtResource("24_d8sco")
 metadata/_custom_type_script = "uid://bm68ow8pgjukx"
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=1581161404]
-z_index = 10
+visible = false
+z_index = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -370,41 +372,50 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 64.0
-offset_top = 124.0
+offset_top = 103.0
 offset_right = -64.0
-offset_bottom = -124.0
+offset_bottom = -103.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ColorRect2/PanelContainer2" unique_id=239283608]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="ColorRect2/PanelContainer2/VBoxContainer" unique_id=1550096590]
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect2/PanelContainer2/VBoxContainer" unique_id=951720250]
 layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1550096590]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "SHIP ANALYSIS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="VBoxContainer" parent="ColorRect2/PanelContainer2/VBoxContainer" unique_id=184580079]
+[node name="CloseVisualiser" type="Button" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1082921191]
+custom_minimum_size = Vector2(34.465, 0)
+layout_mode = 2
+text = "X"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ColorRect2/PanelContainer2/VBoxContainer" unique_id=1127762541]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PanelContainer" type="PanelContainer" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=2043671789]
+[node name="VBoxContainer2" type="VBoxContainer" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2" unique_id=1172212025]
 layout_mode = 2
-size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=723205757]
+layout_mode = 2
+text = "Stats"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1328623630]
+layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = ExtResource("18_6bokn")
 
-[node name="ShipSlotVisualiser" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer/PanelContainer" unique_id=178148156 instance=ExtResource("18_fkta7")]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="PanelContainer2" type="PanelContainer" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1328623630]
-layout_mode = 2
-theme_override_styles/panel = ExtResource("18_6bokn")
-
-[node name="VBoxContainer" type="RichTextLabel" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer/PanelContainer2" unique_id=1054902427]
-custom_minimum_size = Vector2(150, 0)
+[node name="VBoxContainer" type="RichTextLabel" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer2" unique_id=1054902427]
+custom_minimum_size = Vector2(85, 0)
 layout_mode = 2
 bbcode_enabled = true
 text = "dwdwadwa"
@@ -412,9 +423,34 @@ fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CloseVisualiser" type="Button" parent="ColorRect2/PanelContainer2/VBoxContainer" unique_id=1082921191]
+[node name="PanelContainer" type="PanelContainer" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2" unique_id=2043671789]
 layout_mode = 2
-text = "Close"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("18_6bokn")
+
+[node name="ShipSlotVisualiser" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2/PanelContainer" unique_id=178148156 instance=ExtResource("18_fkta7")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2" unique_id=25454822]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=850733932]
+layout_mode = 2
+text = "Effects"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1111375138]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("18_6bokn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer2" unique_id=1030544645]
+layout_mode = 2
+alignment = 1
 
 [node name="Control" type="Control" parent="." unique_id=412634086]
 z_index = 1
@@ -432,4 +468,4 @@ position = Vector2(459, 327)
 current = true
 
 [connection signal="pressed" from="TargetSelect/VBoxContainer/Button" to="TargetSelect" method="_on_button_pressed"]
-[connection signal="pressed" from="ColorRect2/PanelContainer2/VBoxContainer/CloseVisualiser" to="." method="_on_close_visualiser_pressed"]
+[connection signal="pressed" from="ColorRect2/PanelContainer2/VBoxContainer/HBoxContainer/CloseVisualiser" to="." method="_on_close_visualiser_pressed"]

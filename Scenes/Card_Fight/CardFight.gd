@@ -42,6 +42,7 @@ class_name Card_Fight
 @export var SlotVisual : ShipSlotVisualiser
 @export var SlotVisualDesc : RichTextLabel
 @export var SlotVisualParent : Control
+@export var SlotVisualEffectParent : Control
 #UI for action declaration
 @export var cloudRect : ColorRect
 @export var CloudNoise : FastNoiseLite
@@ -1017,8 +1018,9 @@ func PlayerActionSelectionEnded() -> void:
 	
 	var cardsToDiscard = ExternalUI.GetPlayerCardPlecement().get_children()
 	if (cardsToDiscard.size() > 0):
-		ExternalUI.MergeCardsInHand()
-		await Helper.wait(0.25)
+		if (cardsToDiscard.size() > 1): 
+			ExternalUI.MergeCardsInHand()
+			await Helper.wait(0.25)
 
 		for g in range(cardsToDiscard.size() - 1, -1, -1):
 			var card : Card = cardsToDiscard[g]
@@ -2123,11 +2125,18 @@ func ShipVisualClicked(ship : BattleShipStats) -> void:
 	SlotVisual.grab_focus()
 	SlotVisualDesc.text = ship.GetStatText()
 	ShipInspect = true
+	
+	var effects : Array[TextureRect] = ship.ShipViz.GetEffects()
+	for g in effects:
+		SlotVisualEffectParent.add_child(g)
+	
 
 func _on_close_visualiser_pressed() -> void:
 	SlotVisualParent.visible = false
 	ShipInspect = false
-
+	for g in SlotVisualEffectParent.get_children():
+		g.queue_free()
+	
 func ShipVisualHovered(ship : BattleShipStats) -> void:
 	ExternalUI.ShipHovered(ship)
 

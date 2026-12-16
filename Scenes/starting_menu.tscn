@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://cmkc6lix20rjb" path="res://Scenes/MapShips/Trail_Line/trail_line.gd" id="8_eb1s8"]
 [ext_resource type="Texture2D" uid="uid://ev8n5tjqls2e" path="res://Assets/ShipTextures/Hull2.png" id="9_j43p8"]
 [ext_resource type="Texture2D" uid="uid://b63k578u1lf5e" path="res://Assets/ShipTextures/Hull3.png" id="11_23r0g"]
+[ext_resource type="Shader" uid="uid://uyj0j0xxpobb" path="res://Scenes/OverCloudShadow.gdshader" id="11_t54ed"]
+[ext_resource type="Texture2D" uid="uid://bltj8hktgnom6" path="res://Shaders/Clouds/StartingMenuCloudMaskTexture.tres" id="12_qskuh"]
 [ext_resource type="Material" uid="uid://c43qdgvsab5kq" path="res://Shaders/Clouds/CloudsStartingMenu.tres" id="12_t54ed"]
 [ext_resource type="Texture2D" uid="uid://f727c3anmat7" path="res://Assets/Logos/tbrender.png" id="14_61hxs"]
 [ext_resource type="Texture2D" uid="uid://b3g3ju4xwuygm" path="res://Assets/UIPiecies/Light.png" id="15_7x35f"]
@@ -46,6 +48,22 @@ point_count = 2
 interpolation_color_space = 1
 offsets = PackedFloat32Array(0, 0.719685, 1)
 colors = PackedColorArray(1, 1, 1, 0.5, 1, 1, 1, 0.5, 0.313, 0.313, 0.313, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xl3v3"]
+shader = ExtResource("11_t54ed")
+shader_parameter/noise_texture = ExtResource("12_qskuh")
+shader_parameter/shadow_text = ExtResource("14_61hxs")
+shader_parameter/shadow_tex_scale = Vector2(2.83, 4.4)
+shader_parameter/shadow_tex_offset = Vector2(-0.325, -0.379)
+shader_parameter/density = 1.0000000475
+shader_parameter/Camera_Offset = Vector2(0, 0)
+shader_parameter/Offset = Vector2(-7.092659, 7.092659)
+shader_parameter/WindDir = Vector2(0, 0)
+shader_parameter/Light = 1.355
+shader_parameter/Alpha = 0.04
+shader_parameter/LOD = 4.0
+shader_parameter/shadow_parallax_amount = -0.04
+shader_parameter/rotation_angle = -1.0
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yrlew"]
 light_mode = 1
@@ -87,7 +105,7 @@ canvas_item_default_texture_filter = 2
 audio_listener_enable_2d = true
 positional_shadow_atlas_size = 0
 positional_shadow_atlas_16_bits = false
-size = Vector2i(617, 430)
+size = Vector2i(1262, 879)
 size_2d_override = Vector2i(925, 644)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -229,6 +247,19 @@ offset_bottom = 725.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="TextureRect4" type="ColorRect" parent="SubViewportContainer/SubViewport/Clouds" unique_id=1319655145]
+texture_filter = 1
+material = SubResource("ShaderMaterial_xl3v3")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 6
+color = Color(0, 0, 0, 0.5372549)
+
 [node name="TextureRect3" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=1004158259]
 anchors_preset = 15
 anchor_right = 1.0
@@ -237,25 +268,6 @@ offset_left = 31.222229
 offset_top = 38.0
 offset_right = -33.22223
 offset_bottom = -104.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 8
-size_flags_vertical = 6
-texture = ExtResource("14_61hxs")
-expand_mode = 1
-
-[node name="TextureRect3" type="TextureRect" parent="SubViewportContainer/SubViewport/TextureRect3" unique_id=1889635855]
-self_modulate = Color(0, 0, 0, 0.6)
-show_behind_parent = true
-light_mask = 0
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 10.0
-offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 8
@@ -427,7 +439,7 @@ texture = ExtResource("3_s86m3")
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 1
-text = "Demo Version 0.61"
+text = "Demo Version v0.8.15"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -703,7 +715,7 @@ texture = ExtResource("42_67h1o")
 expand_mode = 1
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=826289740]
-color = Color(0.055147856, 0.05514788, 0.05514785, 1)
+color = Color(0.05490196, 0.05490196, 0.05490196, 1)
 
 [node name="AlarmLight2" type="PointLight2D" parent="." unique_id=368259133]
 unique_name_in_owner = true

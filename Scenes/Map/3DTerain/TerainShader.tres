@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bf55jfbtq8dwk"]
 
-[ext_resource type="Shader" uid="uid://dwpjb1dhje12t" path="res://Scenes/Map/3DTerain/3DTerrain.gdshader" id="1_siobw"]
+[ext_resource type="Shader" uid="uid://dwpjb1dhje12t" path="res://Shaders/3DTerrain.gdshader" id="1_siobw"]
 [ext_resource type="Texture2D" uid="uid://bibx4kf5ern4i" path="res://Assets/Sand/Ground055S_1K-PNG_NormalGL.png" id="2_0goy8"]
 [ext_resource type="Texture2D" uid="uid://75kbw3w7vl4i" path="res://Assets/Sand/Ground080_1K-PNG_NormalGL.png" id="4_3tssw"]
 [ext_resource type="Texture2D" uid="uid://cuyopb6vo0rnu" path="res://Assets/Sand/Rock062_1K-PNG_NormalGL.png" id="4_hm7bf"]
@@ -12,34 +12,18 @@
 [ext_resource type="Gradient" uid="uid://dhwvlder62dkh" path="res://Scenes/Map/WeatherMan/Noises/Topography/Gradients/3D_Tex_Grad.tres" id="11_eus13"]
 [ext_resource type="Texture2D" uid="uid://dhxehvurtpqsh" path="res://Scenes/Map/WeatherMan/Noises/Ground/MaskGradientTexture.tres" id="12_3tssw"]
 [ext_resource type="Texture2D" uid="uid://cgv0gmhv2v36u" path="res://Assets/Sand/Rock062_1K-PNG_AmbientOcclusion.png" id="12_k78xa"]
-[ext_resource type="Gradient" uid="uid://c0qahrufpausy" path="res://Scenes/Map/WeatherMan/Noises/Topography/Gradients/SeaGrad.tres" id="15_3tssw"]
-[ext_resource type="Texture2D" uid="uid://c1q2m1rfiefc7" path="res://Assets/Sand/Water.png" id="16_3tssw"]
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_st4gk"]
 gradient = ExtResource("11_eus13")
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_n3feo"]
-frequency = 0.0007
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4tlck"]
-noise = SubResource("FastNoiseLite_n3feo")
-seamless = true
-seamless_blend_skirt = 1.0
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_kriax"]
-gradient = ExtResource("15_3tssw")
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_siobw")
 shader_parameter/PathIn = 0.00999999977648
-shader_parameter/H = Vector2(300, 1)
-shader_parameter/startingLOD = -4.0
-shader_parameter/LOD = 0.125
-shader_parameter/maskLOD = 0.003
+shader_parameter/terain_height = 300.0
+shader_parameter/startingLOD = -3.955
 shader_parameter/PathLOD = 0.01
-shader_parameter/Fade = true
-shader_parameter/b = 1.0
+shader_parameter/of = Vector2(0, 1)
 shader_parameter/GroundTexture = ExtResource("6_my31p")
 shader_parameter/GroundNormalTexture = ExtResource("4_hm7bf")
 shader_parameter/Scale1 = Vector2(10, 10)
@@ -57,19 +41,4 @@ shader_parameter/gr = SubResource("GradientTexture1D_st4gk")
 shader_parameter/MaskGr = ExtResource("12_3tssw")
 shader_parameter/NormalD = 1.0
 shader_parameter/ground_dip = ExtResource("12_k78xa")
-shader_parameter/dispScale = Vector2(10, 10)
-shader_parameter/dispAmm = 0.00999999977648
-shader_parameter/WaterDispAmm = 0.00999999977648
-shader_parameter/of = Vector2(0, 1)
-shader_parameter/topoAlb = SubResource("GradientTexture1D_kriax")
-shader_parameter/albedo = Color(0.44640002, 0.58527994, 0.62, 1)
-shader_parameter/water_texture1 = ExtResource("16_3tssw")
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_4tlck")
-shader_parameter/scroll_speed1 = Vector2(0.05, 0)
-shader_parameter/scroll_speed2 = Vector2(-0.03, 0)
-shader_parameter/blend_factor = 0.5
-shader_parameter/scale1 = Vector2(150, 150)
-shader_parameter/scale2 = Vector2(200, 200)
-shader_parameter/wave_strength = 1.0
-shader_parameter/wave_scale = 0.02
-shader_parameter/TimeMulti = 2.0000000298024
+shader_parameter/ground_dip_displacement_ammount = 0.01999999955296

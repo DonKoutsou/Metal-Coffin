@@ -22,7 +22,7 @@ class_name DTerain
 @export var windRotationPivot : Node3D
 @export var UIM : TriDUiMan
 @export var cam : Camera3D
-
+@export var WorldClutter : Node3D
 @export_group("Enviroment")
 @export var env : Environment
 @export var sunLight : DirectionalLight3D
@@ -129,10 +129,9 @@ func get_mouse_world_position() -> Vector3:
 
 #---------------------------------------------------
 func _physics_process(delta: float) -> void:
-
-	#if (Engine.is_editor_hint()):
-		#
-		#camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
+	if (Engine.is_editor_hint()):
+		
+		camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
 		
 	terain.position = Vector3(snapped(camPivot.position.x - terainSize / 2.0, terainSize / terainRes),0,snapped(camPivot.position.z - terainSize / 2.0, terainSize / terainRes))
 	
@@ -212,6 +211,7 @@ func ToggleTopographicalView(t : bool) -> void:
 	ToggleParticleVisibility(!t)
 	env.fog_enabled = !t
 	isTopo = t
+	WorldClutter.visible = !t
 
 #---------------------------------------------------
 func ToggleParticleVisibility(t : bool) -> void:
@@ -252,7 +252,7 @@ func ChangeRainAmm(amm : float) -> void:
 
 #---------------------------------------------------
 func UpdateZoom(z : float) -> void:
-	zoom = clamp(zoom * (1 - z), 10, 75)
+	zoom = clamp(zoom * (1 - z), 10, 45)
 	cam.fov = zoom
 	get_tree().call_group("ZoomAffected3D", "UpdateTriDCameraZoom", zoom)
 	

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://tmpsb1647trv"]
 
 [ext_resource type="Script" uid="uid://dfwnfv4dc0ekm" path="res://Scenes/Map/WeatherMan/Noises/noise_generators.gd" id="1_0kodu"]
-[ext_resource type="Material" uid="uid://lm8ajdrv60kh" path="res://Scenes/Map/topo_Mat.tres" id="1_agvt4"]
+[ext_resource type="Material" uid="uid://lm8ajdrv60kh" path="res://Shaders/topo_Mat.tres" id="1_agvt4"]
 [ext_resource type="Texture2D" uid="uid://bov4rlc4c7gu5" path="res://Scenes/Map/WeatherMan/Noises/Ground/GroundNoiseTexture.tres" id="3_5761p"]
 [ext_resource type="Texture2D" uid="uid://da4tf64c83v37" path="res://Scenes/Map/WeatherMan/Noises/Ground/SeaMask.png" id="3_hfulp"]
 [ext_resource type="Texture2D" uid="uid://g7nknr25fuuq" path="res://Scenes/Map/WeatherMan/Noises/Topography/HighFDetails.tres" id="4_hfulp"]

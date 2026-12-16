@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d1vp2841jrhbs"]
 
-[ext_resource type="Material" uid="uid://lm8ajdrv60kh" path="res://Scenes/Map/topo_Mat.tres" id="1_fddwx"]
+[ext_resource type="Material" uid="uid://lm8ajdrv60kh" path="res://Shaders/topo_Mat.tres" id="1_fddwx"]
 [ext_resource type="Script" uid="uid://cgli52vwau8wk" path="res://Scenes/Map/topography_map.gd" id="2_1cruf"]
 
 [sub_resource type="Image" id="Image_fddwx"]

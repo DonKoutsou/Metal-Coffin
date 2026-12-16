@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://3ry1vwlq8lr7" path="res://Assets/Creds/AmbientCGLOGO.png" id="6_uah1q"]
 [ext_resource type="FontFile" uid="uid://d3evvotf2wqa3" path="res://MetalEngineBase/Fonts/Play-Bold.ttf" id="7_803yc"]
 [ext_resource type="Texture2D" uid="uid://du2pc7ffalqa0" path="res://Assets/Creds/FMOD Logo White - Transparent Background.png" id="9_1wbrc"]
+[ext_resource type="Texture2D" uid="uid://dksmrt40j6lxd" path="res://Assets/Creds/header_logo.png" id="9_j6nef"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
 bg_color = Color(0, 0, 0, 0.7254902)
@@ -17,7 +18,6 @@ bg_color = Color(0, 0, 0, 0.7254902)
 bg_color = Color(1, 0.7647059, 0.08235294, 1)
 
 [node name="Credits" type="Control" unique_id=392640743]
-clip_contents = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -66,6 +66,11 @@ size_flags_horizontal = 6
 size_flags_vertical = 3
 theme_override_constants/separation = 10
 alignment = 1
+
+[node name="Control4" type="Control" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=123582784]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1848319746]
 custom_minimum_size = Vector2(0, 60)
@@ -128,6 +133,7 @@ uri = "https://linktr.ee/hidris.uiux"
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
 text = "Rcpxl - Ship Icons"
 underline = 1
 uri = "https://www.fiverr.com/anantapxl18"
@@ -244,7 +250,7 @@ theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 4
 theme_override_constants/shadow_outline_size = 0
 theme_override_font_sizes/font_size = 30
-text = "Textures used"
+text = "Textures used from"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -270,16 +276,28 @@ stretch_mode = 5
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 0.7647059, 0.08235294, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "Game-Icons.net"
 underline = 1
 uri = "https://game-icons.net"
+
+[node name="LinkButton8" type="LinkButton" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=572947527]
+custom_minimum_size = Vector2(500, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+uri = "https://www.solarsystemscope.com"
+
+[node name="TextureRect3" type="TextureRect" parent="VBoxContainer/ScrollContainer/VBoxContainer/LinkButton8" unique_id=374946770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_j6nef")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel3" type="Panel" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=629569054]
 custom_minimum_size = Vector2(0, 2)
@@ -301,11 +319,6 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 0.7647059, 0.08235294, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "kenny.nl"
@@ -336,6 +349,6 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Control3" type="Control" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=407890701]
-visible = false
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_vertical = 3

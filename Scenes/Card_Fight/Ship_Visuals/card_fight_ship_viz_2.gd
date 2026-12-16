@@ -427,8 +427,8 @@ func PassiveAdded(C : CardStats) -> void:
 	
 	TexNode.custom_minimum_size = Vector2(38,22)
 	TexNode.mouse_filter = Control.MOUSE_FILTER_PASS
-	TexNode.mouse_entered.connect(OnActionHovered.bind(C))
-	TexNode.mouse_exited.connect(OnActionUnhovered.bind())
+	TexNode.mouse_entered.connect(OnActionHovered.bind(C), CONNECT_PERSIST)
+	TexNode.mouse_exited.connect(OnActionUnhovered.bind(), CONNECT_PERSIST)
 	TexNode.modulate = Color("f58800ff")
 	passiveTextures.append(TexNode)
 	PassiveParent.add_child(TexNode)
@@ -443,14 +443,24 @@ func TauntAdded(C : CardStats) -> void:
 	
 	tauntTexture.custom_minimum_size = Vector2(38,22)
 	tauntTexture.mouse_filter = Control.MOUSE_FILTER_PASS
-	tauntTexture.mouse_entered.connect(OnActionHovered.bind(C))
-	tauntTexture.mouse_exited.connect(OnActionUnhovered.bind())
+	tauntTexture.mouse_entered.connect(OnActionHovered.bind(C), CONNECT_PERSIST)
+	tauntTexture.mouse_exited.connect(OnActionUnhovered.bind(), CONNECT_PERSIST)
 	tauntTexture.modulate = Color("ff3c22")
 	PassiveParent.add_child(tauntTexture)
 
 func ClearTaunt() -> void:
 	tauntTexture.queue_free()
 	tauntTexture = null
+
+func GetEffects() -> Array[TextureRect]:
+	var effects : Array[TextureRect] = []
+	for g in PassiveParent.get_children():
+		var dup : TextureRect = g.duplicate(DUPLICATE_DEFAULT | DUPLICATE_SIGNALS)
+		effects.append(dup)
+		
+		#dup.mouse_entered.connect(OnActionHovered.bind(C))
+		#dup.mouse_exited.connect(OnActionUnhovered.bind())
+	return effects
 
 func BlockAdded(C : CardStats) -> void:
 	if (blockTexture):
@@ -462,11 +472,11 @@ func BlockAdded(C : CardStats) -> void:
 	
 	blockTexture.custom_minimum_size = Vector2(38,22)
 	blockTexture.mouse_filter = Control.MOUSE_FILTER_PASS
-	blockTexture.mouse_entered.connect(OnActionHovered.bind(C))
-	blockTexture.mouse_exited.connect(OnActionUnhovered.bind())
+	blockTexture.mouse_entered.connect(OnActionHovered.bind(C), CONNECT_PERSIST)
+	blockTexture.mouse_exited.connect(OnActionUnhovered.bind(), CONNECT_PERSIST)
 	blockTexture.modulate = Color("ff3c22")
 	PassiveParent.add_child(blockTexture)
-
+	
 func ClearBlock() -> void:
 	blockTexture.queue_free()
 	blockTexture = null

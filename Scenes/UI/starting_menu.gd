@@ -1,3 +1,4 @@
+@tool
 extends CanvasLayer
 
 class_name StartingMenu
@@ -50,6 +51,9 @@ func _physics_process(_delta: float) -> void:
 	CloudOffset += Vector2(-0.0001, 0.0001)
 	cloudNoise.offset.z += 0.01
 	cloudmat.set_shader_parameter("Offset", CloudOffset)
+	
+	var shadowmat : ShaderMaterial = $SubViewportContainer/SubViewport/Clouds/TextureRect4.material
+	shadowmat.set_shader_parameter("Offset", CloudOffset)
 
 func DoLights() -> void:
 	var HasPro = await SaveLoadManager.SaveExists(SaveLoadManager.GetSaveLoc() + "/PrologueSavedGame.tres")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0c14wvj6sua0"]
 
-[ext_resource type="Shader" uid="uid://5fnnggpwl6km" path="res://Scenes/Map/3DTerain/DustParticles.gdshader" id="1_eh6uq"]
+[ext_resource type="Shader" uid="uid://5fnnggpwl6km" path="res://Shaders/DustParticles.gdshader" id="1_eh6uq"]
 [ext_resource type="Texture2D" uid="uid://dic62egg7dtn4" path="res://Assets/Particles/smoke_02.png" id="2_oxqxj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oxqxj"]

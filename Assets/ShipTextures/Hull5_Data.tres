@@ -6,4 +6,9 @@
 script = ExtResource("1_f53pd")
 hullTexture = "uid://bx78x3avxyhmf"
 hull_Pallete = "uid://dstvpe2unm78q"
+WeaponSlotLocations = PackedVector2Array(28, 50)
+FuelTankLocations = PackedVector2Array(28, 28)
+EngineLocations = PackedVector2Array(28, 15)
+SensorLocations = PackedVector2Array(24, 28)
+FortificationLocations = PackedVector2Array(32, 28)
 metadata/_custom_type_script = "uid://c4yha6c6o132m"

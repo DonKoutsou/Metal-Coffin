@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ch28kdo2pv6ta"]
 
-[ext_resource type="Shader" uid="uid://yrc40y0r8y6y" path="res://Scenes/Map/StormShader.gdshader" id="1_8ickh"]
+[ext_resource type="Shader" uid="uid://yrc40y0r8y6y" path="res://Shaders/StormShader.gdshader" id="1_8ickh"]
 [ext_resource type="Texture2D" uid="uid://bpghre0s4hi8" path="res://Scenes/Map/WeatherMan/Noises/Weather/weathernoise.tres" id="2_8ickh"]
 [ext_resource type="Script" uid="uid://bdn5v3wan8hys" path="res://Scenes/Map/WeatherMan/weather_manager.gd" id="4_3wj3p"]
 [ext_resource type="Resource" uid="uid://dblsu2gs81rs6" path="res://Scenes/EventHandlers/UIEventH.tres" id="5_0w5h3"]

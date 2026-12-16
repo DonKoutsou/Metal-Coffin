@@ -7,4 +7,7 @@ script = ExtResource("1_e46gd")
 hullTexture = "uid://7h4uf5rwddw6"
 cardFightHullTextures = Array[String](["uid://cfdvwoeixqqn4", "uid://cwangywjpsjvb", "uid://buysn41idx8n"])
 hull_Pallete = "uid://iw5beh3sjcpl"
+FuelTankLocations = PackedVector2Array(68, 105, 82, 105)
+EngineLocations = PackedVector2Array(75, 10)
+FortificationLocations = PackedVector2Array(75, 90)
 metadata/_custom_type_script = "uid://c4yha6c6o132m"

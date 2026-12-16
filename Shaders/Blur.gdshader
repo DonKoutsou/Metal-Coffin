@@ -1,8 +1,7 @@
 
 shader_type spatial;
 
-render_mode unshaded, fog_disabled, cull_disabled,
-    depth_draw_never, depth_test_disabled;
+render_mode unshaded, fog_disabled, cull_front,depth_draw_never, depth_test_disabled;
 
 uniform sampler2D screen_texture :
     hint_screen_texture, repeat_disable, filter_linear;

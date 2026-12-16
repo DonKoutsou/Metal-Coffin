@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://ylp0ab88vpy8"]
 
-[ext_resource type="Shader" uid="uid://dri1tg43herg" path="res://Scenes/Map/MapBG.gdshader" id="1_66mk7"]
+[ext_resource type="Shader" uid="uid://dri1tg43herg" path="res://Scenes/MapShips/MapBG.gdshader" id="1_66mk7"]
 [ext_resource type="Gradient" uid="uid://bv1iymd8vyj6y" path="res://Scenes/Map/WeatherMan/Noises/Topography/Gradients/Topology_Grad.tres" id="3_l2w2l"]
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_6fxrg"]
