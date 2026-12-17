@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ctrfrfcoujnb4" path="res://Scenes/Map/3DTerain/TriDTown.tscn" id="3_yc30l"]
 [ext_resource type="Resource" uid="uid://056ui1umqqh0" path="res://Scenes/EventHandlers/ShipControllerEventHandler.tres" id="4_t450r"]
 [ext_resource type="Texture2D" uid="uid://ceb4xlntsucdl" path="res://Scenes/Map/3DTerain/2k_sun.jpg" id="5_8qr1i"]
-[ext_resource type="FastNoiseLite" uid="uid://dd7ll1b0sinpv" path="res://Shaders/Clouds/CloudNoise.tres" id="5_51go2"]
+[ext_resource type="Texture2D" uid="uid://0k2jw1bl3ndm" path="res://Scenes/Map/WeatherMan/Noises/Weather/weathernoise_base.tres" id="5_t450r"]
 [ext_resource type="Texture2D" uid="uid://jexfsumgj6b3" path="res://Scenes/Map/3DTerain/2k_moon.jpg" id="5_wg255"]
 [ext_resource type="Texture2D" uid="uid://cap2yaenaecop" path="res://Assets/ShipTextures/2_Spaceship2_BaseColor.png" id="8_n3feo"]
 [ext_resource type="Texture2D" uid="uid://b0jba4cdv74pa" path="res://Assets/ShipTextures/2_Spaceship2_Normal.png" id="9_rqrwk"]
@@ -17,14 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://b11jmplof2gt4" path="res://Scenes/Map/3DTerain/mesh_instance_3d.tscn" id="14_51go2"]
 [ext_resource type="PackedScene" uid="uid://dkk3hl8k7sp70" path="res://Scenes/Map/3DTerain/Rain.tscn" id="15_4tlck"]
 [ext_resource type="Shader" uid="uid://cti8qfddkqu5a" path="res://Shaders/Water.gdshader" id="16_4tlck"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xnugn"]
-width = 256
-height = 256
-noise = ExtResource("5_51go2")
-seamless = true
-invert = true
-in_3d_space = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n3feo"]
 shader = ExtResource("3_4tlck")
@@ -53,8 +45,8 @@ shader_parameter/moon_glow_strength = 0.50000002375
 shader_parameter/moon_glow_curve = 1.970000046075
 shader_parameter/moon_rotation = -128.2909975438225
 shader_parameter/add_clouds = true
-shader_parameter/cloud_noise = SubResource("NoiseTexture2D_xnugn")
-shader_parameter/noise_texture_scale = 0.1
+shader_parameter/cloud_noise = ExtResource("5_t450r")
+shader_parameter/noise_texture_scale = 0.2
 shader_parameter/cloud_scale = 0.15999999642368
 shader_parameter/speed = 0.010000000475
 shader_parameter/cloud_dark = -0.040198218822479204
@@ -208,7 +200,7 @@ dust_Particles = NodePath("CamPivor/WindRotPivot/GPUParticles3D")
 dust_cloud_Particles = NodePath("CamPivor/WindRotPivot/GPUParticles3D2")
 
 [node name="CamPivor" type="Node3D" parent="." unique_id=247184554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4687.385, 164.12315, -2259.9045)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 912.5861, 162.659, -5978.961)
 
 [node name="CamRotPivot" type="Node3D" parent="CamPivor" unique_id=416849353]
 
@@ -244,7 +236,6 @@ cast_shadow = 0
 mesh = SubResource("QuadMesh_1vivr")
 
 [node name="WindRotPivot" type="Node3D" parent="CamPivor" unique_id=904996570]
-visible = false
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="CamPivor/WindRotPivot" unique_id=1601320375]
 transform = Transform3D(1, 0, 0, 0, 0.9998547, -1.1026859e-06, 0, 1.1026859e-06, 0.9998547, 0, 0, 0)
@@ -256,11 +247,12 @@ draw_pass_1 = SubResource("SphereMesh_xnugn")
 
 [node name="GPUParticles3D2" parent="CamPivor/WindRotPivot" unique_id=2111194595 instance=ExtResource("14_4tlck")]
 cast_shadow = 0
+extra_cull_margin = 11802.46
 
 [node name="GPUParticles3D3" parent="CamPivor" unique_id=1381331229 instance=ExtResource("15_4tlck")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1896535191]
-transform = Transform3D(7.54688e-08, 0.9998072, 0.019633742, 2.964613e-09, 0.019633742, -0.9998072, -1, 7.5512446e-08, -1.4823064e-09, 0, 0, 0)
+transform = Transform3D(1.0725531e-07, 0.9998072, -0.019633742, -2.964613e-09, -0.019633742, -0.9998072, -1, 1.07292834e-07, 8.5821816e-10, 0, 0, 0)
 light_color = Color(0.2829076, 0.23867333, 0.21252999, 1)
 light_energy = 0.0
 light_angular_distance = 6.0
@@ -279,7 +271,7 @@ shadow_caster_mask = 4293935105
 directional_shadow_mode = 0
 
 [node name="TerainMesh" parent="." unique_id=1717089860 instance=ExtResource("14_51go2")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 642, 0, -6313)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -3103, 0, -10058)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TerainMesh" unique_id=1802239248]
 mesh = SubResource("PlaneMesh_1vivr")

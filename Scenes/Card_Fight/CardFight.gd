@@ -112,6 +112,13 @@ var PlayerPerformingMove : bool = false
 var PickingMoves : bool = false
 var CurrentPhase : CardFightPhase
 var Shuffling : bool = false
+var GameOver : bool = false
+var ShipInspect : bool = false
+var SurenderResponse : bool = false
+
+signal NewTurnStarted
+signal PlayerActionPickingEnded
+signal EnemyActionPickedEnded
 
 static var LOG_ENEMY_LOGIC : bool = false
 
@@ -620,13 +627,7 @@ func ShipVizPressed(Ship : BattleShipStats) -> void:
 #██      ██   ██ ██   ██ ███████ ███████ ███████ 
 #/////////////////////////////////////////////////
 
-var GameOver : bool = false
-var ShipInspect : bool = false
-var SurenderResponse : bool = false
 
-signal NewTurnStarted
-signal PlayerActionPickingEnded
-signal EnemyActionPickedEnded
 
 ##----------------------------------------------------------------------##
 func RunTurn() -> void:
@@ -739,7 +740,7 @@ func RunShipsTurn(Ship : BattleShipStats) -> void:
 
 ##----------------------------------------------------------------------##
 func OnCardDiscarded(C : Card, manually : bool = false) -> bool:
-	if (GameOver or SurenderResponse or ShipInspect):
+	if (GameOver or SurenderResponse):
 		return false
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")
@@ -994,7 +995,7 @@ func TeamHasFP(team : Array[BattleShipStats]) -> bool:
 
 ##----------------------------------------------------------------------##
 func PlayerActionSelectionEnded() -> void:
-	if (GameOver or SurenderResponse or ShipInspect):
+	if (GameOver or SurenderResponse):
 		return
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")
@@ -1235,6 +1236,8 @@ func RestartCards() -> void:
 ##----------------------------------------------------------------------##
 # CALLED AT THE END. SHOWS ENDSCREEN WITH DATA COLLECTED AND WAITS FOR PLAYER 
 func OnFightEnded(Won : bool) -> void:
+	SlotVisualParent.visible = false
+	
 	var EndScene : PackedScene = ResourceLoader.load(EndSceneFile)
 	var End = EndScene.instantiate() as CardFightEndScene
 	var FrCombatants : Array[BattleShipStats]
@@ -2248,7 +2251,7 @@ func NotifyFullHandStage2() -> void:
 	HandCountTween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK).set_parallel(true)
 ##----------------------------------------------------------------------##
 func _on_deck_button_pressed() -> void:
-	if (GameOver or SurenderResponse or ShipInspect):
+	if (GameOver or SurenderResponse):
 		ExternalUI.CardDrawFail()
 		return
 	if (SelectingTarget):
@@ -2320,7 +2323,7 @@ func _on_card_hovered_over_ship(t : bool, C : Card, s : BattleShipStats) -> void
 		
 ##----------------------------------------------------------------------##
 func _on_pull_reserves_pressed() -> void:
-	if (GameOver or SurenderResponse or ShipInspect):
+	if (GameOver or SurenderResponse):
 		return
 	if (SelectingTarget):
 		PopUpManager.GetInstance().DoFadeNotif("Finish selecting target")

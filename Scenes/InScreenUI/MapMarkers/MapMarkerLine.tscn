@@ -6,7 +6,7 @@
 [node name="MapMarkerLine" type="Line2D" unique_id=1779598559]
 use_parent_material = true
 width = 2.0
-default_color = Color(1, 0.273659, 0.0832729, 1)
+default_color = Color(7.132632, 0.3491903, 0, 1)
 script = ExtResource("1_bk68g")
 
 [node name="Label" type="Label" parent="." unique_id=766143291]

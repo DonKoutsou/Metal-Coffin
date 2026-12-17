@@ -15,7 +15,7 @@ var UsedLabels : Array[RichTextLabel]
 var M : Mutex
 var S : Semaphore
 
-var Dissabled : bool = true
+var Dissabled : bool = false
 #func _physics_process(delta: float) -> void:
 	#queue_redraw()
 

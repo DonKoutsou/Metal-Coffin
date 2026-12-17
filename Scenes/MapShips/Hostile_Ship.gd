@@ -612,6 +612,9 @@ func GetSaveData() -> SD_HostileShip:
 	dat.Destroyed = Destroyed
 	if (Command != null):
 		dat.CommandName = Command.GetShipName()
+	dat.Fuel = Cpt._GetStat(STAT_CONST.STATS.FUEL_TANK).CurrentValue
+	dat.Hull = Cpt._GetStat(STAT_CONST.STATS.HULL).CurrentValue
+	
 	#dat.WeaponInventory = WeaponInventory
 	return dat
 	
@@ -629,6 +632,8 @@ func LoadSaveData(Dat : SD_HostileShip) -> void:
 	ShipName = Dat.ShipName
 	Destroyed = Dat.Destroyed
 	LoadingSave = true
+	Cpt.SetUpStats()
+	Cpt.LoadStats(Dat.Fuel, Dat.Hull)
 	#WeaponInventory = Dat.WeaponInventory
 
 #///////////////////////////////////////////////////

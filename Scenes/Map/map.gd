@@ -81,8 +81,8 @@ func Toggle3DView(t : bool) -> void:
 	IsTriD = t
 	_InScreenUI.ThreeDViewToggled(t)
 
-func ToggleTopo(t : bool) -> void:
-	Terain.ToggleTopographicalView(t)
+#func ToggleTopo(t : bool) -> void:
+	#Terain.ToggleTopographicalView(t)
 
 func _enter_tree() -> void:
 	Instance = self
@@ -95,7 +95,7 @@ func _ready() -> void:
 	MapPointerMan.TargetSelected.connect(MoveTargetSelected)
 	MapPointerMan.TargetSpotSelected.connect(MoveTargetSpotSelected)
 	UIEventH.TriDToggled.connect(Toggle3DView)
-	UIEventH.TopoPressed.connect(ToggleTopo)
+	#UIEventH.TopoPressed.connect(ToggleTopo)
 	UIEventH.LightToggled.connect(Terain.ToggleHeadLight)
 
 func Update(delta : float) -> void:
@@ -960,16 +960,16 @@ func GenerateRoads() -> void:
 	var Spots : Array
 	for g in CityGroups:
 		Spots.append_array(get_tree().get_nodes_in_group(g))
-	var cityloc : PackedVector2Array
-	for g in Spots:
-		cityloc.append(g.global_position)
+	var cityloc : Dictionary[Vector2, float] = {}
+	for g : MapSpot in Spots:
+		cityloc[g.global_position] = g.Population
 		
 	var Spots2 : Array
 	for g in AllSpotGroups:
 		Spots2.append_array(get_tree().get_nodes_in_group(g))
-	var cityloc2 : PackedVector2Array
-	for g in Spots2:
-		cityloc2.append(g.global_position)
+	var cityloc2 : Dictionary[Vector2, float] = {}
+	for g : MapSpot in Spots2:
+		cityloc2[g.global_position] = 0
 		
 	#Region._DrawBorders(Spots2)
 	
@@ -990,7 +990,7 @@ func RoadsGenerated(Lines : Array):
 	
 	for Line in Lines:
 		#DTerain.instance.AddPath(Line)
-		Helper.DrawPathOnImage(image, Line, 0.5, Color.RED)
+		Helper.DrawPathOnImage(image, Line, 0.5, Color.RED, Color(0,1,0,1), Vector2.ZERO, TopographyMap.SIZE.x * 4.0)
 	
 	image.generate_mipmaps()
 	var tx : ImageTexture = ImageTexture.create_from_image(image)

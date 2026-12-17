@@ -22,8 +22,8 @@ var CircleSize : float
 var CurrentZoom : float
 
 func _draw() -> void:
-	draw_circle(Vector2(1,1), CircleSize, Color(0,0,0, C.a), false, (6 / CurrentZoom))
-	draw_circle(Vector2.ZERO, CircleSize, C, false, 3 / CurrentZoom)
+	draw_circle(Vector2(1,1), CircleSize, Color(0,0,0, C.a), false, (2 / CurrentZoom))
+	draw_circle(Vector2.ZERO, CircleSize, C, false, 1 / CurrentZoom)
 
 func SetMarkerDetails(Spot : MapSpot, PlayAnim : bool):
 	if (PlayAnim):

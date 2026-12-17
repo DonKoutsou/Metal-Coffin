@@ -47,4 +47,4 @@ func LoadData(Data : SD_MapMarkerLine):
 	add_to_group("ZoomAffected")
 
 func _draw() -> void:
-	draw_circle(points[0], points[0].distance_to(points[1]), Color(1,0.274,0.083), false, w)
+	draw_circle(points[0], points[0].distance_to(points[1]), default_color, false, w)

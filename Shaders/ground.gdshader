@@ -10,7 +10,7 @@ uniform sampler2D GroundTexture4: repeat_enable, filter_linear_mipmap;
 global uniform sampler2D PathMap: repeat_enable, filter_linear_mipmap;
 
 uniform sampler2D ground_dip: repeat_enable, filter_linear_mipmap;
-global uniform sampler2D TopographyVisualData: repeat_enable, filter_linear_mipmap;
+global uniform sampler2D TopographyVisualData: repeat_disable, filter_linear_mipmap;
 uniform sampler2D gr : filter_nearest_mipmap, repeat_disable;
 uniform sampler2D maskgr : filter_linear_mipmap, repeat_disable;
 
@@ -34,10 +34,10 @@ uniform vec2 Scale4;
 
 //uniform float z = 0.5;
 
-const float z = 0.25;
+uniform float z = 0.5;
 
 void fragment() {
-	vec2 uv = (UV - vec2(0.5, 0.5) + offset) * z;
+	vec2 uv = (UV - vec2(0.5, 0.5) + offset) * z + vec2(0, 1.0);
 	// Scale the UVs for the main textures
 	vec2 uv1 = uv * Scale1;
 	vec2 uv2 = uv * Scale2;

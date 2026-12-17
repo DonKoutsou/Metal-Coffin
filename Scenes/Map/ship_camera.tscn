@@ -86,8 +86,10 @@ pitch_scale = 1.7
 bus = &"MapSounds"
 
 [node name="Ground" parent="." unique_id=1453279039 instance=ExtResource("4_dlxj6")]
-offset_right = 4500.0
-offset_bottom = 4500.0
+offset_left = -5500.0
+offset_top = -5500.0
+offset_right = 5500.0
+offset_bottom = 5500.0
 
 [node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1628586935]
 z_index = 2
@@ -114,20 +116,20 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -4500.0
-offset_top = -4500.0
-offset_right = 4500.0
-offset_bottom = 4500.0
+offset_left = -5500.0
+offset_top = -5500.0
+offset_right = 5500.0
+offset_bottom = 5500.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.19215687, 0.25882354, 0.3019608, 1)
 
 [node name="TopographyMap" parent="." unique_id=472618370 instance=ExtResource("16_w5jc1")]
-offset_left = -4500.0
-offset_top = -4500.0
-offset_right = 4500.0
-offset_bottom = 4500.0
+offset_left = -5500.0
+offset_top = -5500.0
+offset_right = 5500.0
+offset_bottom = 5500.0
 
 [node name="WeatherManager" parent="." unique_id=2099502434 instance=ExtResource("7_ph7p1")]
 visible = false
@@ -136,10 +138,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -4500.0
-offset_top = -4500.0
-offset_right = 4500.0
-offset_bottom = 4500.0
+offset_left = -5500.0
+offset_top = -5500.0
+offset_right = 5500.0
+offset_bottom = 5500.0
 
 [node name="Grid" parent="." unique_id=1684704099 instance=ExtResource("22_5m85t")]
 texture_filter = 3
@@ -148,10 +150,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -15024.0
-offset_top = -14927.0
-offset_right = 14976.0
-offset_bottom = 15073.0
+offset_left = -5500.0
+offset_top = -5500.0
+offset_right = 5500.0
+offset_bottom = 5500.0
 Col = Color(0, 0, 0, 0.19607843)
 EventHandler = ExtResource("2_pbaxl")
 

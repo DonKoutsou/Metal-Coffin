@@ -15,4 +15,6 @@ class_name SD_HostileShip
 @export var Patrol : bool
 @export var Convoy : bool
 @export var Destroyed : bool
+@export var Hull : float
+@export var Fuel : float
 #@export var WeaponInventory : int

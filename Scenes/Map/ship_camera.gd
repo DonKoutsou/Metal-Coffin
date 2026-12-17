@@ -14,7 +14,7 @@ class_name ShipCamera
 @export var ClickSound : AudioStreamPlayer
 @export var UIEventHandle : UIEventHandler
 @export var NoiseNormalTexture : NoiseTexture2D
-static var MinZoom = 0.1
+static var MinZoom = 0.05
 static var MaxZoom = 6.0
 static var ZoomSwitchStage = 0.8
 
@@ -39,12 +39,12 @@ func _ready() -> void:
 	heightMat = heightBlud.material
 	#GroundMat2 = Ground2.GetTerainMat()
 	CloudMat.set_shader_parameter("Camera_Offset", global_position / 1500)
-	GroundMat.set_shader_parameter("offset",( global_position / 9000))
+	GroundMat.set_shader_parameter("offset",( global_position / Ground.size.x))
 	heightMat.set_shader_parameter("offset",( global_position / 9000))
 	#Ground2.UpdateCamPos(global_position)
 	
-	GroundMap.ChangeOffset((global_position / 9000))
-	WeatherMan.UpdateCameraOffset((global_position / 9000))
+	GroundMap.ChangeOffset((global_position / GroundMap.size))
+	WeatherMan.UpdateCameraOffset((global_position / WeatherMan.size))
 	UIEventHandle.ZoomDialMoved.connect(_HANDLE_ZOOM.bind(false))
 	UIEventHandle.YDialMoved.connect(MoveCameraY)
 	UIEventHandle.XDialMoved.connect(MoveCameraX)
@@ -79,7 +79,7 @@ func _HANDLE_ZOOM(zoomval : float, FromSelf : bool = true):
 	ZoomTw = create_tween()
 	ZoomTw.set_ease(Tween.EASE_OUT)
 	ZoomTw.set_trans(Tween.TRANS_QUART)
-	var newzoom = clamp(prevzoom * Vector2(1 + zoomval, 1 + zoomval), Vector2(MinZoom,MinZoom), Vector2(3,3))
+	var newzoom = clamp(prevzoom * Vector2(1 + zoomval, 1 + zoomval), Vector2(0.08,0.08), Vector2(3,3))
 	#ZoomTw.tween_property(self, "zoom", newzoom, 1)
 	ZoomTw.tween_method(UpdateZoom, zoom, newzoom, 1)
 
@@ -230,7 +230,7 @@ func UpdateCameraPos(relativeMovement : Vector2, Unfocus : bool = true, FromSelf
 			return
 		FocusedShip = null
 	
-	Grid.UpdateOffset(position)
+	
 	
 	var extent = get_viewport_rect().size / 2 / zoom.x
 	
@@ -254,13 +254,14 @@ func UpdateCameraPos(relativeMovement : Vector2, Unfocus : bool = true, FromSelf
 	if (FrameTween != null):
 		FrameTween.kill()
 	position = newpos
+	Grid.UpdateOffset(position)
 	
 	CloudMat.set_shader_parameter("Camera_Offset", global_position / 1500)
-	GroundMat.set_shader_parameter("offset", (global_position / 9000))
+	GroundMat.set_shader_parameter("offset", (global_position / Ground.size.x))
 	heightMat.set_shader_parameter("offset",( global_position / 9000))
 #Ground2.UpdateCamPos(global_position / 100)
-	GroundMap.ChangeOffset((global_position / 9000))
-	WeatherMan.UpdateCameraOffset((global_position / 9000))
+	GroundMap.ChangeOffset((global_position / GroundMap.size))
+	WeatherMan.UpdateCameraOffset((global_position / WeatherMan.size))
 	
 	get_tree().call_group("CameraPositionAffected", "UpdateCameraPosition", position)
 	#$"CanvasLayer/3dTerrain".UpdateCamPos(global_position, 0, 0)
@@ -364,11 +365,11 @@ func ForceCamPosition(Pos : Vector2) -> void:
 	UIEventHandle.OnXchangedFromScreen(relativeMovement.x / 100)
 	position = newpos
 	CloudMat.set_shader_parameter("Camera_Offset", newpos / 1500)
-	GroundMat.set_shader_parameter("offset", (newpos / 9000))
+	GroundMat.set_shader_parameter("offset", (newpos / Ground.size.x))
 	heightMat.set_shader_parameter("offset",( newpos / 9000))
 	#Ground2.UpdateCamPos(newpos / 9000)
-	GroundMap.ChangeOffset((newpos / 9000))
-	WeatherMan.UpdateCameraOffset((newpos / 9000))
+	GroundMap.ChangeOffset((newpos / GroundMap.size))
+	WeatherMan.UpdateCameraOffset((newpos / WeatherMan.size))
 	Grid.UpdateOffset(newpos)
 	
 	get_tree().call_group("CameraPositionAffected", "UpdateCameraPosition", newpos)

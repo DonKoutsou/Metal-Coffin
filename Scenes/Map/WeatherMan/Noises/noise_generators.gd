@@ -37,7 +37,7 @@ func ConfigureSpots() -> void:
 	var sp : PackedVector2Array = []
 	m.Spots = sp
 	for g : Node2D in SpotParent.get_children():
-		var pos = (g.position / size) * 36000
+		var pos = (g.position / size) * (TopographyMap.SIZE * 4.0)
 		sp.append(pos)
 	
 	ResourceSaver.save(m, "res://Scenes/Map/MandatorySpots.tres")

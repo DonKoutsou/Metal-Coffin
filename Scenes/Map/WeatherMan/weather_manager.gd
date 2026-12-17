@@ -12,7 +12,7 @@ var N : NoiseTexture2D
 var windSpeedTexture : Image
 
 const TEXTURE_SIZE : int = 256
-const SIZE : Vector2 = Vector2(9000,9000)
+const SIZE : Vector2 = Vector2(11000,11000)
 const MAX_WIND_SPEED : int = 200
 
 static var Instance : WeatherManage
@@ -162,8 +162,8 @@ static func GetLightAtTime(time : float) -> float:
 static func get_color_at_global_position(pos: Vector2) -> Color:
 	var RoundedPos = Vector2i(pos + (SIZE / 2))
 
-	var Normalisedx = Helper.normalize_value(wrap(RoundedPos.x, 0, 72000), 0, 72000)
-	var Normalisedy = Helper.normalize_value(wrap(RoundedPos.y, 0, 72000), 0, 72000)
+	var Normalisedx = Helper.normalize_value(wrap(RoundedPos.x, 0, SIZE.x * 8), 0, SIZE.x * 8)
+	var Normalisedy = Helper.normalize_value(wrap(RoundedPos.y, 0, SIZE.y * 8), 0, SIZE.y * 8)
 	
 	var PixelCoords = Vector2i(floor(Normalisedx * TEXTURE_SIZE), floor(Normalisedy * TEXTURE_SIZE))
 	M.lock()

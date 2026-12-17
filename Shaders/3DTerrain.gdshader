@@ -35,7 +35,7 @@ uniform float ground_dip_displacement_ammount :hint_range(0.0, 1.0, 0.01);
 //Globals
 global uniform float FADE_DISTANCE_START;
 global uniform float FADE_DISTANCE_END;
-global uniform bool TriDTopography;
+//global uniform bool TriDTopography;
 global uniform sampler2D PathMap: repeat_disable, filter_linear_mipmap;
 
 //Varying
@@ -60,16 +60,13 @@ void vertex() {
 	
 	vec2 uv1 = wUv * Scale1;
 	float disp = 1.0 - texture(ground_dip, uv1).r;
-	float p = 0.0;
-	if (!TriDTopography)
-	{
-		vec4 path = texture(PathMap, wUv);
-		p = min(1, path.r + path.g);
-	}
+
+	vec4 path = texture(PathMap, wUv);
+	float path_mask = min(1, path.r + path.g);
 	
-	height += ((disp - 0.5) * 2.0) * ground_dip_displacement_ammount * groundMask;
+	height += ((disp - 0.5) * 2.0) * ground_dip_displacement_ammount * groundMask * (1.0 - path_mask);
 	
-	float h = height- (p * PathIn);
+	float h = height - (path_mask * PathIn);
 	
 	VERTEX.y = h * terain_height;
 }
@@ -90,61 +87,61 @@ void fragment() {
 	float l = max(0, fade_distance - startingLOD);
 	vec3 patternNoise = texture(MaskGr, vec2(1.0 - orig_height, 0.0)).rgb; // Sample red channel for noise; adjust scale as needed
 	
-	if (TriDTopography)
-	{
-		vec2 uv2 = uv * Scale2;
-		
-		vec4 path = texture(PathMap, wUv, 6.0);
-		float p = min(1, (path.r ) + path.g);
-		float groundMask = patternNoise.g;
-		
-		vec3 sand = texture(GroundTexture2, uv2).rgb;
-		sand = vec3(sand.r + sand.g + sand.b) / 3.0;
-		
-		ALBEDO.rgb = mix(texture(gr, vec2(1.0 - height, 0)).rgb, sand, groundMask);
-		
-		vec3 texNormal2 = texture(GroundNormal2Texture, uv2).rgb;
-		
-		NORMAL_MAP = texNormal2 * groundMask;
-		NORMAL_MAP_DEPTH = NormalD;
-	}
-	else
-	{
-		vec4 ground_dip_mask = texture(ground_dip, uv * Scale1);
-		vec4 path = textureLod(PathMap, wUv, l * PathLOD);
-		float p = min(1, (path.r ) + path.g);
-		float groundMask = 1.0 - min(1, patternNoise.r + patternNoise.g + patternNoise.b);
-		
-		vec2 uv1 = uv * Scale1;
-		vec2 uv2 = uv * Scale2;
-		vec2 uv4 = uv * Scale4;
-		vec2 uv5 = uv * Scale5;
+	//if (TriDTopography)
+	//{
+		//vec2 uv2 = uv * Scale2;
+		//
+		//vec4 path = texture(PathMap, wUv, 6.0);
+		//float p = min(1, (path.r ) + path.g);
+		//float groundMask = patternNoise.g;
+		//
+		//vec3 sand = texture(GroundTexture2, uv2).rgb;
+		//sand = vec3(sand.r + sand.g + sand.b) / 3.0;
+		//
+		//ALBEDO.rgb = mix(texture(gr, vec2(1.0 - height, 0)).rgb, sand, groundMask);
+		//
+		//vec3 texNormal2 = texture(GroundNormal2Texture, uv2).rgb;
+		//
+		//NORMAL_MAP = texNormal2 * groundMask;
+		//NORMAL_MAP_DEPTH = NormalD;
+	//}
+	//else
+	//{
+	vec4 ground_dip_mask = texture(ground_dip, uv * Scale1);
+	vec4 path = textureLod(PathMap, wUv, l * PathLOD);
+	float p = min(1, (path.r ) + path.g);
+	float groundMask = 1.0 - min(1, patternNoise.r + patternNoise.g + patternNoise.b);
 	
-		// COLOR
-		vec4 texColor1 = texture(GroundTexture, uv1);
-		vec4 texColor2 = texture(GroundTexture2, uv2);
-		vec4 texColor4 = texture(GroundTexture4, uv4);
-		vec4 texColor5 = texture(GroundTexture5, uv5);
+	vec2 uv1 = uv * Scale1;
+	vec2 uv2 = uv * Scale2;
+	vec2 uv4 = uv * Scale4;
+	vec2 uv5 = uv * Scale5;
 
-		vec4 fincol = mix(texColor1, texColor2, min(1,(ground_dip_mask.r * groundMask)+ patternNoise.g));
-		fincol = mix(fincol, texColor4, patternNoise.r);
-		fincol = mix(fincol, texColor5, p * (1.0 - patternNoise.b));
-		
-		ALBEDO.rgb = fincol.rgb;
-		
-		// NORMAL
-		
-		vec3 texNormal1 = texture(GroundNormalTexture, uv1).rgb;
-		vec3 texNormal2 = texture(GroundNormal2Texture, uv2).rgb;
-		vec3 texNormal4 = texture(GroundNormal4Texture, uv4).rgb;
-		vec3 texNormal5 = texture(GroundNormal5Texture, uv5).rgb;
-			
-		vec3 finNorm = mix(texNormal1, texNormal2, min(1,(ground_dip_mask.r * groundMask)+ patternNoise.g));
-		finNorm = mix(finNorm, texNormal4, patternNoise.r);
-		finNorm = mix(finNorm, texNormal5, min(1, p));
+	// COLOR
+	vec4 texColor1 = texture(GroundTexture, uv1);
+	vec4 texColor2 = texture(GroundTexture2, uv2);
+	vec4 texColor4 = texture(GroundTexture4, uv4);
+	vec4 texColor5 = texture(GroundTexture5, uv5);
 
-		NORMAL_MAP = finNorm;
-		NORMAL_MAP_DEPTH = NormalD;
-	}
+	vec4 fincol = mix(texColor1, texColor2, min(1,(ground_dip_mask.r * groundMask)+ patternNoise.g));
+	fincol = mix(fincol, texColor4, patternNoise.r);
+	fincol = mix(fincol, texColor5, p * (1.0 - patternNoise.b));
+	
+	ALBEDO.rgb = fincol.rgb;
+	
+	// NORMAL
+	
+	vec3 texNormal1 = texture(GroundNormalTexture, uv1).rgb;
+	vec3 texNormal2 = texture(GroundNormal2Texture, uv2).rgb;
+	vec3 texNormal4 = texture(GroundNormal4Texture, uv4).rgb;
+	vec3 texNormal5 = texture(GroundNormal5Texture, uv5).rgb;
+		
+	vec3 finNorm = mix(texNormal1, texNormal2, min(1,(ground_dip_mask.r * groundMask)+ patternNoise.g));
+	finNorm = mix(finNorm, texNormal4, patternNoise.r);
+	finNorm = mix(finNorm, texNormal5, min(1, p));
+
+	NORMAL_MAP = finNorm;
+	NORMAL_MAP_DEPTH = NormalD;
+	//}
 	
 }

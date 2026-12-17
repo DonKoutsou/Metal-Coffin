@@ -20,13 +20,15 @@ func _ready() -> void:
 func UpdateCameraZoom(NewZoom : float) -> void:
 	for g in get_children():
 		g.width =  1 / NewZoom
-		g.visible = NewZoom < 1.5
+		g.visible = NewZoom < 0.8
+	var m = max(1 - NewZoom, 0.1)
+	modulate.a = m
 
-func Generate(SpotLocs : PackedVector2Array) -> void:
+func Generate(SpotLocs : Dictionary[Vector2, float]) -> void:
 	GenerationThread = Thread.new()
 	GenerationThread.start(_DrawMapLines.bind(SpotLocs))
 
-func _DrawMapLines(SpotLocs : PackedVector2Array) -> void:
+func _DrawMapLines(SpotLocs : Dictionary[Vector2, float]) -> void:
 	var time = Time.get_ticks_msec()
 	
 	
@@ -35,6 +37,14 @@ func _DrawMapLines(SpotLocs : PackedVector2Array) -> void:
 	Lines = _prim_mst_optimized(SpotLocs)
 	Lines = AddExtraLines(SpotLocs, Lines.duplicate())
 	
+	
+	for g in range(Lines.size() - 1, -1, -1):
+		if (Lines.count(Lines[g]) > 1):
+			Lines.remove_at(g)
+		else:
+			var inv = [Lines[g][1], Lines[g][0]]
+			if (Lines.count(inv) > 0):
+				Lines.remove_at(g)
 	#If road randomise them a bit to look more organic
 	if (RoadLines):
 		var max_offset = 150.0
@@ -189,23 +199,26 @@ func DrawLines() -> void:
 		#L.use_parent_material = true
 
 #NEW MUCH SIMPLER ALGORITH FOR LINES
-func AddExtraLines(cities : Array, L : Array) -> Array:
-	for g in cities:
+func AddExtraLines(cities : Dictionary[Vector2, float], L : Array) -> Array:
+	var keys = cities.keys()
+	for g in keys:
 		var ConnectionAmmount : int = 0
-		for z in cities:
+		for z in keys:
 			if (L.has([g, z])):
 				ConnectionAmmount += 1
 		var Dist = 2000
 		var wantedConnections : int = 4
 		while (ConnectionAmmount < wantedConnections):
 			
-			for z in cities:
+			for z in keys:
 				if (ConnectionAmmount >= wantedConnections):
 					break
 				if (L.has([g, z]) or L.has([z, g])):
 					continue
 				if (z.distance_to(g) < Dist):
-					L.append([g, z])
+					var first = g + (g.direction_to(z) * popToRad(cities[g]))
+					var second = z + (z.direction_to(g) * popToRad(cities[z]))
+					L.append([first, second])
 					ConnectionAmmount += 1
 			
 			Dist += 500
@@ -262,7 +275,7 @@ func _heap_pop(heap: Array) -> Array:
 	return result
 	
 
-func _prim_mst_optimized(cities: Array) -> Array:
+func _prim_mst_optimized(cities : Dictionary[Vector2, float]) -> Array:
 	var num_cities: int = cities.size()
 	if num_cities <= 1:
 		return []
@@ -296,20 +309,29 @@ func _prim_mst_optimized(cities: Array) -> Array:
 			break
 
 		connected[u] = 1
-
-		var current_city: Vector2 = cities[u]
+		
+		var keys = cities.keys()
+		
+		var current_city: Vector2 = keys[u]
 
 		# Add the edge to the MST
 		if parent[u] != -1:
-			mst_edges.append([cities[parent[u]], current_city])
+			var next_city : Vector2 = keys[parent[u]]
+			var first = current_city + (current_city.direction_to(next_city) * popToRad(cities[current_city]))
+			var second = next_city + (next_city.direction_to(current_city) * popToRad(cities[next_city]))
+			mst_edges.append([second, first])
 
 		# Update the closest distance for each unconnected city
 		for v in range(num_cities):
 			if connected[v] == 0:
-				var dist: float = current_city.distance_squared_to(cities[v])
+				var dist: float = current_city.distance_squared_to(keys[v])
 
 				if dist < min_dist[v]:
 					min_dist[v] = dist
 					parent[v] = u
 
 	return mst_edges
+
+func popToRad(pop : float) -> float:
+	var sizething = pop / 150000.0 as float
+	return lerp(10, 150, sizething)

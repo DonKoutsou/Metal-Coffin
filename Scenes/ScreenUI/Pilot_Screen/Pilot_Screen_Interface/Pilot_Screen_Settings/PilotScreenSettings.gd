@@ -5,13 +5,13 @@ class_name PilotScreenSettings
 @export var ForecastButton : BaseButton
 static var ForecastState : bool = false
 @export var GridButton : BaseButton
-static var GridState : bool = false
+static var GridState : bool = true
 #@export var SteerButton : BaseButton
 #static var SteerState : bool = true
 @export var ZoomButton : BaseButton
 var ZoomState : bool = false
 @export var TopoButton : BaseButton
-static var TopoState : bool = false
+static var TopoState : bool = true
 @export var WindCorrectionButton : BaseButton
 @export var WindCorrectionLight : Light
 static var WindCorrectionState : bool = true

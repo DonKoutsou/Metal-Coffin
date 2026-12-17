@@ -107,18 +107,17 @@ func _input(event: InputEvent) -> void:
 func get_mouse_world_position() -> Vector3:
 	var mouse = get_viewport().get_mouse_position()
 
-	var origin = cam.project_ray_origin(mouse)
+	var origin = cam.global_position
 	var direction = cam.project_ray_normal(mouse)
 
 	var max_distance = 10000.0
 	var step = 10.0
 
 	var distance = 0.0
-
 	while distance < max_distance:
 		var pos = origin + direction * distance
-
-		var height = (((TopographyMap.GetAltitudeAtGlobalPosition(Vector2(pos.x, pos.z)) - 0.4) + 500) / STAT_CONST.MAX_ALT) * terainHeight
+		
+		var height = ((TopographyMap.GetAltitudeAtGlobalPosition(ToTwoD(pos)) - 0.4) / STAT_CONST.MAX_ALT) * terainHeight
 
 		if pos.y <= height:
 			return Vector3(pos.x, height, pos.z)
@@ -200,18 +199,19 @@ func RotCam(rot : Vector2) -> void:
 	storedSteer += Vector2(rot.x * 0.002, rot.y * 0.0015)
 
 #---------------------------------------------------
-func ToggleTopographicalView(t : bool) -> void:
-	Ingame_UIManager.GetInstance().Glitch()
-
-	env.background_mode = Environment.BG_COLOR if t else Environment.BG_SKY
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR if t else Environment.AMBIENT_SOURCE_SKY
-	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR if t else Environment.TONE_MAPPER_AGX
-	
-	RenderingServer.global_shader_parameter_set("TriDTopography", t)
-	ToggleParticleVisibility(!t)
-	env.fog_enabled = !t
-	isTopo = t
-	WorldClutter.visible = !t
+#func ToggleTopographicalView(t : bool) -> void:
+	#Ingame_UIManager.GetInstance().Glitch()
+#
+	#env.background_mode = Environment.BG_COLOR if t else Environment.BG_SKY
+	#env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR if t else Environment.AMBIENT_SOURCE_SKY
+	#env.tonemap_mode = Environment.TONE_MAPPER_LINEAR if t else Environment.TONE_MAPPER_AGX
+	#
+	#RenderingServer.global_shader_parameter_set("TriDTopography", t)
+	#ToggleParticleVisibility(!t)
+	#env.fog_enabled = !t
+	#isTopo = t
+	#WorldClutter.visible = !t
+	#terain.get_child(0).visible = !t
 
 #---------------------------------------------------
 func ToggleParticleVisibility(t : bool) -> void:
@@ -259,9 +259,13 @@ func UpdateZoom(z : float) -> void:
 #---------------------------------------------------
 func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 	var norm = ((H + 100) / 8000.0)
+	
+	var sizeMod = TopographyMap.GetSizeModif()
+	
 	camPivot.position.y = norm * terainHeight
-	camPivot.position.z = (pos.y) / 4.5
-	camPivot.position.x = (pos.x) / 4.5
+	camPivot.position.z = (pos.y) / sizeMod
+	camPivot.position.x = (pos.x) / sizeMod
+	dust_cloud_Particles.global_position.y = 0.0
 	shipRot = rot
 
 	for g in range(spawnedTowns.size() - 1, -1, -1):
@@ -272,7 +276,7 @@ func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 			spawnedTowns.erase(townLoc)
 			UIM.RemoveTown(town.global_position)
 	
-	var newPos = Vector3(pos.x, 0, pos.y) / 4.5
+	var newPos = Vector3(pos.x, 0, pos.y) / sizeMod
 	
 	for g in range(spawnedPaths.size() - 1, -1, -1):
 		var key = spawnedPaths.keys()[g]
@@ -305,7 +309,7 @@ func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 	for g in townPosition:
 		if (g.distance_squared_to(pos) < 25000000 and !spawnedTowns.has(g)):
 			var newTown : TriDTown = townScene.instantiate()
-			newTown.position = Vector3(g.x, 0, g.y) / 4.5 + Vector3(0, ((TopographyMap.GetAltitudeAtGlobalPosition(g) - 0.4) / 8000.0)  * terainHeight, 0)
+			newTown.position = Vector3(g.x, 0, g.y) / sizeMod + Vector3(0, ((TopographyMap.GetAltitudeAtGlobalPosition(g) - 0.4) / 8000.0)  * terainHeight, 0)
 			add_child(newTown)
 			
 			spawnedTowns[g] = newTown
@@ -314,11 +318,11 @@ func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 
 #---------------------------------------------------
 func ToTriD(pos : Vector2) -> Vector3:
-	return Vector3(pos[0], 0, pos[1]) / 4.5
+	return Vector3(pos[0], 0, pos[1]) / TopographyMap.GetSizeModif()
 
 #---------------------------------------------------
 func ToTwoD(pos: Vector3) -> Vector2:
-	return Vector2(pos.x ,pos.z) * 4.5
+	return Vector2(pos.x ,pos.z) * TopographyMap.GetSizeModif()
 
 #---------------------------------------------------
 func AddTown(pos : Vector2, townName : String, pop : float) -> void:

@@ -41,4 +41,4 @@ shader_parameter/gr = SubResource("GradientTexture1D_st4gk")
 shader_parameter/MaskGr = ExtResource("12_3tssw")
 shader_parameter/NormalD = 1.0
 shader_parameter/ground_dip = ExtResource("12_k78xa")
-shader_parameter/ground_dip_displacement_ammount = 0.01999999955296
+shader_parameter/ground_dip_displacement_ammount = 0.00999999977648

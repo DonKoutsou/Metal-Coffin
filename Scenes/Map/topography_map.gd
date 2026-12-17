@@ -5,9 +5,9 @@ class_name TopographyMap
 
 
 ##Resolution of the texture used to recover data from
-const GROUND_TEXTURE_RESOLUTION : int = 512
+const GROUND_TEXTURE_RESOLUTION : int = 1024
 ##Size of map
-const SIZE : Vector2 = Vector2(9000,9000)
+const SIZE : Vector2 = Vector2(11000,11000)
 ##Data texture
 @export var DataTextureFile : Texture2D
 
@@ -23,6 +23,9 @@ static func SetData(data : Texture2D) -> void:
 	DataTexture.clear_mipmaps()
 	DataTexture.convert(Image.FORMAT_R8)
 	HeightData = DataTexture.get_data()
+
+static func GetSizeModif() -> float:
+	return SIZE.x / 2000
 
 #-----------------------------------------------------------------------------------------------------------------
 func _ready() -> void:
@@ -78,8 +81,8 @@ static func GetGradientAtGlobalPosition(pos : Vector2) -> Vector2:
 	var Offsets : PackedVector2Array = [Vector2(-2, 0), Vector2(2, 0), Vector2(0, -2), Vector2(0,2)]
 	var Altitudes : PackedFloat64Array
 	for g in Offsets:
-		var Normalisedx = Helper.normalize_value(wrap(RoundedPos.x, 0, 36000), 0, 36000)
-		var Normalisedy = Helper.normalize_value(wrap(RoundedPos.y, 0, 36000), 0, 36000)
+		var Normalisedx = Helper.normalize_value(wrap(RoundedPos.x, 0, SIZE.x * 4), 0, SIZE.x * 4)
+		var Normalisedy = Helper.normalize_value(wrap(RoundedPos.y, 0, SIZE.y * 4), 0, SIZE.y * 4)
 		var WrapedX = wrap((Normalisedx * GROUND_TEXTURE_RESOLUTION) + g.x, 0, GROUND_TEXTURE_RESOLUTION)
 		var WrapedY = wrap((Normalisedy * GROUND_TEXTURE_RESOLUTION) + g.y, 0, GROUND_TEXTURE_RESOLUTION)
 		var PixelCoords = Vector2i(WrapedX, WrapedY)
@@ -95,7 +98,7 @@ static func GetGradientAtGlobalPosition(pos : Vector2) -> Vector2:
 
 #-----------------------------------------------------------------------------------------------------------------
 static func GetAltitudeAtGlobalPosition(pos: Vector2) -> float:
-	var cell_size := 36000.0 / GROUND_TEXTURE_RESOLUTION
+	var cell_size := (SIZE.x * 4) / GROUND_TEXTURE_RESOLUTION
 
 	var pixel := Vector2i(
 		floori(pos.x / cell_size),
@@ -139,7 +142,7 @@ static func GetAltitudeAtPixel(pixel: Vector2i) -> float:
 	#return TraceData.NewData(false, ship_pos, ship_height)
 static func Trace(radar_pos: Vector2,radar_height: float,ship_pos: Vector2,ship_height: float) -> TraceData:
 
-	var cell_size := 36000.0 / GROUND_TEXTURE_RESOLUTION
+	var cell_size := (SIZE.x * 4) / GROUND_TEXTURE_RESOLUTION
 
 	# Convert positions to continuous pixel coordinates
 	var start := radar_pos / cell_size

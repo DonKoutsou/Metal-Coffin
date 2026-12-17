@@ -76,4 +76,4 @@ MapSize = 300
 VillageAmm = 10
 CapitalAmm = 6
 MaxDistance = 8000.0
-SpawningBounds = Vector2(36000, 36000)
+SpawningBounds = Vector2(44000, 44000)

@@ -150,6 +150,9 @@ func Refuel() -> float:
 					unsatisfiedShips[g] += deservedFuel
 					excessFuel -= deservedFuel
 		
+		if (unsatisfiedShips.size() == 0):
+			return timeLeft
+		
 		var biggestFuelShip : MapShip = unsatisfiedShips.keys()[0]
 		var maxFuel = biggestFuelShip.Cpt.GetStatFinalValue(STAT_CONST.STATS.FUEL_TANK) - biggestFuelShip.Cpt.GetStatShipPartDamage(STAT_CONST.STATS.FUEL_TANK)
 		var currentFuel = biggestFuelShip.Cpt.GetStatCurrentValue(STAT_CONST.STATS.FUEL_TANK)

@@ -329,8 +329,8 @@ func LoadCharacter(Data : SD_CharacterInventory) -> void:
 		for z in g.Ammount:
 			if (g.ItemType is ShipPart):
 				var Part = g.ItemType.duplicate(true) as ShipPart
-				for Up in Part.Upgrades:
-					Up.CurrentValue = Up.UpgradeAmmount
+				#for Up in Part.Upgrades:
+					#Up.CurrentValue = Up.UpgradeAmmount
 				CharInv.AddItem(Part)
 			else:
 				CharInv.AddItem(g.ItemType)
@@ -409,8 +409,8 @@ func CloseDescriptor() -> void:
 func GenerateCaptainSaveData(Cpt: Captain, Inv : CharacterInventory) -> SD_CharacterInventory:
 	var Data = SD_CharacterInventory.new()
 	Data.Cpt = Cpt
-	Data.Fuel = Cpt.GetStatCurrentValue(STAT_CONST.STATS.FUEL_TANK)
-	Data.Hull = Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL)
+	Data.Fuel = Cpt.GetStatCurrentValue(STAT_CONST.STATS.FUEL_TANK, false)
+	Data.Hull = Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL, false)
 	if (Inv._ItemBeingUpgraded != null):
 		Data.ItemBeingUpgraded = Inv._ItemBeingUpgraded.GetContainedItem()
 		Data.UpgradeTime = Inv._UpgradeTime
