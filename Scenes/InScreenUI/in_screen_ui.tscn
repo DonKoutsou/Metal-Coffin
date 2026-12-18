@@ -59,6 +59,7 @@ mouse_filter = 2
 theme_override_styles/panel = ExtResource("5_u111i")
 
 [node name="Control" type="Control" parent="HBoxContainer/PanelContainer" unique_id=1258325407]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

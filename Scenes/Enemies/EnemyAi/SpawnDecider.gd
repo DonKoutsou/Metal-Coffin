@@ -207,19 +207,19 @@ func GetSpawnsForLocation(YPos : float, Patrol : bool, Convoy : bool, capital : 
 
 #------------------------------------------------------------------------
 func GetPointsForPosition(YPos : float) -> int:
-	return roundi(max(100, YPos / 50.0))
+	return roundi(max(100, YPos / 12.0))
 
 #------------------------------------------------------------------------
 func GetMerchPointsForPosition(YPos : float) -> int:
-	return roundi(max(20, YPos / 500.0))
+	return roundi(max(20, YPos / 125.0))
 
 #------------------------------------------------------------------------
 func GetWorkshopMerchPointsForPosition(YPos : float) -> int:
-	return roundi(max(20, YPos / 500.0))
+	return roundi(max(20, YPos / 125.0))
 
 #------------------------------------------------------------------------
 func GetRecruitPointsForPosition(YPos : float) -> int:
-	return roundi(max(50, YPos / 100.0) * 3)
+	return roundi(max(50, YPos / 250.0) * 3)
 
 #------------------------------------------------------------------------
 func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening.GameStage) -> Array[CaptainSpawnInfo]:
@@ -229,7 +229,7 @@ func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening
 	var MinimumRange = 0
 	
 	if (Patrol):
-		MinimumRange = 4000
+		MinimumRange = 1000
 		
 	var available_ships: Array = sorted_captain_list.duplicate()
 	if (Patrol):
@@ -248,7 +248,7 @@ func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening
 			continue
 		var ShipRange = ship.Cpt.GetFuelRange()
 		
-		if (ShipRange > 6000):
+		if (ShipRange > 2000):
 			available_range_increasers.append(ship)
 			
 	# While there's space in the fleet, try to maximize the points usage
@@ -273,7 +273,7 @@ func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening
 				continue
 			
 			##we start with a damage dealer
-			if (!Convoy and fleet.size() == 0):
+			if (!Convoy and fleet.size() == 0 and !Patrol):
 				var ShipFirePower = ship.Cpt.GetFirepower()
 				if (ShipFirePower == 0):
 					continue
@@ -283,6 +283,8 @@ func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening
 			var FleetRange = GetFleetRange(fleetFuelStats, ShipRange)
 			
 			if (FleetRange < MinimumRange): #Try to add a fuel provider to compensate
+				if (available_range_increasers.size() == 0):
+					continue
 				var availableReplacements = available_range_increasers.duplicate()
 				availableReplacements.shuffle()
 				var replace = availableReplacements.pop_back()

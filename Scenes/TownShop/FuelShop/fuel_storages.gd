@@ -127,7 +127,7 @@ func Init(BoughtFuel : float, FuelPrice : float, LandedShips : Array[MapShip], P
 		if (g == Pos):
 			continue
 		var Spotpos = g.global_position - CenterSpot
-		Spots[g] = (get_viewport_rect().size / 2) + (Spotpos / 15)
+		Spots[g] = (get_viewport_rect().size / 2) + (Spotpos / 5)
 	
 	Ships = LandedShips
 	

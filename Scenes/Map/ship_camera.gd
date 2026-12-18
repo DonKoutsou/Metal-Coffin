@@ -14,9 +14,9 @@ class_name ShipCamera
 @export var ClickSound : AudioStreamPlayer
 @export var UIEventHandle : UIEventHandler
 @export var NoiseNormalTexture : NoiseTexture2D
-static var MinZoom = 0.05
-static var MaxZoom = 6.0
-static var ZoomSwitchStage = 0.8
+static var MinZoom = 0.3
+static var MaxZoom = 2.0
+static var ZoomSwitchStage = 1.5
 
 static var Instance : ShipCamera
 static var WorldBounds : Vector2
@@ -79,7 +79,7 @@ func _HANDLE_ZOOM(zoomval : float, FromSelf : bool = true):
 	ZoomTw = create_tween()
 	ZoomTw.set_ease(Tween.EASE_OUT)
 	ZoomTw.set_trans(Tween.TRANS_QUART)
-	var newzoom = clamp(prevzoom * Vector2(1 + zoomval, 1 + zoomval), Vector2(0.08,0.08), Vector2(3,3))
+	var newzoom = clamp(prevzoom * Vector2(1 + zoomval, 1 + zoomval), Vector2(MinZoom, MinZoom), Vector2(MaxZoom,MaxZoom))
 	#ZoomTw.tween_property(self, "zoom", newzoom, 1)
 	ZoomTw.tween_method(UpdateZoom, zoom, newzoom, 1)
 
@@ -234,8 +234,8 @@ func UpdateCameraPos(relativeMovement : Vector2, Unfocus : bool = true, FromSelf
 	
 	var extent = get_viewport_rect().size / 2 / zoom.x
 	
-	var maxposY : Vector2 = Vector2(3000 - extent.y, WorldBounds.y - 3000 + extent.y)
-	var maxposX : Vector2 = Vector2(extent.x - 1000, ((WorldBounds.x + 3000) - extent.x) + 1000)
+	var maxposY : Vector2 = Vector2(1000 - extent.y, WorldBounds.y - 1000 + extent.y)
+	var maxposX : Vector2 = Vector2(extent.x - 500, ((WorldBounds.x + 1000) - extent.x) + 500)
 	#maxposY += Vector2(WorldSpawnOffset.y, WorldSpawnOffset.y)
 	#maxposX += Vector2(WorldSpawnOffset.x, WorldSpawnOffset.x)
 	
@@ -258,7 +258,7 @@ func UpdateCameraPos(relativeMovement : Vector2, Unfocus : bool = true, FromSelf
 	
 	CloudMat.set_shader_parameter("Camera_Offset", global_position / 1500)
 	GroundMat.set_shader_parameter("offset", (global_position / Ground.size.x))
-	heightMat.set_shader_parameter("offset",( global_position / 9000))
+	heightMat.set_shader_parameter("offset",( global_position / 11000))
 #Ground2.UpdateCamPos(global_position / 100)
 	GroundMap.ChangeOffset((global_position / GroundMap.size))
 	WeatherMan.UpdateCameraOffset((global_position / WeatherMan.size))

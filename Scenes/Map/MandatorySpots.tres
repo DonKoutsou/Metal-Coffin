@@ -4,4 +4,4 @@
 
 [resource]
 script = ExtResource("1_v1f3k")
-Spots = PackedVector2Array(32633.334, -28800, 32900, -33600)
+Spots = PackedVector2Array(8158.334, -7200, 8225, -8400)

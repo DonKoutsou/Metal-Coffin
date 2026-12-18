@@ -646,8 +646,6 @@ func HappeningFinished(Recruited : bool, CapmaignFin : bool, Events : Array[Over
 		
 	OnShipLanded(Ship, true)
 
-
-
 #---------------------------------------------------
 #Save data
 func GetSaveData() -> SaveData:

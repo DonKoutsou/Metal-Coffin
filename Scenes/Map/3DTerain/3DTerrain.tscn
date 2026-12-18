@@ -200,7 +200,7 @@ dust_Particles = NodePath("CamPivor/WindRotPivot/GPUParticles3D")
 dust_cloud_Particles = NodePath("CamPivor/WindRotPivot/GPUParticles3D2")
 
 [node name="CamPivor" type="Node3D" parent="." unique_id=247184554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 912.5861, 162.659, -5978.961)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 973.80505, 189.58144, -531.4326)
 
 [node name="CamRotPivot" type="Node3D" parent="CamPivor" unique_id=416849353]
 
@@ -252,7 +252,7 @@ extra_cull_margin = 11802.46
 [node name="GPUParticles3D3" parent="CamPivor" unique_id=1381331229 instance=ExtResource("15_4tlck")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1896535191]
-transform = Transform3D(1.0725531e-07, 0.9998072, -0.019633742, -2.964613e-09, -0.019633742, -0.9998072, -1, 1.07292834e-07, 8.5821816e-10, 0, 0, 0)
+transform = Transform3D(7.54688e-08, 0.9998072, 0.019633742, 2.964613e-09, 0.019633742, -0.9998072, -1, 7.5512446e-08, -1.4823064e-09, 0, 0, 0)
 light_color = Color(0.2829076, 0.23867333, 0.21252999, 1)
 light_energy = 0.0
 light_angular_distance = 6.0
@@ -271,7 +271,7 @@ shadow_caster_mask = 4293935105
 directional_shadow_mode = 0
 
 [node name="TerainMesh" parent="." unique_id=1717089860 instance=ExtResource("14_51go2")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -3103, 0, -10058)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -3103, 0, -4601)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TerainMesh" unique_id=1802239248]
 mesh = SubResource("PlaneMesh_1vivr")

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ii12ceb6fgif" path="res://MetalEngineBase/Happenings/StringHappeningOption.gd" id="3_bdoxn"]
 [ext_resource type="Script" uid="uid://cj6lgkawdqkd8" path="res://MetalEngineBase/Happenings/HappeningText.gd" id="4_gn3ry"]
 [ext_resource type="Script" uid="uid://dje5vrjyps8mt" path="res://MetalEngineBase/Inventory/Happening.gd" id="4_s0wgd"]
+[ext_resource type="Script" uid="uid://c5p5p88bbv3kp" path="res://MetalEngineBase/Happenings/Conditions/HappeningTextCondition.gd" id="5_bdoxn"]
 
 [sub_resource type="Resource" id="Resource_ra7r7"]
 script = ExtResource("3_bdoxn")

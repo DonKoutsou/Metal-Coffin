@@ -8,8 +8,8 @@
 [sub_resource type="Resource" id="Resource_i41uq"]
 resource_local_to_scene = true
 script = ExtResource("3")
-UpgradeAmmount = 200.0
-CurrentValue = 200.0
+UpgradeAmmount = 50.0
+CurrentValue = 50.0
 
 [sub_resource type="Resource" id="Resource_8jnwh"]
 script = ExtResource("3")

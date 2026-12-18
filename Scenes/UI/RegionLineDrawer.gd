@@ -11,6 +11,7 @@ var BLines : Array[Line2D]
 var Labels : Array[Label]
 
 @export var ResizeLinesWithZoom : bool = false
+const EPSILON := 0.0001
 
 func UpdateCameraZoom(_NewZoom : float) -> void:
 	#visible = NewZoom < ShipCamera.ZoomSwitchStage
@@ -36,12 +37,14 @@ func _DrawBorders(Spots : Array) -> void:
 		MapSpotCompleteInfo.REGIONS.MAMDU : [],
 		MapSpotCompleteInfo.REGIONS.BAKYS : [],
 		MapSpotCompleteInfo.REGIONS.KIRS : [],
+		MapSpotCompleteInfo.REGIONS.ZAV : [],
 	}
 	
 	var Regions : Dictionary[MapSpotCompleteInfo.REGIONS, Array] = {
 		MapSpotCompleteInfo.REGIONS.MAMDU : [],
 		MapSpotCompleteInfo.REGIONS.BAKYS : [],
 		MapSpotCompleteInfo.REGIONS.KIRS : [],
+		MapSpotCompleteInfo.REGIONS.ZAV : [],
 	}
 	
 	for g in Spots:
@@ -57,8 +60,15 @@ func _DrawBorders(Spots : Array) -> void:
 	BorderThread.start(_DrawBordersTh.bind(Lines))
 	
 func _DrawBordersTh(Lines : Dictionary[MapSpotCompleteInfo.REGIONS, Array]) -> Dictionary[MapSpotCompleteInfo.REGIONS, Array]:
-
-	var Hulls = calculate_convex_hulls(Lines)
+	
+	var map_boundary := PackedVector2Array([
+		Vector2(0, 0),
+		Vector2(12000, 0),
+		Vector2(12000, -12000),
+		Vector2(0, -12000)
+	])
+	
+	var Hulls = generate_regions(Lines, map_boundary)
 
 	call_deferred("_DrawingEnded")
 	
@@ -68,43 +78,45 @@ func _DrawBordersTh(Lines : Dictionary[MapSpotCompleteInfo.REGIONS, Array]) -> D
 func _DrawingEnded() -> void:
 	var Hulls = BorderThread.wait_to_finish()
 	
-	for g in Hulls.keys():
-		var points = Hulls[g]
-		if (points.size() == 0):
-			continue
-		
-		#var poly = Polygon2D.new()
-		#poly.use_parent_material = true
-		#poly.polygon = points
-		#poly.color = Helper.GetInstance().GetColorForRegion(g)
-		#poly.color.a = RegionTrans
-		#add_child(poly)
-		
-		var l = Label.new()
-		l.text = MapSpotCompleteInfo.REGIONS.keys()[g]
-		l.add_theme_font_override("font", load("res://MetalEngineBase/Fonts/Caudex-Bold.ttf"))
-		Labels.append(l)
-		add_child(l)
-		l.use_parent_material = true
-		l.set("theme_override_font_sizes/font_size", 1200)
-		var ypos = points[0] + points[0].direction_to(points[points.size() - 1]) * (points[0].distance_to(points[points.size() - 1]) / 2)
-		call_deferred("PositionLabel", l, Vector2(0, ypos.y))
-		l.rotation = Rand.InstanceRandom.RandFRange(-0.1, 0.1)
-		l.add_theme_constant_override("shadow_outline_size", 0)
-		l.add_theme_constant_override("shadow_offset_x", 0)
-		l.add_theme_constant_override("shadow_offset_y", 0)
-		l.add_theme_color_override("font_color", Color(1,1,1))
-		#l.modulate.a = RegionTrans
+	#for g in Hulls.keys():
+		#var points = Hulls[g]
+		#if (points.size() == 0):
+			#continue
+		#
+		##var poly = Polygon2D.new()
+		##poly.use_parent_material = true
+		##poly.polygon = points
+		##poly.color = Helper.GetInstance().GetColorForRegion(g)
+		##poly.color.a = RegionTrans
+		##add_child(poly)
+		#
+		#var l = Label.new()
+		#l.text = MapSpotCompleteInfo.REGIONS.keys()[g]
+		#l.add_theme_font_override("font", load("res://MetalEngineBase/Fonts/Caudex-Bold.ttf"))
+		#Labels.append(l)
+		#add_child(l)
+		#l.use_parent_material = true
+		#l.set("theme_override_font_sizes/font_size", 1200)
+		#var ypos = points[0] + points[0].direction_to(points[points.size() - 1]) * (points[0].distance_to(points[points.size() - 1]) / 2)
+		#call_deferred("PositionLabel", l, Vector2(0, ypos.y))
+		#l.rotation = Rand.InstanceRandom.RandFRange(-0.1, 0.1)
+		#l.add_theme_constant_override("shadow_outline_size", 0)
+		#l.add_theme_constant_override("shadow_offset_x", 0)
+		#l.add_theme_constant_override("shadow_offset_y", 0)
+		#l.add_theme_color_override("font_color", Color(1,1,1))
+		##l.modulate.a = RegionTrans
 	
-	for g in BorderLines:
-		var l = Line2D.new()
-		add_child(l)
-		l.use_parent_material = true
-		l.joint_mode = Line2D.LINE_JOINT_ROUND
-		#l.default_color = Color(0,0,0,RegionTrans)
-		for p in g:
-			l.add_point(p)
-		BLines.append(l)
+	for region in Hulls.keys():
+		for island : PackedVector2Array in Hulls[region]:
+			var l = Line2D.new()
+			add_child(l)
+			l.use_parent_material = true
+			l.joint_mode = Line2D.LINE_JOINT_ROUND
+			#l.default_color = Color(0,0,0,RegionTrans)
+			for p in island:
+				l.add_point(p)
+			l.closed = true
+			BLines.append(l)
 	
 	var topp : Panel = border.instantiate()
 	topp.size = Vector2(ShipCamera.WorldBounds.x + 5500, -ShipCamera.WorldBounds.y + 5250)
@@ -116,6 +128,176 @@ func _DrawingEnded() -> void:
 func PositionLabel(L : Label, pos : Vector2) -> void:
 	var p = Vector2(pos.x - L.size.x / 2, pos.y - L.size.y / 2)
 	L.position = p
+
+# Main function.
+# regions: Dictionary[int, Array[Vector2]]
+# map_boundary: PackedVector2Array
+#
+# Returns Dictionary[int, Array[PackedVector2Array]]
+static func generate_regions(regions: Dictionary[MapSpotCompleteInfo.REGIONS, Array],map_boundary: PackedVector2Array) -> Dictionary[MapSpotCompleteInfo.REGIONS, Array]:
+
+	var result : Dictionary[MapSpotCompleteInfo.REGIONS, Array] = {}
+
+	# Flatten all towns while keeping their region IDs.
+	var towns: Array[Vector2] = []
+	var town_regions: Array[MapSpotCompleteInfo.REGIONS] = []
+
+	for region_id in regions:
+		for town in regions[region_id]:
+			towns.append(town)
+			town_regions.append(region_id)
+
+	if towns.is_empty():
+		return result
+
+	# Triangulate map boundary to support concave maps.
+	var indices := Geometry2D.triangulate_polygon(map_boundary)
+
+	if indices.is_empty():
+		push_error("Could not triangulate map boundary.")
+		return result
+
+	# Create an empty polygon collection for each region.
+	var region_polygons : Dictionary[MapSpotCompleteInfo.REGIONS, Array] = {}
+
+	for region_id in regions:
+		region_polygons[region_id] = []
+
+	# Generate a Voronoi cell for every town.
+	for i in range(towns.size()):
+
+		var seed := towns[i]
+		var region_id: MapSpotCompleteInfo.REGIONS = town_regions[i]
+
+		# Each cell can consist of multiple pieces because
+		# the map boundary can be concave.
+		for t in range(0, indices.size(), 3):
+
+			var polygon := PackedVector2Array([
+				map_boundary[indices[t]],
+				map_boundary[indices[t + 1]],
+				map_boundary[indices[t + 2]]
+			])
+
+			# Clip against every other town's bisector.
+			for j in range(towns.size()):
+
+				if i == j:
+					continue
+
+				polygon = _clip_to_voronoi_halfplane(
+					polygon,
+					seed,
+					towns[j]
+				)
+
+				if polygon.size() < 3:
+					break
+
+			if polygon.size() >= 3:
+				_add_to_union(
+					region_polygons[region_id],
+					polygon
+				)
+
+	return region_polygons
+
+
+# Keeps the part of polygon closer to seed_a than seed_b.
+static func _clip_to_voronoi_halfplane(polygon: PackedVector2Array,seed_a: Vector2,seed_b: Vector2) -> PackedVector2Array:
+
+	if polygon.is_empty():
+		return polygon
+
+	# |x - seed_a|² <= |x - seed_b|²
+	# Equivalent to:
+	# (seed_b - seed_a).dot(x) <=
+	# (|seed_b|² - |seed_a|²) / 2
+
+	var normal := seed_b - seed_a
+	var limit := (
+		seed_b.length_squared() -
+		seed_a.length_squared()
+	) * 0.5
+
+	var output := PackedVector2Array()
+
+	for i in range(polygon.size()):
+
+		var current := polygon[i]
+		var next := polygon[(i + 1) % polygon.size()]
+
+		var d1 := normal.dot(current) - limit
+		var d2 := normal.dot(next) - limit
+
+		var inside1 := d1 <= EPSILON
+		var inside2 := d2 <= EPSILON
+
+		if inside1:
+			output.append(current)
+
+		# Edge crosses the clipping line.
+		if inside1 != inside2:
+
+			var denominator := d1 - d2
+
+			if abs(denominator) > EPSILON:
+				var weight := d1 / denominator
+				output.append(
+					current.lerp(next, weight)
+				)
+
+	return output
+
+
+# Adds a polygon to a region and merges touching polygons.
+
+static func _add_to_union(
+	polygons: Array,
+	new_polygon: PackedVector2Array
+) -> void:
+
+	var pending := new_polygon
+	var changed := true
+
+	while changed:
+		changed = false
+
+		for i in range(polygons.size()):
+
+			var existing: PackedVector2Array = polygons[i]
+
+			var merged := Geometry2D.merge_polygons(
+				existing,
+				pending
+			)
+
+			# If the union produces one polygon,
+			# the two polygons have been successfully joined.
+			if merged.size() == 1:
+				pending = merged[0]
+				polygons.remove_at(i)
+
+				changed = true
+				break
+
+	polygons.append(pending)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 func calculate_convex_hulls(Lines : Dictionary[MapSpotCompleteInfo.REGIONS, Array]) -> Dictionary[MapSpotCompleteInfo.REGIONS, Array]:
 	var hulls: Dictionary[MapSpotCompleteInfo.REGIONS, Dictionary] = {
@@ -286,26 +468,26 @@ func create_convex_hull(points: Array) -> Dictionary:
 	
 	var mindist = abs(Highestpoint.y - Lowest.y) / 4
 	
-	var ThreasholdTop = Highestpoint.y - mindist
-	var ThreasholdBottom = Lowest.y + mindist
+	var ThreasholdTop = Highestpoint.y
+	var ThreasholdBottom = Lowest.y
 	
 	var TopPoints : Array[Vector2]
 	var BottomPOints : Array[Vector2]
 	
-	while (TopPoints.size() < 2 or ThreasholdTop < 500):
+	while (TopPoints.size() < 2 or ThreasholdTop < 125):
 		for g in points:
 			if (g.y > ThreasholdTop and !TopPoints.has(g)):
 				TopPoints.append(g)
-		ThreasholdTop += 50
-		if (ThreasholdTop > 2000):
+		ThreasholdTop += 12
+		if (ThreasholdTop > 500):
 			break
 	
 	while (BottomPOints.size() < 2):
 		for g in points:
 			if (g.y < ThreasholdBottom and !BottomPOints.has(g)):
 				BottomPOints.append(g)
-		ThreasholdBottom += 50
-		if (ThreasholdBottom > 2000):
+		ThreasholdBottom += 12
+		if (ThreasholdBottom > 500):
 			break
 			
 	var HullPoints : Dictionary = {"TopPoints" : [], "BottomPoints" : []}
@@ -315,17 +497,17 @@ func create_convex_hull(points: Array) -> Dictionary:
 	
 	#var midpoint = TopPoints[0].y + abs(TopPoints[0].y - BottomPOints[0].y)
 	
-	TopPoints.insert(0, Vector2(-14000, TopPoints[0].y))
+	TopPoints.insert(0, Vector2(0, TopPoints[0].y))
 	#TopPoints.insert(0, Vector2(-9000, midpoint))
 	#TopPoints.insert(0, Vector2(-8000, BottomPOints[0].y))
 	
 	
-	TopPoints.append((Vector2(14000, TopPoints[TopPoints.size() - 1].y)))
+	TopPoints.append((Vector2(12000, TopPoints[TopPoints.size() - 1].y)))
 	#TopPoints.append((Vector2(9000, midpoint)))
 	#TopPoints.append((Vector2(8000, BottomPOints[BottomPOints.size() - 1].y)))
 	
-	BottomPOints.insert(0, Vector2(14000, BottomPOints[BottomPOints.size() - 1].y))
-	BottomPOints.append(Vector2(-14000, BottomPOints[0].y))
+	BottomPOints.insert(0, Vector2(12000, BottomPOints[BottomPOints.size() - 1].y))
+	BottomPOints.append(Vector2(0, BottomPOints[0].y))
 	#BottomPOints.append(Vector2(-5000, midpoint))
 	
 	HullPoints["TopPoints"] = TopPoints

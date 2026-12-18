@@ -12,8 +12,8 @@
 [sub_resource type="Resource" id="Resource_8wfub"]
 script = ExtResource("6")
 UpgradeName = 6
-UpgradeAmmount = 1000.0
-CurrentValue = 1000.0
+UpgradeAmmount = 500.0
+CurrentValue = 500.0
 
 [sub_resource type="Resource" id="Resource_5sfyj"]
 script = ExtResource("6")

@@ -5,6 +5,5 @@
 [resource]
 script = ExtResource("1_ldj7b")
 SpotName = "Cirkari"
-Region = 1
 EnemyCity = true
 PossibleServices = Array[int]([0, 1, 2, 3])

@@ -3,6 +3,7 @@ shader_type canvas_item;
 render_mode unshaded;
 
 global uniform sampler2D TopographyVisualData: repeat_disable, filter_linear_mipmap;
+global uniform sampler2D RegionVisualData: repeat_disable, filter_linear_mipmap;
 uniform sampler2D grad : filter_nearest_mipmap;
 
 uniform vec2 offset;
@@ -29,5 +30,6 @@ void fragment()
 	
 	//COLOR.rgb = n.rgb;
 	COLOR.rgb = quantized_col.rgb;
+	COLOR.rgb = mix(COLOR.rgb, texture(RegionVisualData, uv).rgb, 0.2);
 	COLOR.a = col;
 }

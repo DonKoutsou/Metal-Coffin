@@ -82,9 +82,9 @@ func OnRefuelShopPressed() -> void:
 	
 	var FuelPricePerTon : float
 	if (!TownSpot.HasFuel()):
-		FuelPricePerTon = 100
+		FuelPricePerTon = 400
 	else:
-		FuelPricePerTon = 50
+		FuelPricePerTon = 200
 	
 	Scene.Init(BoughtFuel, FuelPricePerTon, LandedShips, TownSpot)
 	Scene.FuelTransactionFinished.connect(FuelExchangeFinished)

@@ -5,7 +5,7 @@ render_mode world_vertex_coords, vertex_lighting, depth_prepass_alpha;
 uniform float PathIn :hint_range(0.0, 1.0, 0.01);
 uniform float terain_height : hint_range(0.0, 500.0, 10.0);
 uniform float startingLOD : hint_range(-50.0, 50.0, 0.1) = 80.0;
-uniform float PathLOD :hint_range(0.0, 1.0, 0.01) = 1.0;
+uniform float PathLOD :hint_range(0.0, 1.0, 0.001) = 1.0;
 uniform vec2 of;
 
 group_uniforms Textures;

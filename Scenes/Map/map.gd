@@ -971,7 +971,7 @@ func GenerateRoads() -> void:
 	for g : MapSpot in Spots2:
 		cityloc2[g.global_position] = 0
 		
-	#Region._DrawBorders(Spots2)
+	Region._DrawBorders(Spots2)
 	
 	Road.Generate(cityloc2)
 	MapLine.Generate(cityloc)
@@ -990,7 +990,7 @@ func RoadsGenerated(Lines : Array):
 	
 	for Line in Lines:
 		#DTerain.instance.AddPath(Line)
-		Helper.DrawPathOnImage(image, Line, 0.5, Color.RED, Color(0,1,0,1), Vector2.ZERO, TopographyMap.SIZE.x * 4.0)
+		Helper.DrawPathOnImage(image, Line, 0.5, Color.RED, Color(0,1,0,1), Vector2.ZERO, TopographyMap.SIZE.x)
 	
 	image.generate_mipmaps()
 	var tx : ImageTexture = ImageTexture.create_from_image(image)

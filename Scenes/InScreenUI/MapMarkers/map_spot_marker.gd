@@ -66,7 +66,7 @@ func SetMarkerDetails(Spot : MapSpot, PlayAnim : bool):
 	
 func SetSize(Spot : MapSpot) -> void:
 	var sizething = (Spot.Population / 150000.0) as float
-	CircleSize = lerp(10, 150, sizething)
+	CircleSize = lerp(5, 50, sizething)
 	DetailContainer.position.y = -DetailContainer.size.y - CircleSize
 	FuelLabel.position.y = FuelLabel.size.y + CircleSize
 	$Control.scale = Vector2(CircleSize, CircleSize) * 2
@@ -107,7 +107,7 @@ func UpdateCameraZoom(NewZoom : float) -> void:
 	FuelLabel.scale = clamp(Vector2(1,1) / NewZoom, Vector2(3,3), Vector2(10,10))
 	
 	##We dont want to make it fully dissapear, cause it will trigger the visibility notifier
-	var m = max(1 - NewZoom, 0.1)
+	var m = clamp(ShipCamera.MaxZoom - NewZoom, 0.1, 1.0)
 	modulate.a = m
 	if (m <= 0.1):
 		SpotNameLabel.remove_from_group("UnmovableMapInfo")
