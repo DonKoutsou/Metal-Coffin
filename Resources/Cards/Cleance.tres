@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardStats" format=3 uid="uid://bohupsgl50ar7"]
+
+[ext_resource type="Script" uid="uid://bw3dl4f88d2ri" path="res://MetalEngineBase/Cardfight/Card/Card_Modules/CardModule.gd" id="1_pws4b"]
+[ext_resource type="Script" uid="uid://4ixtbetsek8s" path="res://MetalEngineBase/Cardfight/Card/Card_Modules/CleanseDeBuffCardModule.gd" id="2_3geks"]
+[ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="3_71urg"]
+
+[sub_resource type="Resource" id="Resource_6ksfr"]
+script = ExtResource("2_3geks")
+metadata/_custom_type_script = "uid://4ixtbetsek8s"
+
+[resource]
+script = ExtResource("3_71urg")
+txFile = "uid://0ypiq7t350b8"
+CardName = "Creanse"
+Energy = 2
+OnUseModules = Array[ExtResource("1_pws4b")]([SubResource("Resource_6ksfr")])
+Type = 2
+UseConditions = Array[int]([3])
+AllowTier = false

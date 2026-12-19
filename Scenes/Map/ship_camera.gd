@@ -61,6 +61,7 @@ func _ready() -> void:
 #---------------------------------------
 func ToggleTopo(t : bool) -> void:
 	GroundMap.visible = t
+	#GroundMap.ToggleRegions(t)
 
 static func GetInstance() -> ShipCamera:
 	return Instance

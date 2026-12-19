@@ -114,7 +114,7 @@ positional_shadow_atlas_quad_2 = 0
 positional_shadow_atlas_quad_3 = 0
 canvas_cull_mask = 4294967291
 oversampling_override = 16.0
-size = Vector2i(418, 236)
+size = Vector2i(1312, 738)
 size_2d_override = Vector2i(1280, 720)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -154,11 +154,16 @@ OrderMarkersParent = NodePath("OrderMarker")
 
 [node name="RegionMapDrawer" type="Node2D" parent="SubViewportContainer/SubViewport/2D_View/MapPointerManager" unique_id=1677048478]
 visible = false
-modulate = Color(0, 0, 0, 0.25490198)
 use_parent_material = true
 script = ExtResource("27_445lv")
 RegionTrans = 0.2
 border = ExtResource("15_kfta0")
+RegionColors = Dictionary[int, Color]({
+0: Color(0.95, 0.18999998, 0.18999998, 1),
+1: Color(0.18999998, 0.41176492, 0.95, 1),
+2: Color(0.63352996, 0.95, 0.18999998, 1),
+3: Color(0.95, 0.18999998, 0.855295, 1)
+})
 ResizeLinesWithZoom = true
 
 [node name="MapLines" type="Node2D" parent="SubViewportContainer/SubViewport/2D_View/MapPointerManager" unique_id=1517326412]
@@ -206,7 +211,7 @@ canvas_item_default_texture_filter = 3
 audio_listener_enable_2d = true
 audio_listener_enable_3d = true
 positional_shadow_atlas_16_bits = false
-size = Vector2i(418, 236)
+size = Vector2i(1312, 738)
 size_2d_override = Vector2i(1280, 720)
 size_2d_override_stretch = true
 

@@ -2,14 +2,19 @@
 
 [ext_resource type="Shader" uid="uid://dri1tg43herg" path="res://Scenes/MapShips/MapBG.gdshader" id="1_66mk7"]
 [ext_resource type="Gradient" uid="uid://bv1iymd8vyj6y" path="res://Scenes/Map/WeatherMan/Noises/Topography/Gradients/Topology_Grad.tres" id="3_l2w2l"]
+[ext_resource type="Texture2D" uid="uid://b2umv72puc5fl" path="res://Scenes/Map/WeatherMan/Noises/Ground/Stripes.png" id="3_s0sa5"]
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_6fxrg"]
 gradient = ExtResource("3_l2w2l")
 
 [resource]
 shader = ExtResource("1_66mk7")
+shader_parameter/pattern = ExtResource("3_s0sa5")
 shader_parameter/grad = SubResource("GradientTexture1D_6fxrg")
-shader_parameter/offset = Vector2(0, 0)
+shader_parameter/RegionVis = 0.0
+shader_parameter/PatternSize = 0.02700000128249999
+shader_parameter/PatternsScrollSpeed = 0.20000000298024
+shader_parameter/offset = Vector2(0.8, -1.13)
 shader_parameter/col = 0.15
 shader_parameter/z = 0.25
 shader_parameter/colors = 16

@@ -19,6 +19,7 @@ signal AnimationFinished
 @export_file("*.tscn") var EnergyVisualFile : String
 @export_file("*.tscn") var BuffVisualFile : String
 @export_file("*.tscn") var DebuffVisualFile : String
+@export_file("*.tscn") var RepairVisualFile : String
 
 var Fin : bool = false
 
@@ -96,7 +97,7 @@ func DoAnimation(AnimationCard : CardStats, Data : Array[AnimationData],Performe
 						call_deferred("SpawnDefVisual", Ship, card, BuffText, BuffVisualFile, col)
 						Called = true
 				
-				if (Mod is BuffNextAttackModule):
+				else: if (Mod is BuffNextAttackModule):
 					var BuffText = "Firepower +"
 					var col = CardModule.GetColorForStat(CardModule.Stat.FIREPOWER)
 					for Ship in TargetShips:
@@ -160,6 +161,11 @@ func DoAnimation(AnimationCard : CardStats, Data : Array[AnimationData],Performe
 						call_deferred("SpawnDefVisual", Ship, card, BuffText, DebuffVisualFile, col)
 						Called = true
 				
+				else : if (Mod is TemporaryRepairsModule):
+					for Ship in TargetShips:
+						call_deferred("SpawnDefVisual", Ship, card, "Temporary\nRepair", RepairVisualFile, Color("ffd500"))
+						Called = true
+				
 				else : if (Mod is BlockCardTypeModule):
 					var BuffText = "{0} Cards\nBlocked".format([CardStats.CardType.keys()[Mod.type]])
 					for Ship in TargetShips:
@@ -188,6 +194,9 @@ func DoAnimation(AnimationCard : CardStats, Data : Array[AnimationData],Performe
 					var col = CardModule.GetColorForStat(CardModule.Stat.FIREPOWER)
 					call_deferred("SpawnDefVisual", card, card, "Damage +", BuffVisualFile, col)
 					Called = true
+					
+				else: if (Mod is DeffenceCardModule):
+					call_deferred("SpawnDefVisual", card, card, "WIP!!!!", ShieldVisualFile, Color(1,1,1))
 				
 			if (Data.size() > 1):
 				await Helper.wait(0.2)

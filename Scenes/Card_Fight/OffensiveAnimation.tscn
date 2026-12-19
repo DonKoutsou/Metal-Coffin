@@ -27,6 +27,7 @@ FlameExtVisualFile = "uid://iy4pfsi0a2m6"
 EnergyVisualFile = "uid://cirgeti4ije63"
 BuffVisualFile = "uid://cdkdu7girot7w"
 DebuffVisualFile = "uid://b1j8lcr2bwkvf"
+RepairVisualFile = "uid://bvy1o3qpf2ggk"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=81172635]
 layout_mode = 1

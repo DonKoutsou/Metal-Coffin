@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bvy1o3qpf2ggk"]
+
+[ext_resource type="PackedScene" uid="uid://dx71hkif8fjp5" path="res://Scenes/Card_Fight/AtackEffects/Projectiles/Base_Card_Projectile.tscn" id="1_4jha8"]
+[ext_resource type="PackedScene" uid="uid://btaehgyjh4fdg" path="res://Scenes/Card_Fight/AtackEffects/ImpactEffects/RepairEffect.tscn" id="2_4jha8"]
+[ext_resource type="AudioStream" uid="uid://bma0gkj3wnxec" path="res://Assets/Sounds/BeamRev.mp3" id="2_idegu"]
+[ext_resource type="PackedScene" uid="uid://ck6wfu6yvy4ic" path="res://Scenes/Card_Fight/AtackEffects/RevUpEffects/Shield_Revup.tscn" id="3_y248t"]
+
+[node name="MissileThing" unique_id=1959528193 instance=ExtResource("1_4jha8")]
+modulate = Color(0.59722394, 0.7434654, 1, 1)
+endParticle = ExtResource("2_4jha8")
+FireSound = ExtResource("2_idegu")
+startParticle = ExtResource("3_y248t")

@@ -70,7 +70,7 @@ TurnEnergy = 5
 UIEventH = ExtResource("16_734e5")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=212615134]
-position = Vector2(613, 340)
+position = Vector2(459, 327)
 color = Color(0.78999025, 1, 1, 1)
 energy = 0.8
 blend_mode = 2
@@ -357,7 +357,7 @@ metadata/_custom_type_script = "uid://bm68ow8pgjukx"
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=1581161404]
 visible = false
-z_index = 1
+z_index = 10
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

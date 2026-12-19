@@ -175,7 +175,7 @@ func Repair() -> float:
 		if (CurrentPort.HasRepair()):
 			TimeMulti = 0.10
 		
-		var biggestTimeLeft = (Cpt.Repair_Parts / TimeMulti / 4)
+		var biggestTimeLeft = (Cpt.Repair_Parts / TimeMulti / 6)
 
 		#ShipDockActions.emit("Repairing", true, roundi(timeleft))
 		
@@ -193,7 +193,7 @@ func Repair() -> float:
 			var partRepairAmm = min(repairAmm, shipPartToRepair.Repair_Parts)
 			shipPartToRepair.Repair(partRepairAmm)
 			shipPartToRepair.Repair_Parts -= partRepairAmm
-			var partRepairTime = (shipPartToRepair.Repair_Parts / TimeMulti / 4)
+			var partRepairTime = (shipPartToRepair.Repair_Parts / TimeMulti / 6)
 			if (partRepairTime > biggestTimeLeft):
 				biggestTimeLeft = partRepairTime
 		
@@ -322,7 +322,7 @@ func _HandleLanding(delta : float) -> void:
 	var NewAltitude = clamp(TargetAltitude, CurrentLandAltitude, STAT_CONST.MAX_ALT)
 
 	if (Altitude != NewAltitude):
-		UpdateAltitude(move_toward(Altitude, NewAltitude, delta * 250))
+		UpdateAltitude(move_toward(Altitude, NewAltitude, delta * 1000))
 		var landed = Landed()
 		if (landed):
 			OnLanded()

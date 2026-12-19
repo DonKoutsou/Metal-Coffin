@@ -33,3 +33,4 @@ shader_parameter/Scale1 = Vector2(10, 10)
 shader_parameter/Scale2 = Vector2(30, 30)
 shader_parameter/Scale3 = Vector2(10, 10)
 shader_parameter/Scale4 = Vector2(0, 0)
+shader_parameter/z = 0.5

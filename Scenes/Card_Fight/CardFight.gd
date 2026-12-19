@@ -2162,7 +2162,7 @@ func ShipActionHovered(Ship : BattleShipStats, C : CardStats, Targets : Array[Ba
 	CurrentCardShown.Dissable(true)
 	CurrentCardShown.TargetLocs = targetlocs
 	CurrentCardShown.ShowToolTip()
-	
+	CurrentCardShown.z_index = 11
 	AnimationPlecement.add_child(CurrentCardShown)
 	
 	CurrentCardShown.isStatic = true

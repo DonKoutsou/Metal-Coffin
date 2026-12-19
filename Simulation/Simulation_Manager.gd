@@ -56,7 +56,7 @@ func _input(event: InputEvent) -> void:
 #----------------------------------------------------------
 func SpeedToggle(t : bool) -> void:
 	if (t):
-		SimulationSpeed = 1
+		SimulationSpeed = 2
 		PopUpManager.GetInstance().DoFadeNotif("Simulation speed enabled")
 	else:
 		SimulationSpeed = 0.1

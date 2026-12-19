@@ -138,7 +138,7 @@ func _physics_process(delta: float) -> void:
 		var movedY = storedSteer.x * delta * 4
 		var movedX = storedSteer.y * delta * 4
 		cam.rotation.y = wrapf(cam.rotation.y + (movedY), -PI, PI)
-		cam.rotation.x = clamp(cam.rotation.x + (movedX), -PI/2, 0)
+		cam.rotation.x = clamp(cam.rotation.x + (movedX), -PI/2, PI/8.0)
 		storedSteer.x -= movedY
 		storedSteer.y -= movedX
 		$CamPivor/CamRotPivot/ShipBody.global_rotation.y = -(shipRot - (PI/2.0))
@@ -165,8 +165,9 @@ func _physics_process(delta: float) -> void:
 
 		var mappedLight = Helper.mapf(l, 0.6, 1, 0.4, 0.9)
 		var col = Color(0.59, 0.543, 0.401, 1.0) * Color(mappedLight, mappedLight, max(0.53 , mappedLight), 1.0)
+		var skyColor = Color(0.617, 0.867, 0.95, 1.0) * Color(mappedLight, mappedLight, mappedLight, 1.0)
 		var sky : ShaderMaterial = env.sky.sky_material
-		sky.set_shader_parameter("sky_top_color", col)
+		sky.set_shader_parameter("sky_top_color", skyColor)
 		sky.set_shader_parameter("sky_horizon_color", col * Color(0.8, 0.8, 0.8, 1.0))
 		sky.set_shader_parameter("ground_horizon_color", col * Color(0.8, 0.8, 0.8, 1.0))
 		sky.set_shader_parameter("ground_bottom_color", col)
@@ -271,7 +272,7 @@ func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 	for g in range(spawnedTowns.size() - 1, -1, -1):
 		var townLoc : Vector2 = spawnedTowns.keys()[g]
 		var town = spawnedTowns[townLoc]
-		if (townLoc.distance_squared_to(pos) > 25000000):
+		if (townLoc.distance_squared_to(pos) > 750000):
 			town.queue_free()
 			spawnedTowns.erase(townLoc)
 			UIM.RemoveTown(town.global_position)
@@ -307,7 +308,7 @@ func UpdateCamPos(pos : Vector2, H : float, rot : float) -> void:
 			spawnedPaths[path] = mapPath
 	
 	for g in townPosition:
-		if (g.distance_squared_to(pos) < 25000000 and !spawnedTowns.has(g)):
+		if (g.distance_squared_to(pos) < 750000 and !spawnedTowns.has(g)):
 			var newTown : TriDTown = townScene.instantiate()
 			newTown.position = Vector3(g.x, 0, g.y) / sizeMod + Vector3(0, ((TopographyMap.GetAltitudeAtGlobalPosition(g) - 0.4) / 8000.0)  * terainHeight, 0)
 			add_child(newTown)

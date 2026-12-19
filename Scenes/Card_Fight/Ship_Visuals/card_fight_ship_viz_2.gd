@@ -553,7 +553,7 @@ func ToggleShowTempDamage(t : bool, damage : float, S : BattleShipStats) -> void
 	var finalShield = S.Shield
 
 	if (t):
-		var remainingDamage = (damage - S.Shield)
+		var remainingDamage = max(0, damage - S.Shield)
 		finalShield = max(0, S.Shield - damage)
 		
 		finalHull -= remainingDamage - min(1, remainingDamage * S.GetDef())

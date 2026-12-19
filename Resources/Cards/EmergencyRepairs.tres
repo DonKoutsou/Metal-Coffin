@@ -1,19 +1,21 @@
-[gd_resource type="Resource" script_class="CardStats" format=3 uid="uid://bohupsgl50ar7"]
+[gd_resource type="Resource" script_class="CardStats" format=3 uid="uid://bfaln3rd553sl"]
 
 [ext_resource type="Script" uid="uid://bw3dl4f88d2ri" path="res://MetalEngineBase/Cardfight/Card/Card_Modules/CardModule.gd" id="2_6ksfr"]
-[ext_resource type="Script" uid="uid://4ixtbetsek8s" path="res://MetalEngineBase/Cardfight/Card/Card_Modules/CleanseDeBuffCardModule.gd" id="3_qkl5d"]
+[ext_resource type="Script" uid="uid://bgj0rxdkjwkxu" path="res://MetalEngineBase/Cardfight/Card/Card_Modules/TemporayRepairsCardModule.gd" id="2_t7720"]
 [ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="3_t7720"]
 
-[sub_resource type="Resource" id="Resource_6ksfr"]
-script = ExtResource("3_qkl5d")
-metadata/_custom_type_script = "uid://4ixtbetsek8s"
+[sub_resource type="Resource" id="Resource_a1rvb"]
+script = ExtResource("2_t7720")
+RepairDuration = 2
+RepairAmmount = 0.2
+metadata/_custom_type_script = "uid://bgj0rxdkjwkxu"
 
 [resource]
 script = ExtResource("3_t7720")
-txFile = "uid://0ypiq7t350b8"
+txFile = "uid://ci7hx1182kdx0"
 CardName = "Emergency Repairs"
 Energy = 2
-OnUseModules = Array[ExtResource("2_6ksfr")]([SubResource("Resource_6ksfr")])
+OnUseModules = Array[ExtResource("2_6ksfr")]([SubResource("Resource_a1rvb")])
 Type = 2
-UseConditions = Array[int]([3])
-AllowTier = false
+PutOnTop = true
+metadata/_custom_type_script = "uid://cg2tajspojecm"

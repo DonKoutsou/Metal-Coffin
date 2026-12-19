@@ -27,6 +27,13 @@ static func SetData(data : Texture2D) -> void:
 static func GetSizeModif() -> float:
 	return SIZE.x / 8000
 
+func ToggleRegions(t : bool) -> void:
+	var mat : ShaderMaterial = material
+	if (t):
+		mat.set_shader_parameter("RegionVis", 1.0)
+	else:
+		mat.set_shader_parameter("RegionVis", 0.0)
+
 #-----------------------------------------------------------------------------------------------------------------
 func _ready() -> void:
 	var DataTexture = DataTextureFile.get_image()
