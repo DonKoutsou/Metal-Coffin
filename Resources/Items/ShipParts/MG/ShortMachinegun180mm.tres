@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://bvqg5vwgfx247" path="res://Resources/Cards/Barrage/DrawRandomBarrage180.tres" id="3"]
 [ext_resource type="Resource" uid="uid://ts2dsdg3gbw8" path="res://Resources/Cards/Barrage/EngineShot.tres" id="4"]
 [ext_resource type="Resource" uid="uid://ckmgfamc421e2" path="res://Resources/Items/ShipParts/MG/MediumMachinegun180mm.tres" id="5"]
+[ext_resource type="Resource" uid="uid://bfaln3rd553sl" path="res://Resources/Cards/EmergencyRepairs.tres" id="5_gq0b3"]
 [ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="6"]
 [ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="7"]
 
@@ -36,6 +37,6 @@ UpgradeTime = 600.0
 ItemName = "KPH -02 \"Kokti\" 180mm"
 ItemDesc = "a basic machine gun turret designed for straightforward, high-rate-of-fire engagements. It offers standard round delivery with fundamental targeting precision, providing ships with an entry-level solution for close-range defense and suppression."
 PartType = 4
-CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("3"), ExtResource("4")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("3"), ExtResource("4"), ExtResource("5_gq0b3")])
 Cost = 22000
 CanTransfer = false

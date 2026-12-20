@@ -262,7 +262,7 @@ shadow_caster_mask = 4293935105
 directional_shadow_mode = 0
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1929997284]
-transform = Transform3D(-1.8547507e-08, 0.65143657, 0.7587031, 6.6327935e-08, 0.7587031, -0.65143657, -1, 3.824068e-08, -5.728049e-08, 0, 0, 0)
+transform = Transform3D(1.3239006e-08, 0.65143657, -0.7587031, -6.6327935e-08, -0.7587031, -0.65143657, -1, 5.8947577e-08, 3.3163968e-08, 0, 0, 0)
 light_color = Color(0.5129489, 0.47208685, 0.3660629, 1)
 light_energy = 0.0
 light_angular_distance = 3.0

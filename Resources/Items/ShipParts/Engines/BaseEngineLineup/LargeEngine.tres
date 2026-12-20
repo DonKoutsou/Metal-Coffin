@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://bhbf1ia1lwyhx" path="res://Resources/Cards/Overheat.tres" id="4"]
 [ext_resource type="Resource" uid="uid://x7tg2mqpgqxm" path="res://Resources/Cards/Bash.tres" id="5"]
 [ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="6"]
+[ext_resource type="Resource" uid="uid://bfaln3rd553sl" path="res://Resources/Cards/EmergencyRepairs.tres" id="6_4eps2"]
 [ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="7"]
 
 [sub_resource type="Resource" id="Resource_1w3hf"]
@@ -41,7 +42,7 @@ DispositionAmm = 0.3
 ItemName = "EN-500"
 ItemDesc = "The pinnacle of engineering, this engine includes advanced fuel atomization technology. It excels in long-haul missions, ensuring optimal energy distribution for maximum efficiency."
 PartType = 1
-CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("5")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("5"), ExtResource("6_4eps2")])
 Cost = 180000
 Tier = 2
 CanTransfer = false

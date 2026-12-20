@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://bs1r8fxl1p1i5" path="res://Resources/Cards/SearingVeil.tres" id="4"]
 [ext_resource type="Resource" uid="uid://0qs3wdvlodp1" path="res://Resources/Cards/EnemyBurn.tres" id="5"]
 [ext_resource type="Resource" uid="uid://cdjjdfdrhljqx" path="res://Resources/Items/ShipParts/FlameThrower/MediumFlameThrower.tres" id="6"]
+[ext_resource type="Resource" uid="uid://bfaln3rd553sl" path="res://Resources/Cards/EmergencyRepairs.tres" id="6_yfsyx"]
 [ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="7"]
 [ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="8"]
 
@@ -31,6 +32,6 @@ disp = 2
 ItemName = "Flamethrower"
 ItemDesc = "WIP"
 PartType = 4
-CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("3"), ExtResource("4"), ExtResource("4"), ExtResource("5")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("3"), ExtResource("4"), ExtResource("4"), ExtResource("5"), ExtResource("6_yfsyx")])
 Cost = 31000
 CanTransfer = false

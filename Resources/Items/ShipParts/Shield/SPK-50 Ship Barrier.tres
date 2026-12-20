@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://vk7sx0tcr6u8" path="res://Resources/Cards/MaxShieldOverCharge.tres" id="4"]
 [ext_resource type="Resource" uid="uid://c2xdu0g24g84o" path="res://Resources/Cards/DecelerationField.tres" id="5"]
 [ext_resource type="Resource" uid="uid://dlkv8clb3piuw" path="res://Resources/Items/ShipParts/Shield/SPK-100 Ship Barrier.tres" id="6"]
+[ext_resource type="Resource" uid="uid://bfaln3rd553sl" path="res://Resources/Cards/EmergencyRepairs.tres" id="6_c0jg3"]
 [ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="7"]
 [ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="8"]
 
@@ -39,7 +40,7 @@ DispositionAmm = 0.25
 ItemName = "SPK-50 Ship Barrier"
 ItemDesc = "The SPK-50 enhances barrier technology with a fortified energy lattice, expanding its coverage and strength. Capable of withstanding greater impacts, it ensures superior defense against concentrated missile volleys and sustained heavy weapons fire. Ideal for medium-class ships requiring enhanced survivability in high-stakes confrontations."
 PartType = 5
-CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("3"), ExtResource("2"), ExtResource("3"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("3"), ExtResource("2"), ExtResource("3"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6_c0jg3")])
 Cost = 70000
 Tier = 1
 CanTransfer = false

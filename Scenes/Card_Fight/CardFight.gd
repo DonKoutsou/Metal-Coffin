@@ -975,6 +975,9 @@ func CheckConditions(Action : CardStats, Cost : int, Ship : BattleShipStats, end
 	else : if (Action.UseConditions.has(CardStats.CardUseCondition.NO_DUPLICATES) and (ActionList.ShipHasAction(Ship, Action) or ActionIn(endTurnActions, Action))):
 		conditionFailReason = "can't play multiple of this card in same turn"
 		conditionCheck = false
+	else : if (Action.UseConditions.has(CardStats.CardUseCondition.DAMAGED_PARTS) and !Ship.HasDamagedParts()):
+		conditionFailReason = "No damaged parts"
+		conditionCheck = false
 		
 	if (!conditionCheck):
 		print("{0} | CANT PLAY {1} | Reason : {2}".format([Ship.Name, Action.GetCardName(), conditionFailReason]))

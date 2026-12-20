@@ -8,6 +8,7 @@
 script = ExtResource("2_t7720")
 RepairDuration = 2
 RepairAmmount = 0.2
+TierUpgrade = 0.0
 metadata/_custom_type_script = "uid://bgj0rxdkjwkxu"
 
 [resource]
@@ -15,7 +16,9 @@ script = ExtResource("3_t7720")
 txFile = "uid://ci7hx1182kdx0"
 CardName = "Emergency Repairs"
 Energy = 2
+OnUsed = 2
 OnUseModules = Array[ExtResource("2_6ksfr")]([SubResource("Resource_a1rvb")])
 Type = 2
-PutOnTop = true
+UseConditions = Array[int]([14])
+AllowTier = false
 metadata/_custom_type_script = "uid://cg2tajspojecm"

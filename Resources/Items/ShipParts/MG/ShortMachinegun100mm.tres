@@ -36,6 +36,6 @@ UpgradeTime = 600.0
 ItemName = "MG-10 \"Squall\" 100mm"
 ItemDesc = "a basic machine gun turret designed for straightforward, high-rate-of-fire engagements. It offers standard round delivery with fundamental targeting precision, providing ships with an entry-level solution for close-range defense and suppression."
 PartType = 4
-CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("2"), ExtResource("2"), ExtResource("4_4vvqw")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("2"), ExtResource("2"), ExtResource("4_4vvqw"), ExtResource("4_4vvqw")])
 Cost = 15000
 CanTransfer = false

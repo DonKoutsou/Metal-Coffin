@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="1_28fx2"]
 [ext_resource type="Resource" uid="uid://dp1lgf8wdupg3" path="res://Resources/Cards/DroneStrike.tres" id="2_7su56"]
 [ext_resource type="Resource" uid="uid://c46f6ph2spg1r" path="res://Resources/Cards/DroneWall.tres" id="3_xs53l"]
+[ext_resource type="Resource" uid="uid://bfaln3rd553sl" path="res://Resources/Cards/EmergencyRepairs.tres" id="4_7su56"]
 [ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="4_aol0t"]
 [ext_resource type="Script" uid="uid://dx8pydv0k6k3t" path="res://MetalEngineBase/Inventory/Scripts/WeaponShipPartItem.gd" id="5_n6yym"]
 
@@ -26,7 +27,7 @@ UpgradeTime = 600.0
 ItemName = "Drone Dock + 2"
 ItemDesc = "WIP"
 PartType = 4
-CardProviding = Array[ExtResource("1_28fx2")]([ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("3_xs53l"), ExtResource("3_xs53l"), ExtResource("3_xs53l"), ExtResource("3_xs53l"), ExtResource("3_xs53l"), ExtResource("2_7su56"), ExtResource("2_7su56")])
+CardProviding = Array[ExtResource("1_28fx2")]([ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("3_xs53l"), ExtResource("3_xs53l"), ExtResource("3_xs53l"), ExtResource("3_xs53l"), ExtResource("3_xs53l"), ExtResource("2_7su56"), ExtResource("2_7su56"), ExtResource("4_7su56")])
 Cost = 25000
 Tier = 2
 CanTransfer = false

@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://bhlucco4xwaob" path="res://Resources/Cards/RevUp.tres" id="3"]
 [ext_resource type="Resource" uid="uid://x7tg2mqpgqxm" path="res://Resources/Cards/Bash.tres" id="4"]
 [ext_resource type="Resource" uid="uid://77852w5u88sm" path="res://Resources/Items/ShipParts/Engines/EfficientSlowEngine/LargeEngine2.tres" id="5"]
+[ext_resource type="Resource" uid="uid://bfaln3rd553sl" path="res://Resources/Cards/EmergencyRepairs.tres" id="5_sks0f"]
 [ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="6"]
 [ext_resource type="Script" uid="uid://bu82128dhcpyg" path="res://MetalEngineBase/Inventory/Scripts/ShipPartItem.gd" id="7"]
 
@@ -43,7 +44,7 @@ DispositionAmm = 0.3
 ItemName = "EcoDrive-250 \"Sustain\""
 ItemDesc = "Sustain enhances fuel efficiency features while allowing for moderate improvements in speed. Utilizing advanced energy management systems, Sustain is perfect for tactical retreats or slow reconnaissance missions, conserving resources while maintaining operational readiness."
 PartType = 1
-CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("4")])
+CardProviding = Array[ExtResource("1")]([ExtResource("2"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("4"), ExtResource("5_sks0f")])
 Cost = 56000
 Tier = 1
 CanTransfer = false

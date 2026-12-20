@@ -97,7 +97,7 @@ func _DrawBordersTh(Lines : Dictionary[MapSpotCompleteInfo.REGIONS, Array]) -> I
 func _DrawingEnded() -> void:
 	var Hulls : ImageTexture = BorderThread.wait_to_finish()
 	RenderingServer.global_shader_parameter_set("RegionVisualData", Hulls)
-	Hulls.get_image().save_png("res://Region.png")
+	#Hulls.get_image().save_png("res://Region.png")
 	#for g in Hulls.keys():
 		#var points = Hulls[g]
 		#if (points.size() == 0):

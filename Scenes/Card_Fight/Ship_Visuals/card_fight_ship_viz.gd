@@ -25,6 +25,10 @@ func SetStats(S : BattleShipStats) -> void:
 	StatLabel.text = "[right]{0}[right]{1}[right]{2}[right]{3}".format([Hull, Shield, Speed, Firep])
 	FriendlyPanel.visible = false
 	
+	var mat : ShaderMaterial = ShipIcon.material
+	mat.set_shader_parameter("palette_texture", load(S.pallete))
+	mat.set_shader_parameter("palette_index", S.col)
+	
 func SetStatsAnimation(S : BattleShipStats, Friendly : bool) -> void:
 	ShipNameLabel.text = S.Name
 	ShipIcon.texture = ResourceLoader.load(S.ShipIcon)

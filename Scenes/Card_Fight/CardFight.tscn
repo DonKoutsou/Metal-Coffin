@@ -275,7 +275,6 @@ custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 
 [node name="TargetSelect" type="PanelContainer" parent="." unique_id=1032550551 node_paths=PackedStringArray("ShipVizContainer")]
-visible = false
 z_index = 10
 layout_mode = 1
 anchors_preset = 8
