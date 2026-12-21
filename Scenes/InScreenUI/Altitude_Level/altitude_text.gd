@@ -6,8 +6,8 @@ func _physics_process(_delta: float) -> void:
 	if (is_visible_in_tree()):
 		var pos = ShipCamera.Instance.get_global_mouse_position()
 		get_parent().global_position = get_global_mouse_position()
-		var alt = TopographyMap.GetAltitudeAtGlobalPosition(pos)
-		var Storm = WeatherManage.Instance.StormValueInPosition(pos)
+		#var alt = TopographyMap.GetAltitudeAtGlobalPosition(pos)
+		var Storm = WeatherManage.StormValueInPosition(pos)
 		#var turbelance = TopographyMap.Instance.GetTurbelance(pos)
 		#var WindFeel = WeatherManage.WindSpeed * TopographyMap.Instance.GetWindProtection(pos, alt)
 		#if (alt < 0):

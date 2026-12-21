@@ -20,8 +20,8 @@ group_uniforms Depth;
 uniform float beers_law = 2.0; // Beer's law application
 uniform float depth_offset = -0.75; // Offset
 
-uniform sampler2D DEPTH_TEXTURE : hint_depth_texture, filter_linear_mipmap;
-uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D DEPTH_TEXTURE : hint_depth_texture, filter_nearest_mipmap;
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_nearest_mipmap;
 
 
 

@@ -235,8 +235,8 @@ func generate(width: int,height: int,regions: Dictionary,map_boundary: PackedVec
 		var current := queue[head]
 		head += 1
 
-		var x := current % width
-		var y := current / width
+		var x : int = current % width
+		var y : int = floor(current / float(width))
 
 		for direction in directions:
 
@@ -290,8 +290,8 @@ func generate(width: int,height: int,regions: Dictionary,map_boundary: PackedVec
 		if region_id == -1:
 			continue
 
-		var x := i % width
-		var y := i / width
+		var x : int = i % width
+		var y : int = floor(i / float(width))
 
 		img.set_pixel(
 			x,
@@ -339,7 +339,7 @@ static func generate_regions(regions: Dictionary[MapSpotCompleteInfo.REGIONS, Ar
 	# Generate a Voronoi cell for every town.
 	for i in range(towns.size()):
 
-		var seed := towns[i]
+		var region_seed := towns[i]
 		var region_id: MapSpotCompleteInfo.REGIONS = town_regions[i]
 
 		# Each cell can consist of multiple pieces because
@@ -360,7 +360,7 @@ static func generate_regions(regions: Dictionary[MapSpotCompleteInfo.REGIONS, Ar
 
 				polygon = _clip_to_voronoi_halfplane(
 					polygon,
-					seed,
+					region_seed,
 					towns[j]
 				)
 
@@ -635,8 +635,6 @@ func create_convex_hull(points: Array) -> Dictionary:
 			Highestpoint = g
 		else: if (g.y < Lowest.y):
 			Lowest = g
-	
-	var mindist = abs(Highestpoint.y - Lowest.y) / 4
 	
 	var ThreasholdTop = Highestpoint.y
 	var ThreasholdBottom = Lowest.y

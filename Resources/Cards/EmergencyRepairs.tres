@@ -15,7 +15,6 @@ metadata/_custom_type_script = "uid://bgj0rxdkjwkxu"
 script = ExtResource("3_t7720")
 txFile = "uid://ci7hx1182kdx0"
 CardName = "Emergency Repairs"
-Energy = 2
 OnUsed = 2
 OnUseModules = Array[ExtResource("2_6ksfr")]([SubResource("Resource_a1rvb")])
 Type = 2

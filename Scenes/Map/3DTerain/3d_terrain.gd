@@ -131,8 +131,8 @@ func _physics_process(delta: float) -> void:
 	#if (Engine.is_editor_hint()):
 		#
 		#camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
-		
-	terain.position = Vector3(snapped(camPivot.position.x - terainSize / 2.0, terainSize / terainRes),0,snapped(camPivot.position.z - terainSize / 2.0, terainSize / terainRes))
+	var terainRes_f = float(terainRes)
+	terain.position = Vector3(snapped(camPivot.position.x - terainSize / 2.0, terainSize / terainRes_f),0,snapped(camPivot.position.z - terainSize / 2.0, terainSize / terainRes_f))
 	
 	if (storedSteer != Vector2.ZERO):
 		var movedY = storedSteer.x * delta * 4

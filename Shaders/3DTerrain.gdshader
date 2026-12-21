@@ -9,17 +9,17 @@ uniform float PathLOD :hint_range(0.0, 1.0, 0.001) = 1.0;
 uniform vec2 of;
 
 group_uniforms Textures;
-uniform sampler2D GroundTexture: repeat_enable, filter_linear_mipmap;
-uniform sampler2D GroundNormalTexture: hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D GroundTexture: repeat_enable, filter_nearest_mipmap;
+uniform sampler2D GroundNormalTexture: hint_normal, filter_nearest_mipmap, repeat_enable;
 uniform vec2 Scale1;
-uniform sampler2D GroundNormal2Texture: hint_normal, filter_linear_mipmap, repeat_enable;
-uniform sampler2D GroundTexture2: repeat_enable, filter_linear_mipmap;
+uniform sampler2D GroundNormal2Texture: hint_normal, filter_nearest_mipmap, repeat_enable;
+uniform sampler2D GroundTexture2: repeat_enable, filter_nearest_mipmap;
 uniform vec2 Scale2;
-uniform sampler2D GroundNormal4Texture: repeat_enable, filter_linear_mipmap;
-uniform sampler2D GroundTexture4: repeat_enable, filter_linear_mipmap;
+uniform sampler2D GroundNormal4Texture: repeat_enable, filter_nearest_mipmap;
+uniform sampler2D GroundTexture4: repeat_enable, filter_nearest_mipmap;
 uniform vec2 Scale4;
-uniform sampler2D GroundNormal5Texture: hint_normal, filter_linear_mipmap, repeat_enable;
-uniform sampler2D GroundTexture5: repeat_enable, filter_linear_mipmap;
+uniform sampler2D GroundNormal5Texture: hint_normal, filter_nearest_mipmap, repeat_enable;
+uniform sampler2D GroundTexture5: repeat_enable, filter_nearest_mipmap;
 uniform vec2 Scale5;
 
 global uniform sampler2D TopographyVisualData: repeat_disable, filter_linear_mipmap;
@@ -48,7 +48,7 @@ float remap(float value, float in_min, float in_max, float out_min, float out_ma
 }
 
 void vertex() {
-	wUv = ((vec2(VERTEX.x, VERTEX.z)) * NoiseScale) * 0.001  + of;
+	wUv = ((vec2(VERTEX.x, VERTEX.z)) * NoiseScale) * 0.001 + of;
 	
 	orig_height = texture(TopographyVisualData, wUv).r;
 	

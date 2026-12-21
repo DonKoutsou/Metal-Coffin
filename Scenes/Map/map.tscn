@@ -88,6 +88,7 @@ Terain = NodePath("SubViewportContainer/SubViewport/3D_View/SubViewportContainer
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=177781806]
 process_mode = 3
 light_mask = 524288
+texture_filter = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -114,7 +115,7 @@ positional_shadow_atlas_quad_2 = 0
 positional_shadow_atlas_quad_3 = 0
 canvas_cull_mask = 4294967291
 oversampling_override = 16.0
-size = Vector2i(1312, 738)
+size = Vector2i(1920, 1080)
 size_2d_override = Vector2i(1280, 720)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -195,6 +196,7 @@ environment = ExtResource("16_8uruf")
 visible = false
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="SubViewportContainer/SubViewport/3D_View" unique_id=296623403]
+texture_filter = 3
 material = SubResource("ShaderMaterial_tftes")
 anchors_preset = 15
 anchor_right = 1.0
@@ -207,11 +209,11 @@ stretch = true
 own_world_3d = true
 handle_input_locally = false
 scaling_3d_scale = 0.5
-canvas_item_default_texture_filter = 3
+canvas_item_default_texture_filter = 0
 audio_listener_enable_2d = true
 audio_listener_enable_3d = true
 positional_shadow_atlas_16_bits = false
-size = Vector2i(1312, 738)
+size = Vector2i(1920, 1080)
 size_2d_override = Vector2i(1280, 720)
 size_2d_override_stretch = true
 

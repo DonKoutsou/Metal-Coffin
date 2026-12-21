@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		#var pos = Vector3(ship.global_position.x + 450, 0, ship.global_position.y + 450) / 4.5 + Vector3(900, (ship.Altitude / 8000.0)  * 100.0, 900)
 		#var p = get_viewport().get_camera_3d().unproject_position(pos)
 		var marker = shipMarkers[ship]
-		marker.Update3D(false, delta)
+		marker.Update(marker.CurrentShip == ShipContoller.GetInstance().ControlledShip, Vector2.ZERO, delta)
 
 func UpdateViewRot(newRot : float) -> void:
 	compass.currentViewDir = newRot

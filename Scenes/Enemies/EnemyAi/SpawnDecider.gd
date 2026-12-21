@@ -298,7 +298,7 @@ func generate_fleet(points: int, Patrol : bool, Convoy : bool, stage : Happening
 					continue
 			
 			# Calculate how many we can afford and consider its strategic value
-			var max_ships = min(points / ship.Cost, ship.MaxAmmInFleet - fleet.count(ship))
+			var max_ships : int = min(points / float(ship.Cost), ship.MaxAmmInFleet - fleet.count(ship))
 			if max_ships > 0:
 				selected_ship = ship
 				break

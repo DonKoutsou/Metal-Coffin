@@ -70,7 +70,9 @@ func _draw() -> void:
 		#Sample texture, multiply normalised value with texture width to get pixel
 		var pixelCoords = Vector2i(roundi(MappedSamplePos * ContactGr.get_width()), 0)
 		var amm : float = ContactGr.get_pixelv(pixelCoords).r * 4
-		var mapped_value = 1 + ((g - 1) / (PointAmm)) / PointAmm
+		
+		var point_Amm_f = float(PointAmm)
+		var mapped_value = 1 + ((g - 1) / point_Amm_f) / float(point_Amm_f)
 		var roundedmapped = roundi(mapped_value)
 		
 		var stormnoiseValue = (1- CurrentStormValue) * NoiseValue 

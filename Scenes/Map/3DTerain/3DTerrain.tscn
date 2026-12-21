@@ -17,6 +17,9 @@
 [ext_resource type="PackedScene" uid="uid://b11jmplof2gt4" path="res://Scenes/Map/3DTerain/mesh_instance_3d.tscn" id="14_51go2"]
 [ext_resource type="PackedScene" uid="uid://dkk3hl8k7sp70" path="res://Scenes/Map/3DTerain/Rain.tscn" id="15_4tlck"]
 [ext_resource type="Shader" uid="uid://cti8qfddkqu5a" path="res://Shaders/Water.gdshader" id="16_4tlck"]
+[ext_resource type="Shader" uid="uid://cs660bqhci310" path="res://Scenes/Map/3DTerain/3DTerrainRockCluterShader.gdshader" id="18_4tlck"]
+[ext_resource type="Texture2D" uid="uid://cw03v1o7v0lpp" path="res://Assets/Sand/Rock062_1K-PNG_Color.png" id="19_rqrwk"]
+[ext_resource type="Texture2D" uid="uid://4g7x31f80h3k" path="res://Assets/Sand/Ground033_1K-PNG_Color.png" id="20_qvt2d"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n3feo"]
 shader = ExtResource("3_4tlck")
@@ -172,6 +175,13 @@ shader_parameter/TimeMulti = 2.0000000298024
 shader_parameter/beers_law = 0.3
 shader_parameter/depth_offset = -0.75
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6an1p"]
+render_priority = 0
+shader = ExtResource("18_4tlck")
+shader_parameter/rock_texture = ExtResource("19_rqrwk")
+shader_parameter/sand_texture = ExtResource("20_qvt2d")
+shader_parameter/threashold = 1.30000001937156
+
 [sub_resource type="BoxMesh" id="BoxMesh_1vivr"]
 size = Vector3(100, 100, 100)
 
@@ -262,7 +272,7 @@ shadow_caster_mask = 4293935105
 directional_shadow_mode = 0
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1929997284]
-transform = Transform3D(1.3239006e-08, 0.65143657, -0.7587031, -6.6327935e-08, -0.7587031, -0.65143657, -1, 5.8947577e-08, 3.3163968e-08, 0, 0, 0)
+transform = Transform3D(2.2866288e-08, 0.65143657, 0.7587031, 1.1456098e-07, 0.7587031, -0.65143657, -1, 1.0181371e-07, -5.728049e-08, 0, 0, 0)
 light_color = Color(0.5129489, 0.47208685, 0.3660629, 1)
 light_energy = 0.0
 light_angular_distance = 3.0
@@ -272,7 +282,7 @@ shadow_caster_mask = 4293935105
 directional_shadow_mode = 0
 
 [node name="TerainMesh" parent="." unique_id=1717089860 instance=ExtResource("14_51go2")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -2996, 0, -4815)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -3015.4133, 0, -4846.2)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TerainMesh" unique_id=1802239248]
 mesh = SubResource("PlaneMesh_1vivr")
@@ -286,5 +296,6 @@ environment = SubResource("Environment_1vivr")
 [node name="Node3D" type="Node3D" parent="." unique_id=655524813]
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D" unique_id=775819215]
-transform = Transform3D(0.73939323, 0.67327386, 0, -0.54032415, 0.59338707, 0.5966084, 0.40168083, -0.44112822, 0.8025325, 1484.2441, -30.426933, -952.174)
+transform = Transform3D(-0.26364106, 0.66935515, 0.6945909, -0.4514265, -0.7219632, 0.5243882, 0.8524715, -0.17530629, 0.49250394, 741.717, -6.0244446, -1157.6005)
+material_override = SubResource("ShaderMaterial_6an1p")
 mesh = SubResource("BoxMesh_1vivr")
