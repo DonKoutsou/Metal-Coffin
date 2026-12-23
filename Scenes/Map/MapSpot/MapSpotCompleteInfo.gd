@@ -27,4 +27,5 @@ enum REGIONS{
 	BAKYS,
 	KIRS,
 	ZAV,
+	BORDER,
 }

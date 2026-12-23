@@ -70,6 +70,7 @@ func GetCommander() -> Commander:
 	return _Command
 
 func  _ready() -> void:
+	
 	WORLDST = WORLDSTATE.INITIAL
 	SimulationManager.GetInstance().TogglePause(true)
 	Instance = self
@@ -198,14 +199,18 @@ func  _ready() -> void:
 		PlayerWallet.SetFunds( StartingFunds)
 	#else:
 		#WorldView.GetInstance().Load()
-		
+	
+	PlayerWallet.OnFundsAdded.connect(FundsAdded)
 	GetMap().GetScreenUi().OpenScreen(ScreenUI.ScreenState.PILOT_SCREEN)
 	WORLDST = WORLDSTATE.NORMAL
 	WeatherManage.Instance.Update(0)
 	
 	CommandLine.AddText("World generation ended with random state of {0}".format([Rand.InstanceRandom.GetState()]))
 	#print("World generation ended with random state of {0}".format([Rand.InstanceRandom.GetState()]))
-	
+
+func FundsAdded(amm : float) -> void:
+	if (amm > 0):
+		AchievementManager.GetInstance().IncrementStatFloat("REPAM", amm)
 	
 var WeatherManagerUpdate : float
 var t : float = 0
@@ -305,6 +310,7 @@ func _enter_tree() -> void:
 
 func _exit_tree() -> void:
 	WORLDST = WORLDSTATE.INITIAL
+	PlayerWallet.OnFundsAdded.disconnect(FundsAdded)
 
 func TerminateWorld() -> void:
 	#GetMap().GetInScreenUI().GetInventory().FlushInventory()

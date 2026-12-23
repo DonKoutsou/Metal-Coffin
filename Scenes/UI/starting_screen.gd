@@ -87,23 +87,23 @@ func _ready() -> void:
 			CommandLine.AddErr("Failed to load mod: {0}".format([file_name.get_file()]))
 		
 		file_name = modDir.get_next()
-		
-	if (OS.get_name() == "Windows"):
-		Steam.steamInit()
-		var IsRunning = Steam.isSteamRunning()
-		
-		if (!IsRunning):
-			CommandLine.AddErr("Steam Is Not Running")
-		else:
-			CommandLine.AddText("Steam Is Running")
-			var ID = Steam.getSteamID()
-			var n = Steam.getFriendPersonaName(ID)
-			CommandLine.AddText("Username : " + str(n))
-			AchievementManager.GetInstance().SteamRunning = true
-			CommandLine.AddText("Achievement Tracking Enabled")
-			
-			load_all_workshop_mods()
-			CommandLine.AddText("Loaded Workshop Mods")
+	
+	#if OS.has_feature("steam"):
+		#Steam.steamInit()
+		#var IsRunning = Steam.isSteamRunning()
+		#
+		#if (!IsRunning):
+			#CommandLine.AddErr("Steam Is Not Running")
+		#else:
+			#CommandLine.AddText("Steam Is Running")
+			#var ID = Steam.getSteamID()
+			#var n = Steam.getFriendPersonaName(ID)
+			#CommandLine.AddText("Username : " + str(n))
+			#AchievementManager.GetInstance().SteamRunning = true
+			#CommandLine.AddText("Achievement Tracking Enabled")
+			#
+			#load_all_workshop_mods()
+			#CommandLine.AddText("Loaded Workshop Mods")
 
 	Saved_Settings.LoadSavedSettings()
 	get_viewport().disable_3d = true
@@ -115,43 +115,43 @@ func _ready() -> void:
 
 func on_viewport_size_changed():
 	var mat : ShaderMaterial = $SubViewportContainer.material
-	var s = get_tree().root.size / 3.0
+	var s = (get_tree().root.size * 4) / 18.0
 	mat.set_shader_parameter("DitherRes", s)
 
-func load_all_workshop_mods() -> void:
-	var subscribed_ids = Steam.getSubscribedItems()
-
-	for mod_id in subscribed_ids:
-		var info: Dictionary = Steam.getItemInstallInfo(mod_id)
-
-		# Skip mods that aren't installed yet.
-		if not info.get("ret", false):
-			continue
-
-		var mod_dir: String = info.get("folder", "")
-		if mod_dir.is_empty():
-			continue
-
-		# Find PCK files in this mod's folder.
-		var dir := DirAccess.open(mod_dir)
-		if dir == null:
-			continue
-
-		dir.list_dir_begin()
-		var file_name := dir.get_next()
-
-		while file_name != "":
-			if not dir.current_is_dir() and file_name.ends_with(".pck"):
-				var pck_path := mod_dir.path_join(file_name)
-
-				if ProjectSettings.load_resource_pack(pck_path):
-					CommandLine.AddText("Loaded mod: {0}".format([file_name]))
-				else:
-					CommandLine.AddErr("Failed to load mod: {0}".format([pck_path]))
-
-			file_name = dir.get_next()
-
-		dir.list_dir_end()
+#func load_all_workshop_mods() -> void:
+	#var subscribed_ids = Steam.getSubscribedItems()
+#
+	#for mod_id in subscribed_ids:
+		#var info: Dictionary = Steam.getItemInstallInfo(mod_id)
+#
+		## Skip mods that aren't installed yet.
+		#if not info.get("ret", false):
+			#continue
+#
+		#var mod_dir: String = info.get("folder", "")
+		#if mod_dir.is_empty():
+			#continue
+#
+		## Find PCK files in this mod's folder.
+		#var dir := DirAccess.open(mod_dir)
+		#if dir == null:
+			#continue
+#
+		#dir.list_dir_begin()
+		#var file_name := dir.get_next()
+#
+		#while file_name != "":
+			#if not dir.current_is_dir() and file_name.ends_with(".pck"):
+				#var pck_path := mod_dir.path_join(file_name)
+#
+				#if ProjectSettings.load_resource_pack(pck_path):
+					#CommandLine.AddText("Loaded mod: {0}".format([file_name]))
+				#else:
+					#CommandLine.AddErr("Failed to load mod: {0}".format([pck_path]))
+#
+			#file_name = dir.get_next()
+#
+		#dir.list_dir_end()
 
 #-----------------------------------------------------------------------------------
 func Start() -> void:

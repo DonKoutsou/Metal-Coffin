@@ -428,7 +428,7 @@ func MoveTargetSelected(Target : MapShip) -> void:
 #██ ████ ██ ███████ ██████      ██   ███ █████   ██ ██  ██ █████   ██████  ███████    ██    ██ ██    ██ ██ ██  ██ 
 #██  ██  ██ ██   ██ ██          ██    ██ ██      ██  ██ ██ ██      ██   ██ ██   ██    ██    ██ ██    ██ ██  ██ ██ 
 #██      ██ ██   ██ ██           ██████  ███████ ██   ████ ███████ ██   ██ ██   ██    ██    ██  ██████  ██   ████ 
-
+#/////////////////////////////////////////////////////////////
 
 func GenerateMap(premadeSpots : Array[Resource] = []) -> void:
 	TopographyMap.SetData(MapShape)
@@ -655,10 +655,12 @@ func _is_valid(point: Vector2, region_size: Vector2, cell_size: float, grid: Arr
 				
 	return has_close
 
+#-----------------------------------------------------------------------------
 func IsOnLand(point : Vector2) -> bool:
 	var alt = TopographyMap.GetAltitudeAtGlobalPosition(point)
 	return alt > 25
 
+#-----------------------------------------------------------------------------
 func _grid_cell(point: Vector2,cell_size: float,region_size: Vector2,grid_size: Vector2) -> Vector2i:
 
 	var local := point - Vector2(
@@ -673,14 +675,14 @@ func _grid_cell(point: Vector2,cell_size: float,region_size: Vector2,grid_size: 
 
 	return cell
 
-
-
+#-----------------------------------------------------------------------------
 func _grid_index(point: Vector2,cell_size: float,grid_size: Vector2,region_size: Vector2) -> int:
 
 	var cell := _grid_cell(point,cell_size,region_size,grid_size)
 
 	return cell.x + cell.y * int(grid_size.x)
 
+#-----------------------------------------------------------------------------
 func MapGenFinished(Spots : Array[Town], WorldSize : float) -> void:
 	SpotList.append_array(Spots)
 	GenThread.wait_to_finish()
@@ -688,11 +690,12 @@ func MapGenFinished(Spots : Array[Town], WorldSize : float) -> void:
 	ShipCamera.WorldBounds = (Vector2(SpawningBounds.x, WorldSize))
 	#_Camera.ForceZoom(_Camera.zoom)
 
-
+#-----------------------------------------------------------------------------
 func GenerateEvents() -> void:
 	EventThread = Thread.new()
 	EventThread.start(GenerateEventsThreaded)
 
+#-----------------------------------------------------------------------------
 func GenerateEventsThreaded() -> void:
 	var SpotGroups = ["CAPITAL", "CITY_CENTER", "VILLAGE"]
 
@@ -754,6 +757,7 @@ func GenerateEventsThreaded() -> void:
 			Spots.erase(Sp)
 	call_deferred("EventGenFinished")
 
+#-----------------------------------------------------------------------------
 func FigureOutMandatoryEvents(events : Array[Happening], spots : Array) -> void:
 	for event in range(events.size() - 1, -1, -1):
 		var hap : Happening = events[event]
@@ -768,6 +772,7 @@ func FigureOutMandatoryEvents(events : Array[Happening], spots : Array) -> void:
 					spot.call_deferred("add_to_group", "CrewRecruitTown")
 				spots.erase(spot)
 
+#-----------------------------------------------------------------------------
 func FigureOutEvent(YPos : float, Events : Array) -> Happening:
 	if (Events == null or Events.size() == 0):
 		return null

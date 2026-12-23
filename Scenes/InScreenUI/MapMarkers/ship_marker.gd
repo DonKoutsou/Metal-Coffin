@@ -46,6 +46,8 @@ var ElintNotif : ShipMarkerNotif
 var LandingNotif : ShipMarkerNotif
 var ResuplyNotif : ResuplyNotification
 
+var AltitudeChangeCooldown : float = 0
+
 signal ShipSelected #Emitted when the ship marker is clicked on
 signal ShipTargetSelected(Marker : ShipMarker) #Emitted when this marker is right clicked as a target destination for the currently controlled ship
 signal RemoveSelf
@@ -53,8 +55,9 @@ signal RemoveSelf
 #----------------------------------------------------
 func _ready() -> void:
 	VisualContactCountdown.visible = false
-	UpdateCameraZoom(Map.GetCameraZoom())
-	add_to_group("ZoomAffected")
+	if (!isTriD):
+		UpdateCameraZoom(Map.GetCameraZoom())
+		add_to_group("ZoomAffected")
 
 #----------------------------------------------------
 func Init(Ship : Node2D) -> void:
@@ -82,11 +85,8 @@ func Init(Ship : Node2D) -> void:
 		else:
 			Ship.ShipDockActions.connect(ToggleShowRefuel)
 			Ship.ShipDeparted.connect(OnShipDeparted)
-			#Ship.ElintShape.ElintTriggered.connect(ToggleShowElint)
 			Ship.Cpt.OnNameChanged.connect(OnCaptainNameChanged)
 			Ship.AltitudeChanged.connect(AltitudeChanged)
-			#Ship.SonarToggled.connect(ToggleRadarRange)
-			#Ship.SonarDirectionChanged.connect(UpdateRadarDir)
 			Ship.DroneReturning.connect(DroneReturning)
 			
 			ToggleShipDetails(true)
@@ -305,7 +305,7 @@ func Update(IsControlled : bool, CamPos : Vector2, delta : float) -> void:
 						HideTrajectory()
 					
 				ClearTime()
-				CurrentShip.TimeLastSeen = Clock.GetTimeInHours() 
+				CurrentShip.TimeLastSeen = Clock.GetTimeInHours()
 				
 			#Not visible
 			else : 
@@ -474,8 +474,6 @@ func ToggleShowElint( t : bool, ElingLevel : int, ElintDirection : float):
 func OnCaptainNameChanged(NewName : String) -> void:
 	ShipNameText = NewName
 
-var AltitudeChangeCooldown : float = 0
-
 #----------------------------------------------------
 func AltitudeChanged(_NewAlt : float) -> void:
 	AltitudeChangeCooldown = 1
@@ -487,10 +485,6 @@ func AltitudeChanged(_NewAlt : float) -> void:
 	add_child(LandingNotif)
 
 #----------------------------------------------------
-func ToggleRadarRange(t : bool) -> void:
-	RadarRange.visible = t
-
-#----------------------------------------------------
 func DoAlarm() -> void:
 	add_child(AlarmVisual.instantiate())
 
@@ -499,6 +493,7 @@ func VisualCountountStarted(Value : float) -> void:
 	VisualContactCountdown.max_value = Value
 	VisualContactCountdown.size.x = Value * 4
 
+#----------------------------------------------------
 func ToggleShipDetails(T : bool):
 	if (T):
 		DetailPanel.modulate.a = 1.0
@@ -508,15 +503,6 @@ func ToggleShipDetails(T : bool):
 		Line.modulate.a = 0.5
 	#Direction.visible = T
 	#set_physics_process(T)
-
-#----------------------------------------------------
-func OnStatLow(StatName : String) -> void:
-	var notif = NotificationScene.instantiate() as ShipMarkerNotif
-	notif.SetText(StatName + " bellow 20%")
-	#notif.SetStatData(StatName)
-	#notif.rotation = -rotation
-	#notif.EntityToFollow = self
-	add_child(notif)
 	
 #----------------------------------------------------
 func SetMarkerDetails(ShipName : String, ShipCasllSign : String, ShipSpeed : float):
@@ -526,14 +512,12 @@ func SetMarkerDetails(ShipName : String, ShipCasllSign : String, ShipSpeed : flo
 	
 #----------------------------------------------------
 func UpdateCameraZoom(NewZoom : float) -> void:
-	#scale = Vector2(1.0,1.0) / NewZoom
 	UpdateLine(NewZoom)
 	if (isTriD):
 		return
 	DetailPanel.scale = Vector2(1.0,1.0) / NewZoom
 	ShipIcon.scale = (Vector2(0.7,0.7) / NewZoom)
-	#$ShipSymbol.scale = Vector2(1,1) / camera.zoom
-	
+
 	Line.width =  1.5 / NewZoom
 	CurrentZoom = NewZoom
 	queue_redraw()
@@ -605,10 +589,6 @@ func ClearTime() -> void:
 	TimeSeenText = ""
 
 #----------------------------------------------------
-#func SetTime() -> void:
-	#TimeLastSeen = Clock.GetTimeInHours() 
-
-#----------------------------------------------------
 func UpdateTime(timepast : float):
 	TimeSeenText = "{0}h ago".format([snappedf((timepast) , 0.01)])
 
@@ -619,7 +599,6 @@ func ClearFuel() -> void:
 #----------------------------------------------------
 func UpdateDroneFuel(amm : float, maxamm : float):
 	FuelText = "FUEL {0}%".format([roundi(amm / maxamm * 100)])
-	#roundi(amm / maxamm * 100)
 
 #----------------------------------------------------
 func HideTrajectory() -> void:

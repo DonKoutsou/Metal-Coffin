@@ -20,7 +20,7 @@ translations_plugin/localistation_dir="res://Localisations"
 [application]
 
 config/name="Metal Coffin"
-config/version="0.8.15"
+config/version="0.8.19"
 run/main_scene="uid://cqxnjihcai1kd"
 config/use_custom_user_dir=true
 config/features=PackedStringArray("4.7", "Mobile")
@@ -322,5 +322,5 @@ TopographyVisualData={
 }
 RegionVisualData={
 "type": "sampler2D",
-"value": "res://Scenes/Map/WeatherMan/Noises/Ground/RegionMask.png"
+"value": "res://Regions.png"
 }

@@ -263,7 +263,10 @@ func apply_damage_pushback(amm : float, _shieldamm : float, Instigator : BattleS
 	damage_wobble = 1.0
 
 func HighLight(t : bool) -> void:
-	var style : StyleBoxFlat = $HBoxContainer/PanelContainer2.get_theme_stylebox("panel")
+	var panel = $HBoxContainer/PanelContainer2
+	if (!panel):
+		return
+	var style : StyleBoxFlat = panel.get_theme_stylebox("panel")
 	var b : int = 0
 	if (t):
 		b = 2

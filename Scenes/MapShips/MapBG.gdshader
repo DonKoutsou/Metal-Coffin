@@ -3,7 +3,7 @@ shader_type canvas_item;
 render_mode unshaded;
 
 global uniform sampler2D TopographyVisualData: repeat_disable, filter_linear_mipmap;
-global uniform sampler2D RegionVisualData: repeat_disable, filter_linear_mipmap;
+global uniform sampler2D RegionVisualData: repeat_disable, filter_nearest_mipmap;
 uniform sampler2D pattern : repeat_enable ,filter_nearest_mipmap;
 uniform sampler2D grad : filter_nearest_mipmap;
 uniform float RegionVis : hint_range(0.0, 1.0, 0.1);
@@ -30,7 +30,7 @@ void fragment()
 	
 	vec2 uv = (UV - vec2(0.5, 0.5) + offset) * z + vec2(0, 1.0);
 	
-	float p = texture(pattern, (uv / PatternSize) + (TIME * vec2(PatternsScrollSpeed, -PatternsScrollSpeed))).r;
+	
 	
 	//vec2 pixelCoord = floor(uv * DitherSize);
 	//float dither = fract(
@@ -50,7 +50,11 @@ void fragment()
 	
 	float sharp = clamp(n.r - 0.4, 0.0, 1.0);
 	
-	n = mix(n, texture(RegionVisualData, uv), regionMask * RegionVis * p);
+	vec4 regions = texture(RegionVisualData, uv);
+
+	float p = texture(pattern, (uv / PatternSize) + (TIME * vec2(PatternsScrollSpeed, -PatternsScrollSpeed))).r;
+	
+	n = mix(n, regions, regionMask * RegionVis * p);
 	// Dither each channel (r, g, and b) to the number of color quantizations via dither value
 	vec4 quantized_col;
 	for (int i = 0; i < 4; i++) {

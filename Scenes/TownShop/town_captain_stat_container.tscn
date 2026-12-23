@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cfaxtrhppdmhs"]
+
+[ext_resource type="PackedScene" uid="uid://bnonfp8ywr3vl" path="res://MetalEngineBase/Inventory/Stats/CaptainStatContainer/captain_stat_container.tscn" id="1_kxqe3"]
+[ext_resource type="Script" uid="uid://dyfayn4anayh6" path="res://Scenes/TownShop/town_captain_stat_container.gd" id="2_1vefl"]
+[ext_resource type="Shader" uid="uid://dy6uaiuajknfy" path="res://MetalEngineBase/Ship/ShipColorPallete.gdshader" id="2_orljj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1vefl"]
+resource_local_to_scene = true
+shader = ExtResource("2_orljj")
+shader_parameter/palette_index = 1
+shader_parameter/color_T = 0.1
+
+[node name="CaptainStatContainer" unique_id=1727051882 instance=ExtResource("1_kxqe3")]
+script = ExtResource("2_1vefl")
+
+[node name="CaptainIcon" parent="PanelContainer" parent_id_path=PackedInt32Array(383408915) index="1" unique_id=274165875]
+material = SubResource("ShaderMaterial_1vefl")
