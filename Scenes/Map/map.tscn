@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cyujmksfffet"]
 
 [ext_resource type="Script" uid="uid://uwyb0fvd6pvg" path="res://Scenes/Map/map.gd" id="1_vpest"]
-[ext_resource type="PackedScene" uid="uid://kwr75a1p3qrm" path="res://Scenes/MapShips/HostileShip.tscn" id="3_4a6f5"]
 [ext_resource type="Resource" uid="uid://bcv0psd0aidoe" path="res://Scenes/Map/MandatorySpots.tres" id="5_6an1p"]
 [ext_resource type="Texture2D" uid="uid://bee10esrew063" path="res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Full_Visual_Data.png" id="5_tftes"]
 [ext_resource type="PackedScene" uid="uid://dgf0r7r507qef" path="res://Scenes/Towns/Town.tscn" id="7_0ker0"]
@@ -65,7 +64,7 @@ MapLine = NodePath("SubViewportContainer/SubViewport/2D_View/MapPointerManager/M
 WorldParent = NodePath("SubViewportContainer/SubViewport/2D_View/WorldNodes")
 MapPointerMan = NodePath("SubViewportContainer/SubViewport/2D_View/MapPointerManager")
 TownSpotScene = ExtResource("7_0ker0")
-EnemyScene = ExtResource("3_4a6f5")
+EnemyScene = "uid://kwr75a1p3qrm"
 TutorialTrigger = ExtResource("9_6an1p")
 MandSpots = ExtResource("5_6an1p")
 VillageType = "uid://df37gonu46vbl"
@@ -115,7 +114,7 @@ positional_shadow_atlas_quad_2 = 0
 positional_shadow_atlas_quad_3 = 0
 canvas_cull_mask = 4294967291
 oversampling_override = 16.0
-size = Vector2i(986, 555)
+size = Vector2i(1746, 982)
 size_2d_override = Vector2i(1280, 720)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -214,7 +213,7 @@ canvas_item_default_texture_filter = 0
 audio_listener_enable_2d = true
 audio_listener_enable_3d = true
 positional_shadow_atlas_16_bits = false
-size = Vector2i(986, 555)
+size = Vector2i(1746, 982)
 size_2d_override = Vector2i(1280, 720)
 size_2d_override_stretch = true
 

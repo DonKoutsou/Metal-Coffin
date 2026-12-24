@@ -30,6 +30,7 @@ uniform float maskDark : hint_range(0.0, 1.0) = 0.5;
 uniform float maskLight : hint_range(1.0, 2.0) = 1.5;
 
 uniform float scanlines_opacity: hint_range(0., 2., .001) = 1.;
+uniform float scanlines_opacity2: hint_range(0., 2., .001) = 1.;
 uniform float scanlines_speed: hint_range(0., 5., .01) = 1.;
 uniform float scanline_thickness: hint_range(0., .6, .01) = 0.5;
 uniform float scanlines_spacing: hint_range(0.3, 3., .01) = 1.;
@@ -40,6 +41,10 @@ uniform float scanline_glitch_speed : hint_range(0.0, 20.0, 0.1) = 5.0;
 uniform float scanline_glitch_frequency : hint_range(0.0, 100.0, 0.1) = 20.0;
 uniform float scanline_glitch_randomness : hint_range(0.0, 1.0, 0.01) = 0.5;
 
+uniform float static_lines : hint_range(0.0, 10.0) = 0.25;
+uniform float ststic_lines_time : hint_range(0.0, 5.0, 0.1);
+uniform float static_lines_opacity : hint_range(0.0, 1.0, 0.01);
+uniform float static_lines_size : hint_range(0.0, 20.0, 0.1) = 0.25;
 
 float ToLinear(float c)
 { 
@@ -290,6 +295,10 @@ float ScreenShapeVignette(vec2 warped_uv) {
 	return exp(-vignette_strength * 2.0 * vig);
 }
 
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
 void fragment(){
 	vec2 pos = Warp(SCREEN_UV);
 
@@ -301,11 +310,13 @@ void fragment(){
 	else{
 		vec2 mask_pos = floor(pos * res);
 		COLOR.rgb = Tri(pos) * Mask(mask_pos);
+		
+		COLOR.rgb -= sin(pos.y * 800.0) * scanlines_opacity2;
 		//COLOR.rgb = Tri(pos);
 		vec2 look = pos;
 		float scanline_mask = stripes(pos);
 		COLOR.rgb += scanline_mask * scanlines_opacity;
-		
+
 		if (DoGlitch)
 		{
 			// Generate horizontal sync distortion.
@@ -348,8 +359,18 @@ void fragment(){
 			COLOR.g = mix(COLOR.g, texture(SCREEN_TEXTURE, look).g, 0.5);
 			COLOR.b = mix(COLOR.b, texture(SCREEN_TEXTURE, look + static_ca).b, 0.5);
 		}
+		float t = TIME * ststic_lines_time;
+		float frame = floor(t * 30.0);
+		vec2 px = SCREEN_PIXEL_SIZE * max(static_lines_size, 0.001);
+		float line = floor(pos.y / max(px.y, 0.00001));
+		float density = clamp(static_lines * 0.015, 0.0, 1.0);
+		float streak = step(1.0 - density, hash(vec2(line * 0.13, frame)));
+		streak *= step(0.4, hash(vec2(floor(pos.x * 40.0), line + frame)));
+		COLOR += streak * static_lines_opacity;
 
 		COLOR.rgb *= ScreenShapeVignette(pos);
 		COLOR.rgb = ToSrgb(COLOR.rgb);
+		
+		
 	}
 }

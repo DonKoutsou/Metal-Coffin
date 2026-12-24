@@ -317,6 +317,7 @@ justification_flags = 227
 uppercase = true
 
 [node name="Label" type="Label" parent="." unique_id=2031343539]
+visible = false
 use_parent_material = true
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 1

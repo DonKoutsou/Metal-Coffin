@@ -85,9 +85,9 @@ func SpawnInitialShip() -> void:
 	InventoryManager.GetInstance().AddCharacter(ControlledShip.Cpt)
 	
 	ControlledShip.ToggleFuelRangeVisibility(true)
-	ControlledShip.connect("OnShipDestroyed", OnShipDestroyed)
-	ControlledShip.connect("OnShipDamaged", OnShipDamaged)
-	
+	ControlledShip.OnShipDestroyed.connect(OnShipDestroyed)
+	ControlledShip.OnShipDamaged.connect(OnShipDamaged)
+	ControlledShip.DroneDamaged.connect(OnShipDamaged)
 	var dock = ControlledShip.GetDock() as PlayerDock
 	
 	dock.DroneAdded.connect(RefreshUI)
@@ -252,6 +252,7 @@ func OnShipChanged(NewShip : PlayerDrivenShip) -> void:
 		return
 	ControlledShip.OnShipDestroyed.disconnect(OnShipDestroyed)
 	ControlledShip.OnShipDamaged.disconnect(OnShipDamaged)
+	ControlledShip.DroneDamaged.disconnect(OnShipDamaged)
 	ControlledShip.AChanged.disconnect(OnControlledShipSpeedChanged)
 	ControlledShip.AForced.disconnect(OnControlledShipSpeedForced)
 	ControlledShip.SteerChanged.disconnect(OnControlledShipSteerChanged)
@@ -259,6 +260,7 @@ func OnShipChanged(NewShip : PlayerDrivenShip) -> void:
 	
 	NewShip.OnShipDestroyed.connect(OnShipDestroyed)
 	NewShip.OnShipDamaged.connect(OnShipDamaged)
+	NewShip.DroneDamaged.connect(OnShipDamaged)
 	NewShip.AChanged.connect(OnControlledShipSpeedChanged)
 	NewShip.AForced.connect(OnControlledShipSpeedForced)
 	NewShip.SteerChanged.connect(OnControlledShipSteerChanged)

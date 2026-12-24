@@ -97,6 +97,7 @@ offset_right = 1500.0
 offset_bottom = 1500.0
 
 [node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1628586935]
+visible = false
 z_index = 2
 material = ExtResource("6_5ixku")
 layout_mode = 1
@@ -107,7 +108,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Clouds" parent="." unique_id=1737849489 instance=ExtResource("5_ph7p1")]
-visible = false
 offset_left = -750.0
 offset_top = -750.0
 offset_right = 750.0

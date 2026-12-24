@@ -15,8 +15,8 @@ class_name ShipCamera
 @export var UIEventHandle : UIEventHandler
 @export var NoiseNormalTexture : NoiseTexture2D
 static var MinZoom = 0.3
-static var MaxZoom = 2.0
-static var ZoomSwitchStage = 1.5
+static var MaxZoom = 5.0
+static var ZoomSwitchStage = 3.0
 
 static var Instance : ShipCamera
 static var WorldBounds : Vector2
@@ -189,8 +189,8 @@ func _UpdateMapGridVisibility():
 	
 	else: if (zoom.x >= ZoomSwitchStage):
 		C.visible = true
-		var cloudv = clamp(zoom.x -2, 0, 5) / 5
-		CloudMat.set_shader_parameter("Alpha", 1 - cloudv)
+		#var cloudv = clamp(zoom.x -2, 0, 5) / 5
+		#CloudMat.set_shader_parameter("Alpha", 1 - cloudv)
 		if (GridShowing):
 			if (is_instance_valid(MapGridTween)):
 				MapGridTween.kill()

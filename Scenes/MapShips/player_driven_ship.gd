@@ -15,6 +15,7 @@ var TargetShip : MapShip
 var TargetShipPos : Vector2
 
 signal DroneReturning
+signal DroneDamaged
 signal Crosswind
 
 func  _ready() -> void:
@@ -509,7 +510,11 @@ func UpdateLight(LightAmm : float, Viz : float) -> void:
 	var col = Color(0.83, 0.986, 1.0, 1.0).lerp(Color(1, 1, 1), c)
 
 	L.color = col * l
-	L.texture_scale = Viz * 2
+	L.texture_scale = Viz
 
 func ToggleLight(t : bool) -> void:
 	$PointLight2D.visible = t
+
+
+func _on_drone_dock_drone_damaged(amm: float, ShowVisuals: bool) -> void:
+	DroneDamaged.emit(amm, ShowVisuals)

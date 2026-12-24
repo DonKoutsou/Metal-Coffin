@@ -107,7 +107,7 @@ func UpdateCameraZoom(NewZoom : float) -> void:
 	FuelLabel.scale = clamp(Vector2(1,1) / NewZoom, Vector2(3,3), Vector2(10,10))
 	
 	##We dont want to make it fully dissapear, cause it will trigger the visibility notifier
-	var m = clamp(ShipCamera.MaxZoom - NewZoom, 0.1, 1.0)
+	var m = clamp(ShipCamera.MaxZoom - NewZoom - 2, 0.01 , 1.0)
 	modulate.a = m
 	if (m <= 0.1):
 		SpotNameLabel.remove_from_group("UnmovableMapInfo")

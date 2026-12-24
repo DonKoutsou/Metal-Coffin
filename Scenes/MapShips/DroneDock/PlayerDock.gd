@@ -174,6 +174,7 @@ func UndockCaptive(Captive : HostileShip):
 func UndockShip(ship : MapShip) -> void:
 	super(ship)
 	ship.ToggleLight(true)
+	ship.OnShipDamaged.disconnect(OnDroneDamaged)
 	DroneDockEventH.OnDroneUnDocked(ship, get_parent())
 	DroneRemoved.emit()
 

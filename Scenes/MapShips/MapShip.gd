@@ -530,7 +530,7 @@ func UpdateAltitude(NewAlt : float) -> void:
 		g.UpdateAltitude(NewAlt)
 
 func GetShipParalaxPosition(CamPos : Vector2, Zoom : float) -> Vector2:
-	var offset = (CamPos - global_position) * Zoom * lerp(0.0, 0.88, Altitude / STAT_CONST.MAX_ALT) * 0.05
+	var offset = (CamPos - global_position) * Zoom * lerp(0.0, 0.88, Altitude / STAT_CONST.MAX_ALT) * 0.02
 	offset.x /= 1.65
 	return global_position - offset
 

@@ -136,6 +136,8 @@ shader = ExtResource("13_2ygm8")
 shader_parameter/ShipSize = 0.08
 shader_parameter/shadow_parallax_amount = 0.5
 shader_parameter/sprite_rotation = -1.57
+shader_parameter/palette_index = 1
+shader_parameter/color_T = 0.1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vq5gh"]
 resource_local_to_scene = true
@@ -158,9 +160,6 @@ Dock = NodePath("DroneDock")
 
 [node name="ColorRect" parent="." index="1" unique_id=1708187202]
 material = SubResource("ShaderMaterial_25k7t")
-
-[node name="CollisionShape2D" parent="ShipBody" parent_id_path=PackedInt32Array(1910492064) index="0" unique_id=243368945]
-visible = false
 
 [node name="Radar" parent="." index="3" unique_id=1177421846]
 script = ExtResource("16_2ygm8")
@@ -202,14 +201,16 @@ bus = &"Engine"
 [node name="DroneDock" parent="." index="8" unique_id=71181084 instance=ExtResource("9_82ju4")]
 
 [node name="PointLight2D" type="PointLight2D" parent="." index="9" unique_id=796806027]
-texture_filter = 4
+texture_filter = 3
 scale = Vector2(8, 8)
 energy = 0.6
 blend_mode = 2
 shadow_color = Color(0.919342, 0, 0.452291, 0)
 texture = ExtResource("5_k2uly")
-texture_scale = 0.8
+texture_scale = 0.52
 height = 180.0
 
 [node name="Elint" parent="." index="10" unique_id=268938013]
 script = ExtResource("17_25k7t")
+
+[connection signal="DroneDamaged" from="DroneDock" to="." method="_on_drone_dock_drone_damaged"]

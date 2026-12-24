@@ -23,14 +23,22 @@ static var mainSubviewPort : SubViewport
 
  #Called when the node enters the scene tree for the first time.
 #-----------------------------------------------------------------------------------
+static func GetBaseDataLoc() -> String:
+	if OS.get_name() == "Windows":
+		return OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS).path_join("My Games").path_join("MetalCoffin")
+	return ProjectSettings.globalize_path("user://")
 
 static func GetModLoc() -> String:
-	return OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS) + "/My Games/MetalCoffin/Mods"
+	return GetBaseDataLoc().path_join("Mods")
+
+static func GetSaveLoc() -> String:
+	return GetBaseDataLoc().path_join("Save")
+
 
 func _init() -> void:
-	if (OS.get_name() == "Windows"):
-		OS.set_environment("SteamAppID", APPID)
-		OS.set_environment("SteamGameID", APPID)
+	if OS.has_feature("steam"):
+		OS.set_environment("SteamAppId", APPID)
+		OS.set_environment("SteamGameId", APPID)
 
 const DIR_ERROR = 'ERROR: Failed to create directory "%s". Error code %s.'
 
@@ -45,36 +53,31 @@ func try_to_create_dir(path):
 	else:
 		print("Mods Directory Found")
 
+
+func check_game_data_dir() -> void:
+	var base_dir: String = ""
+	
+	if OS.get_name() == "Windows":
+		var documents_path: String = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
+		if not documents_path.is_empty():
+			base_dir = documents_path.path_join("My Games").path_join("MetalCoffin")
+	else:
+		# Linux / SteamOS / macOS: use user:// (always writable inside Steam Runtime & Steam Deck)
+		base_dir = ProjectSettings.globalize_path("user://")
+	
+	# Create base, Save, and Mods directories safely without chaining DirAccess.open()
+	var save_dir: String = base_dir.path_join("Save")
+	var mods_dir: String = base_dir.path_join("Mods")
+	
+	if DirAccess.make_dir_recursive_absolute(save_dir) != OK:
+		push_error("Failed to create Save directory at: " + save_dir)
+	if DirAccess.make_dir_recursive_absolute(mods_dir) != OK:
+		push_error("Failed to create Mods directory at: " + mods_dir)
+	
 #-----------------------------------------------------------------------------------
 func _ready() -> void:
 	mainSubviewPort = $SubViewportContainer/SubViewport
-	var documents_path = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
-	
-	var dir : DirAccess = DirAccess.open(documents_path)
-	if dir:
-		#print("Successfully accessed Documents folder!")
-		if (dir.dir_exists("My Games")):
-			dir = DirAccess.open(documents_path + "/My Games")
-		else:
-			dir.make_dir("My Games")
-			dir = DirAccess.open(documents_path + "/My Games")
-		
-		if (dir.dir_exists("MetalCoffin")):
-			dir = DirAccess.open(documents_path +"/My Games" + "/MetalCoffin")
-		else:
-			dir.make_dir("MetalCoffin")
-			dir = DirAccess.open(documents_path + "/My Games" + "/MetalCoffin")
-		
-		#Create Save directory
-		if (!dir.dir_exists("Save")):
-			dir.make_dir("Save")
-		
-		#Create Mod Directory
-		if (!dir.dir_exists("Mods")):
-			dir.make_dir("Mods")
-			
-	else:
-		print("Failed to access path. Check permissions.")
+	check_game_data_dir()
 	
 	var modDir : DirAccess = DirAccess.open(GetModLoc())
 	modDir.list_dir_begin()
@@ -88,22 +91,26 @@ func _ready() -> void:
 		
 		file_name = modDir.get_next()
 	
-	#if OS.has_feature("steam"):
-		#Steam.steamInit()
-		#var IsRunning = Steam.isSteamRunning()
-		#
-		#if (!IsRunning):
-			#CommandLine.AddErr("Steam Is Not Running")
-		#else:
-			#CommandLine.AddText("Steam Is Running")
-			#var ID = Steam.getSteamID()
-			#var n = Steam.getFriendPersonaName(ID)
-			#CommandLine.AddText("Username : " + str(n))
-			#AchievementManager.GetInstance().SteamRunning = true
-			#CommandLine.AddText("Achievement Tracking Enabled")
-			#
-			#load_all_workshop_mods()
-			#CommandLine.AddText("Loaded Workshop Mods")
+	if OS.has_feature("steam"):
+		Steam.steamInit()
+		
+		var init_response: Dictionary = Steam.steamInitEx(int(APPID)) # Or steamInitEx() with no args if relying on SteamAppId
+		print("Steam init response: ", init_response)
+		
+		var IsRunning = Steam.isSteamRunning()
+		
+		if (!IsRunning):
+			CommandLine.AddErr("Steam Is Not Running")
+		else:
+			CommandLine.AddText("Steam Is Running")
+			var ID = Steam.getSteamID()
+			var n = Steam.getFriendPersonaName(ID)
+			CommandLine.AddText("Username : " + str(n))
+			AchievementManager.GetInstance().SteamRunning = true
+			CommandLine.AddText("Achievement Tracking Enabled")
+			
+			load_all_workshop_mods()
+			CommandLine.AddText("Loaded Workshop Mods")
 
 	Saved_Settings.LoadSavedSettings()
 	get_viewport().disable_3d = true
@@ -118,40 +125,40 @@ func on_viewport_size_changed():
 	var s = (get_tree().root.size * 4) / 18.0
 	mat.set_shader_parameter("DitherRes", s)
 
-#func load_all_workshop_mods() -> void:
-	#var subscribed_ids = Steam.getSubscribedItems()
-#
-	#for mod_id in subscribed_ids:
-		#var info: Dictionary = Steam.getItemInstallInfo(mod_id)
-#
-		## Skip mods that aren't installed yet.
-		#if not info.get("ret", false):
-			#continue
-#
-		#var mod_dir: String = info.get("folder", "")
-		#if mod_dir.is_empty():
-			#continue
-#
-		## Find PCK files in this mod's folder.
-		#var dir := DirAccess.open(mod_dir)
-		#if dir == null:
-			#continue
-#
-		#dir.list_dir_begin()
-		#var file_name := dir.get_next()
-#
-		#while file_name != "":
-			#if not dir.current_is_dir() and file_name.ends_with(".pck"):
-				#var pck_path := mod_dir.path_join(file_name)
-#
-				#if ProjectSettings.load_resource_pack(pck_path):
-					#CommandLine.AddText("Loaded mod: {0}".format([file_name]))
-				#else:
-					#CommandLine.AddErr("Failed to load mod: {0}".format([pck_path]))
-#
-			#file_name = dir.get_next()
-#
-		#dir.list_dir_end()
+func load_all_workshop_mods() -> void:
+	var subscribed_ids = Steam.getSubscribedItems()
+
+	for mod_id in subscribed_ids:
+		var info: Dictionary = Steam.getItemInstallInfo(mod_id)
+
+		# Skip mods that aren't installed yet.
+		if not info.get("ret", false):
+			continue
+
+		var mod_dir: String = info.get("folder", "")
+		if mod_dir.is_empty():
+			continue
+
+		# Find PCK files in this mod's folder.
+		var dir := DirAccess.open(mod_dir)
+		if dir == null:
+			continue
+
+		dir.list_dir_begin()
+		var file_name := dir.get_next()
+
+		while file_name != "":
+			if not dir.current_is_dir() and file_name.ends_with(".pck"):
+				var pck_path := mod_dir.path_join(file_name)
+
+				if ProjectSettings.load_resource_pack(pck_path):
+					CommandLine.AddText("Loaded mod: {0}".format([file_name]))
+				else:
+					CommandLine.AddErr("Failed to load mod: {0}".format([pck_path]))
+
+			file_name = dir.get_next()
+
+		dir.list_dir_end()
 
 #-----------------------------------------------------------------------------------
 func Start() -> void:

@@ -24,7 +24,7 @@ class_name Map
 #@export var _StatPanel : StatPanel
 @export_group("Map Generation")
 @export var TownSpotScene : PackedScene
-@export var EnemyScene : PackedScene
+@export_file("*.tscn") var EnemyScene : String
 @export var TutorialTrigger : PackedScene
 @export var MandSpots : MandatorySpots
 
@@ -855,7 +855,7 @@ func SpawnSpotFleet(Spot : MapSpot, Patrol : bool, Convoy : bool,  Pos : Vector2
 	var SpawnedFleet = []
 	var SpawnedCallsigns = []
 	for f in Fleet:
-		var Ship = EnemyScene.instantiate() as HostileShip
+		var Ship = load(EnemyScene).instantiate() as HostileShip
 		Ship.Cpt = f
 
 		Ship.CurrentPort = Spot
@@ -883,7 +883,7 @@ func SpawnSpotFleet(Spot : MapSpot, Patrol : bool, Convoy : bool,  Pos : Vector2
 func RespawnEnemiesThreaded(EnemyData : Array[Resource]) -> void:
 	var SpawnedEnems : Array[HostileShip] = []
 	for g in EnemyData:
-		var ship = EnemyScene.instantiate() as HostileShip
+		var ship = load(EnemyScene).instantiate() as HostileShip
 		ship.LoadSaveData(g)
 		SpawnedEnems.append(ship)
 		ship.global_position = g.Position

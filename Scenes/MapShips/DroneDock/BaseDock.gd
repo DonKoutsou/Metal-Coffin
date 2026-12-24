@@ -14,6 +14,7 @@ signal DroneRemoved
 
 signal SquadSonarRangeChanged
 signal SquadElintRangeChanged
+signal DroneDamaged(amm :float, ShowVisuals : bool)
 
 #----------------------------------------
 func AddCaptain(Cpt : Captain, _Notify : bool = true) -> MapShip:
@@ -90,6 +91,7 @@ func DockShip(ship : MapShip):
 	ship.ToggleDocked(true)
 	
 	ship.OnShipDestroyed.connect(DroneDischarged)
+	ship.OnShipDamaged.connect(OnDroneDamaged)
 	ship.SonarRangeChanged.connect(OnSonarRangeChanged)
 	ship.ElintRangeChanged.connect(OnElintRangeChanged)
 
@@ -102,6 +104,9 @@ func DockShip(ship : MapShip):
 	if (Command.CurrentPort != null and Command.CurrentPort != ship.CurrentPort):
 		ship.SetCurrentPort(Command.CurrentPort)
 		Command.CurrentPort.OnSpotAproached(ship)
+
+func OnDroneDamaged(Amm : float, ShowVisuals : bool) -> void:
+	DroneDamaged.emit(Amm, ShowVisuals)
 
 func OnSonarRangeChanged() -> void:
 	SquadSonarRangeChanged.emit()

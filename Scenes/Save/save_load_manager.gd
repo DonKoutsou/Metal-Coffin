@@ -4,17 +4,25 @@ class_name SaveLoadManager
 
 static var Instance : SaveLoadManager
 
-static func GetSaveLoc() -> String:
-	return OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS) + "/My Games/MetalCoffin/Save"
-
 func _ready() -> void:
 	Instance = self
 static func GetInstance() -> SaveLoadManager:
 	return Instance
 
+static func GetBaseDataLoc() -> String:
+	if OS.get_name() == "Windows":
+		return OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS).path_join("My Games").path_join("MetalCoffin")
+	return ProjectSettings.globalize_path("user://")
+
+static func GetModLoc() -> String:
+	return GetBaseDataLoc().path_join("Mods")
+
+static func GetSaveLoc() -> String:
+	return GetBaseDataLoc().path_join("Save")
+
 func DeleteSave() -> void:
-	DirAccess.remove_absolute(SaveLoadManager.GetSaveLoc() + "/SavedGame.tres")
-	DirAccess.remove_absolute(SaveLoadManager.GetSaveLoc() + "/PrologueSavedGame.tres")
+	DirAccess.remove_absolute(GetSaveLoc() + "/SavedGame.tres")
+	DirAccess.remove_absolute(GetSaveLoc() + "/PrologueSavedGame.tres")
 	ActionTracker.Instance.DeleteSave()
 
 static func SaveExists(Sav : String) -> bool:
@@ -34,7 +42,7 @@ static func SaveExists(Sav : String) -> bool:
 	return true
 
 static func GetPrologueTownData() -> Array[Resource]:
-	var SaveName : String = SaveLoadManager.GetSaveLoc() + "/PrologueSavedGame.tres"
+	var SaveName : String = GetSaveLoc() + "/PrologueSavedGame.tres"
 	if (!FileAccess.file_exists(SaveName)):
 		return []
 	
@@ -83,9 +91,9 @@ func Save() -> void:
 	var SaveName : String
 	
 	if (world.IsPrologue):
-		SaveName = SaveLoadManager.GetSaveLoc() + "/PrologueSavedGame.tres"
+		SaveName = GetSaveLoc() + "/PrologueSavedGame.tres"
 	else:
-		SaveName = SaveLoadManager.GetSaveLoc() + "/SavedGame.tres"
+		SaveName = GetSaveLoc() + "/SavedGame.tres"
 	
 	#FileAccess.open(SaveName, FileAccess.WRITE)
 	#FileAccess.
@@ -98,9 +106,9 @@ func Load(world : World) ->Dictionary:
 	
 	var SaveName : String
 	if (world.IsPrologue):
-		SaveName = SaveLoadManager.GetSaveLoc() + "/PrologueSavedGame.tres"
+		SaveName = GetSaveLoc() + "/PrologueSavedGame.tres"
 	else:
-		SaveName = SaveLoadManager.GetSaveLoc() + "/SavedGame.tres"
+		SaveName = GetSaveLoc() + "/SavedGame.tres"
 		
 	if (!FileAccess.file_exists(SaveName)):
 		Resaults["Succsess"] = false

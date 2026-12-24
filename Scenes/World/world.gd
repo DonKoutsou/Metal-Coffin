@@ -3,7 +3,7 @@ class_name World
 
 @export_group("Nodes")
 @export var _Map : Map
-@export var _Command : Commander
+
 @export var Controller : ShipContoller
 @export var time : Clock
 
@@ -14,10 +14,11 @@ class_name World
 @export_file(".tscn") var HappeningUI : String = "res://Scenes/InScreenUI/HappeningUI.tscn"
 @export_file(".tscn") var WorldViewQuestionairScene : String = "res://Scenes/WorldViewQuestionair.tscn"
 @export_file(".tscn") var TownSceneFile : String = "res://Scenes/TownShop/TownScene.tscn"
+@export_file(".tscn") var CommanderFile : String = "res://Scenes/Enemies/commander.tscn"
 #@export var IntroText : String
 @export_group("Prologue")
 @export var PrologueTrigger : PackedScene
-@export var PrologueEndScreen : PackedScene
+@export_file(".tscn") var PrologueEndScreen : String = "res://Scenes/prologue_end.tscn"
 @export_group("Wallet")
 @export var StartingFunds : int = 500000
 @export var PlayerWallet : Wallet
@@ -41,6 +42,8 @@ enum WORLDSTATE{
 	TOWN,
 	FINISHED,
 }
+
+var _Command : Commander
 
 # array holding the strings of the stats that we have already notified the player that are getting low
 var StatsNotifiedLow : Array[String] = []
@@ -124,6 +127,10 @@ func  _ready() -> void:
 	Loadingscr.ProcesFinished("Generating Spot Connections")
 	Loadingscr.UpdateProgress(60)
 	await Helper.wait(1)
+	
+	var commanderScene : PackedScene = load(CommanderFile)
+	_Command = commanderScene.instantiate()
+	add_child(_Command)
 	
 	if (!Loading):
 		# Enemy Spawn
@@ -691,7 +698,7 @@ func EndPrologue() -> void:
 	GetMap().GetScreenUi().CloseScreen()
 	await GetMap().GetScreenUi().FullScreenToggleStarted
 	
-	var ProgEnd = PrologueEndScreen.instantiate() as PrologueEnd
+	var ProgEnd = load(PrologueEndScreen).instantiate() as PrologueEnd
 	AchievementManager.GetInstance().IncrementStatInt("PROFIN", 1)
 	
 	SimulationManager.GetInstance().TogglePause(true)
