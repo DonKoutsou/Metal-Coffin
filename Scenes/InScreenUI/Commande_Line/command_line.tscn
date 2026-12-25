@@ -183,6 +183,7 @@ scroll_active = false
 scroll_following = true
 
 [node name="TextEdit" type="TextEdit" parent="VBoxContainer" unique_id=740363938]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
@@ -197,7 +198,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_sh42j")
 theme_override_styles/focus = SubResource("StyleBoxFlat_sh42j")
 theme_override_styles/read_only = SubResource("StyleBoxFlat_sh42j")
 placeholder_text = "Enter Command"
-scroll_fit_content_height = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TextEdit" unique_id=1536794461]
 layout_mode = 1

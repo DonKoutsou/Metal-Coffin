@@ -152,6 +152,7 @@ func _physics_process(delta: float) -> void:
 		MoonLight.rotation.x = -PI
 		spotLight.visible = false
 		env.fog_light_color = Color(1,1,1)
+		RenderingServer.global_shader_parameter_set("fog_color", Color(1,1,1))
 	else:
 		var l : float = 0
 		var t : float = 0
@@ -167,14 +168,14 @@ func _physics_process(delta: float) -> void:
 		var col = Color(0.59, 0.543, 0.401, 1.0) * Color(mappedLight, mappedLight, max(0.53 , mappedLight), 1.0)
 		var skyColor = Color(0.617, 0.867, 0.95, 1.0) * Color(mappedLight, mappedLight, mappedLight, 1.0)
 		var sky : ShaderMaterial = env.sky.sky_material
-		sky.set_shader_parameter("sky_top_color", skyColor)
-		sky.set_shader_parameter("sky_horizon_color", col * Color(0.8, 0.8, 0.8, 1.0))
+		RenderingServer.global_shader_parameter_set("sky_top_color", skyColor)
+		RenderingServer.global_shader_parameter_set("sky_horizon_color", col * Color(0.8, 0.8, 0.8, 1.0))
 		sky.set_shader_parameter("ground_horizon_color", col * Color(0.8, 0.8, 0.8, 1.0))
 		sky.set_shader_parameter("ground_bottom_color", col)
-		sky.set_shader_parameter("cloud_dark", lerpf(-0.4, 0.2, l))
-		sky.set_shader_parameter("cloud_light", lerpf(-0.4, 0.5, l))
+		RenderingServer.global_shader_parameter_set("cloud_dark", lerpf(-0.4, 0.2, l))
+		RenderingServer.global_shader_parameter_set("cloud_light", lerpf(-0.4, 0.5, l))
 		env.fog_light_color = col
-		
+		RenderingServer.global_shader_parameter_set("fog_color", col)
 		if (!Engine.is_editor_hint()):
 			RenderingServer.global_shader_parameter_set("FADE_DISTANCE_START", lerpf(0, 3000, l))
 			RenderingServer.global_shader_parameter_set("FADE_DISTANCE_END", lerpf(0, 4000, l))

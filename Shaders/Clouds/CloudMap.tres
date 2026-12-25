@@ -16,6 +16,6 @@ shader_parameter/NormalStr = -2.0
 shader_parameter/Light = 1.0
 shader_parameter/Alpha = 1.0
 shader_parameter/shadow_strength = 0.30000001425
-shader_parameter/shadow_parallax_amount = -0.019999953450000052
+shader_parameter/shadow_parallax_amount = -0.01999995345000005
 shader_parameter/shadow_blur = 3.0000001425
 shader_parameter/rotation_angle = -1.0

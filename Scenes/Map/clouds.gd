@@ -3,11 +3,21 @@ extends ColorRect
 class_name Cloud
 
 @export var CloudGradient : Gradient
+
 var CloudMad : ShaderMaterial
+var ShadowMat : ShaderMaterial
 
 func _physics_process(_delta: float) -> void:
 	var pos = global_position + size/2
 	AdjustCloudCoverage(WeatherManage.StormValueInPosition(pos))
+
+func SetCamOffset(offset : Vector2) -> void:
+	CloudMad.set_shader_parameter("Camera_Offset", offset / 600)
+	ShadowMat.set_shader_parameter("Camera_Offset", offset / 600)
+
+func SetLight(l : float) -> void:
+	CloudMad.set_shader_parameter("Light", l)
+	ShadowMat.set_shader_parameter("Light", l)
 
 #coverage is normalised float from 0 to 1
 func AdjustCloudCoverage(Coverage : float) -> void:
@@ -19,3 +29,4 @@ func AdjustCloudCoverage(Coverage : float) -> void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	CloudMad = material
+	ShadowMat = get_child(0).material

@@ -87,15 +87,15 @@ float stripes(vec2 uv)
 
 float flat_stripes(vec2 uv)
 {
-    float line = mod(
-        uv.y * 4.0 * scanlines_spacing
-        + TIME * scanlines_speed / (2.0 * scanlines_spacing)
-        + sin(TIME * scanlines_speed
-        + sin(TIME * scanlines_speed * 0.63 * scanlines_spacing)),
-        1.0
-    );
+	float line = mod(
+		uv.y * 4.0 * scanlines_spacing
+		+ TIME * scanlines_speed / (2.0 * scanlines_spacing)
+		+ sin(TIME * scanlines_speed
+		+ sin(TIME * scanlines_speed * 0.63 * scanlines_spacing)),
+		1.0
+	);
 
-    return step(scanline_thickness, line);
+	return step(scanline_thickness, line);
 }
 
 
@@ -218,22 +218,22 @@ float noise(vec2 uv, float offset) {
 }
 
 float scanline_glitch(vec2 uv) {
-    // Identify the current scanline.
-    float line = floor(uv.y * res.y);
+	// Identify the current scanline.
+	float line = floor(uv.y * res.y);
 
-    // Give each scanline its own random value.
-    float random_offset = noise(vec2(line, floor(TIME * scanline_glitch_speed)), 1.0);
+	// Give each scanline its own random value.
+	float random_offset = noise(vec2(line, floor(TIME * scanline_glitch_speed)), 1.0);
 
-    // Animate the displacement.
-    float wave = sin(line * scanline_glitch_frequency + TIME * scanline_glitch_speed);
+	// Animate the displacement.
+	float wave = sin(line * scanline_glitch_frequency + TIME * scanline_glitch_speed);
 
-    // Mix random and wave-based distortion.
-    float distortion = mix(wave, random_offset, scanline_glitch_randomness);
+	// Mix random and wave-based distortion.
+	float distortion = mix(wave, random_offset, scanline_glitch_randomness);
 
-    // Only activate occasionally, creating irregular sync instability.
-    float activation = step(0.7, fract(sin(floor(TIME * scanline_glitch_speed) * 12.9898) * 43758.5453));
+	// Only activate occasionally, creating irregular sync instability.
+	float activation = step(0.7, fract(sin(floor(TIME * scanline_glitch_speed) * 12.9898) * 43758.5453));
 
-    return distortion * activation * scanline_glitch_strength;
+	return distortion * activation * scanline_glitch_strength;
 }
 
 vec3 rgb_to_yuv(vec3 rgb) {

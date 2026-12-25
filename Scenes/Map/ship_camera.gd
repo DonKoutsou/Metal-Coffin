@@ -24,7 +24,6 @@ static var WorldBounds : Vector2
 #signal ZoomChanged(NewVal : float)
 #signal PositionChanged(NewVal : Vector2)
 
-var CloudMat : ShaderMaterial
 var GroundMat : ShaderMaterial
 var heightMat : ShaderMaterial
 var FocusedShip : MapShip
@@ -33,12 +32,11 @@ var FocusingShipCD : float = 0.0
 #----------------------------------------------------
 func _ready() -> void:
 	Instance = self
-	
-	CloudMat = C.material
+
 	GroundMat = Ground.material
 	heightMat = heightBlud.material
 	#GroundMat2 = Ground2.GetTerainMat()
-	CloudMat.set_shader_parameter("Camera_Offset", global_position / 1500)
+	C.SetCamOffset(global_position)
 	GroundMat.set_shader_parameter("offset",( global_position / Ground.size.x))
 	heightMat.set_shader_parameter("offset",( global_position / 9000))
 	#Ground2.UpdateCamPos(global_position)
@@ -257,7 +255,7 @@ func UpdateCameraPos(relativeMovement : Vector2, Unfocus : bool = true, FromSelf
 	position = newpos
 	Grid.UpdateOffset(position)
 	
-	CloudMat.set_shader_parameter("Camera_Offset", global_position / 1500)
+	C.SetCamOffset(global_position)
 	GroundMat.set_shader_parameter("offset", (global_position / Ground.size.x))
 	heightMat.set_shader_parameter("offset",( global_position / 11000))
 #Ground2.UpdateCamPos(global_position / 100)
@@ -295,7 +293,7 @@ func _physics_process(delta: float) -> void:
 		#ForceCamPosition(FocusedShip.global_position)
 	if (!GridShowing):
 		var light = WeatherManage.GetLightAmm()
-		CloudMat.set_shader_parameter("Light", light)
+		C.SetLight(light)
 		GroundMat.set_shader_parameter("Light", light)
 	
 	if (CommandLine.Typing):
@@ -365,7 +363,7 @@ func ForceCamPosition(Pos : Vector2) -> void:
 	UIEventHandle.OnYChangedFromScreen(relativeMovement.y / 100)
 	UIEventHandle.OnXchangedFromScreen(relativeMovement.x / 100)
 	position = newpos
-	CloudMat.set_shader_parameter("Camera_Offset", newpos / 1500)
+	C.SetCamOffset(newpos)
 	GroundMat.set_shader_parameter("offset", (newpos / Ground.size.x))
 	heightMat.set_shader_parameter("offset",( newpos / 9000))
 	#Ground2.UpdateCamPos(newpos / 9000)

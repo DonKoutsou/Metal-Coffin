@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://cc8eddj1vvy7u"]
 
-[ext_resource type="Shader" uid="uid://bg5g4a5taibb2" path="res://Shaders/Clouds/clouds.gdshader" id="1_701nx"]
+[ext_resource type="Shader" uid="uid://bkfhojq3cptpt" path="res://Shaders/Clouds/clouds_with_shadow.gdshader" id="1_701nx"]
 [ext_resource type="Texture2D" uid="uid://clltye05kkqkt" path="res://Shaders/Clouds/CardFightCloudMaskTexture.tres" id="2_634q1"]
 [ext_resource type="Texture2D" uid="uid://d1tknmqoiysie" path="res://Shaders/Clouds/CloudNormal.tres" id="3_yo4tc"]
 
