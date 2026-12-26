@@ -12,6 +12,7 @@ shader_parameter/color_T = 0.1
 
 [node name="CaptainStatContainer" unique_id=1727051882 instance=ExtResource("1_kxqe3")]
 script = ExtResource("2_1vefl")
+RepairScene = ""
 
 [node name="CaptainIcon" parent="PanelContainer" parent_id_path=PackedInt32Array(383408915) index="1" unique_id=274165875]
 material = SubResource("ShaderMaterial_1vefl")

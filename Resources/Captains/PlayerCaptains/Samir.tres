@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="Captain" format=3 uid="uid://dhn4rjb7xn7m1"]
 
 [ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="2_1jxhd"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="2_oa7da"]
 [ext_resource type="Script" uid="uid://cu0lfdj4ci6bo" path="res://MetalEngineBase/Inventory/Stats/ShipStat.gd" id="2_ufoo0"]
 [ext_resource type="Script" uid="uid://dqled6iv7xaxp" path="res://MetalEngineBase/Inventory/Stats/Captain.gd" id="3_3cbbo"]
 [ext_resource type="Script" uid="uid://bwut58f7k5pk1" path="res://MetalEngineBase/Inventory/Scripts/Item.gd" id="3_yy4iq"]
@@ -104,10 +103,14 @@ StatName = 20
 script = ExtResource("2_ufoo0")
 StatName = 21
 
+[sub_resource type="Resource" id="Resource_s1v85"]
+script = ExtResource("2_ufoo0")
+StatName = 23
+
 [resource]
 script = ExtResource("3_3cbbo")
 CaptainName = "Samir"
 hullData = "uid://cpc7mh0sijh5u"
 col = 2
-CaptainStats = Array[ExtResource("2_ufoo0")]([SubResource("Resource_ju8ek"), SubResource("Resource_w0tur"), SubResource("Resource_34f4w"), SubResource("Resource_hjfxs"), SubResource("Resource_wxl3a"), SubResource("Resource_haf7u"), SubResource("Resource_knqm1"), SubResource("Resource_fwmht"), SubResource("Resource_ofvjl"), SubResource("Resource_el1gt"), SubResource("Resource_e88pt"), SubResource("Resource_3h6tm"), SubResource("Resource_dtywx"), SubResource("Resource_v30r8"), SubResource("Resource_heiep"), SubResource("Resource_cmo0y"), SubResource("Resource_nx2e3"), SubResource("Resource_cussd"), SubResource("Resource_sgmt4"), SubResource("Resource_qqifc"), SubResource("Resource_efgfi"), SubResource("Resource_2xmd8"), SubResource("Resource_isa78")])
+CaptainStats = Array[ExtResource("2_ufoo0")]([SubResource("Resource_ju8ek"), SubResource("Resource_w0tur"), SubResource("Resource_34f4w"), SubResource("Resource_hjfxs"), SubResource("Resource_wxl3a"), SubResource("Resource_haf7u"), SubResource("Resource_knqm1"), SubResource("Resource_fwmht"), SubResource("Resource_ofvjl"), SubResource("Resource_el1gt"), SubResource("Resource_e88pt"), SubResource("Resource_3h6tm"), SubResource("Resource_dtywx"), SubResource("Resource_v30r8"), SubResource("Resource_heiep"), SubResource("Resource_cmo0y"), SubResource("Resource_nx2e3"), SubResource("Resource_cussd"), SubResource("Resource_sgmt4"), SubResource("Resource_qqifc"), SubResource("Resource_efgfi"), SubResource("Resource_2xmd8"), SubResource("Resource_isa78"), SubResource("Resource_s1v85")])
 CheckForErrors = true

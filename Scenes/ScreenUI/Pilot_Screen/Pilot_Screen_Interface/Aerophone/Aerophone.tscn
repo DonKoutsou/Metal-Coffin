@@ -158,7 +158,7 @@ offset_right = 33.5
 offset_bottom = -66.0
 rotation = 0.0025554202
 frequency = 15.0
-phase_offset = 3.7493967378113395
+phase_offset = 3.749396737811339
 
 [connection signal="toggled" from="Mode" to="." method="_on_mode_toggled"]
 [connection signal="RangeSnappedChanged" from="DroneGas" to="." method="_on_gein_control_range_snapped_changed"]

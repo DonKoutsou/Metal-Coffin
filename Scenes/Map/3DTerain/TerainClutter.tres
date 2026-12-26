@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cif4r0cj6o860"]
+
+[ext_resource type="Shader" uid="uid://cs660bqhci310" path="res://Scenes/Map/3DTerain/3DTerrainRockCluterShader.gdshader" id="1_n3vwu"]
+[ext_resource type="Texture2D" uid="uid://cw03v1o7v0lpp" path="res://Assets/Sand/Rock062_1K-PNG_Color.png" id="2_dklab"]
+[ext_resource type="Texture2D" uid="uid://4g7x31f80h3k" path="res://Assets/Sand/Ground033_1K-PNG_Color.png" id="3_f6oi0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_n3vwu")
+shader_parameter/rock_texture = ExtResource("2_dklab")
+shader_parameter/sand_texture = ExtResource("3_f6oi0")
+shader_parameter/threashold = 0.0
+shader_parameter/FADE_HEIGHT_START = 1000.0
+shader_parameter/FADE_HEIGHT_END = 1800.0

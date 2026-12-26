@@ -27,9 +27,16 @@ UpgradeName = 4
 UpgradeAmmount = 30.0
 CurrentValue = 30.0
 
+[sub_resource type="Resource" id="Resource_jg2as"]
+script = ExtResource("5")
+UpgradeName = 23
+UpgradeAmmount = 300.0
+CurrentValue = 300.0
+metadata/_custom_type_script = "uid://dfaauelrksdv8"
+
 [resource]
 script = ExtResource("6")
-Upgrades = Array[ExtResource("5")]([SubResource("Resource_fmxhr"), SubResource("Resource_udgm1"), SubResource("Resource_ihdys")])
+Upgrades = Array[ExtResource("5")]([SubResource("Resource_fmxhr"), SubResource("Resource_udgm1"), SubResource("Resource_ihdys"), SubResource("Resource_jg2as")])
 UpgradeVersion = ExtResource("4")
 UpgradeTime = 1200.0
 DispositionAmm = 0.25

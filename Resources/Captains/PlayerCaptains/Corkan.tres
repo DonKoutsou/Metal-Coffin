@@ -118,11 +118,15 @@ StatName = 20
 script = ExtResource("1")
 StatName = 21
 
+[sub_resource type="Resource" id="Resource_ccmrs"]
+script = ExtResource("1")
+StatName = 23
+
 [resource]
 script = ExtResource("4")
 CaptainName = "Corkan"
 CaptainPortrait = "uid://c5rf570oonbbc"
 hullData = "uid://4o51ulpr27l"
-CaptainStats = Array[ExtResource("1")]([SubResource("Resource_8ea6t"), SubResource("Resource_u83uq"), SubResource("Resource_bwrmv"), SubResource("Resource_ltk5n"), SubResource("Resource_qggik"), SubResource("Resource_dgqvy"), SubResource("Resource_5stch"), SubResource("Resource_s68ix"), SubResource("Resource_th4ne"), SubResource("Resource_l1t0x"), SubResource("Resource_uiwrn"), SubResource("Resource_jyevb"), SubResource("Resource_lhxpm"), SubResource("Resource_xpidn"), SubResource("Resource_ddhgu"), SubResource("Resource_lm82u"), SubResource("Resource_dm1by"), SubResource("Resource_4mk7e"), SubResource("Resource_f7h2b"), SubResource("Resource_orxwj"), SubResource("Resource_wxver"), SubResource("Resource_akw8l"), SubResource("Resource_obun7")])
+CaptainStats = Array[ExtResource("1")]([SubResource("Resource_8ea6t"), SubResource("Resource_u83uq"), SubResource("Resource_bwrmv"), SubResource("Resource_ltk5n"), SubResource("Resource_qggik"), SubResource("Resource_dgqvy"), SubResource("Resource_5stch"), SubResource("Resource_s68ix"), SubResource("Resource_th4ne"), SubResource("Resource_l1t0x"), SubResource("Resource_uiwrn"), SubResource("Resource_jyevb"), SubResource("Resource_lhxpm"), SubResource("Resource_xpidn"), SubResource("Resource_ddhgu"), SubResource("Resource_lm82u"), SubResource("Resource_dm1by"), SubResource("Resource_4mk7e"), SubResource("Resource_f7h2b"), SubResource("Resource_orxwj"), SubResource("Resource_wxver"), SubResource("Resource_akw8l"), SubResource("Resource_obun7"), SubResource("Resource_ccmrs")])
 StartingItems = Array[ExtResource("5")]([ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("8"), ExtResource("9"), ExtResource("9"), ExtResource("9"), ExtResource("9")])
 CheckForErrors = true

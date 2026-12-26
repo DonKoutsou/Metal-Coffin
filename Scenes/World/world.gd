@@ -230,6 +230,7 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	Controller.Update()
+	_Map.Update(delta)
 	
 	var CurrentDelta = delta * SimulationManager.SimSpeed()
 	
@@ -240,7 +241,7 @@ func _physics_process(delta: float) -> void:
 		RenderingServer.global_shader_parameter_set("Time", t)
 		
 		time.Update(CurrentDelta)
-		_Map.Update(delta)
+		
 		WeatherManagerUpdate -= CurrentDelta
 		if (WeatherManagerUpdate <= 0):
 			WeatherManagerUpdate = WeatherManagerUpdateRate

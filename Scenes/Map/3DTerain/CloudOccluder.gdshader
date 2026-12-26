@@ -8,7 +8,7 @@ render_mode
 	cull_front,
 	fog_disabled;
 
-uniform sampler2D cloud_noise : filter_linear_mipmap, repeat_enable;
+uniform sampler2D cloud_noise : filter_nearest_mipmap, repeat_enable;
 uniform float noise_texture_scale = 0.1;
 uniform float cloud_scale = 0.25;
 uniform float speed = 0.002;
@@ -31,6 +31,8 @@ global uniform vec4 sky_horizon_color : source_color =
 	vec4(0.646, 0.656, 0.67, 1.0);
 
 uniform float inv_sky_curve = 4.0;
+uniform int dither_size : hint_range(1, 10) = 1;
+
 
 global uniform vec2 Cloud_Offset;
 varying vec2 local_offset;
@@ -60,6 +62,24 @@ float fbm(vec2 n) {
 	}
 
 	return total;
+}
+
+float bayer4x4(ivec2 pos)
+{
+	const float matrix[16] = {
+		 0.0,  8.0,  2.0, 10.0,
+		12.0,  4.0, 14.0,  6.0,
+		 3.0, 11.0,  1.0,  9.0,
+		15.0,  7.0, 13.0,  5.0
+	};
+
+	ivec2 scaled = pos / dither_size;
+
+	int index =
+		(scaled.y % 4) * 4 +
+		(scaled.x % 4);
+
+	return matrix[index] / 16.0;
 }
 
 void vertex() {
@@ -164,7 +184,7 @@ void fragment() {
 	// Cloud opacity.
 	f = cloud_cover + cloud_alpha * f * r;
 
-	float opacity = clamp(f + c, 0.0, 1.0);
+	float opacity = clamp(c, 0.0, 1.0);
 	
 	
 
@@ -174,13 +194,20 @@ void fragment() {
 	distance_to_camera
 	);
 	
+	opacity *= distance_fade;
+	ivec2 pixel_pos = ivec2(FRAGCOORD.xy);
+	float threshold = bayer4x4(pixel_pos);
+
+	// Dithered transparency
+	if (opacity <= threshold || opacity <= 0.0) {
+		discard;
+	}
+	
 	float fog = 1.0 - smoothstep(
 		fog_falloff_start,
 		fog_falloff_end,
 		distance_to_camera
 	);
-
-	opacity *= distance_fade;
 
 	// Camera-to-fragment direction in world space.
 	//vec3 ray_dir = normalize(

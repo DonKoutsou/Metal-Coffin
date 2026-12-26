@@ -14,6 +14,7 @@ class_name PilotScreenUI
 @export var steer: SteeringWheelUI
 @export var pilotScreenSet: PilotScreenSettings
 @export var SonarUI : AeroSonar
+@export var RadarUI : RadarInterface
 @export var speedSimulationButton: BaseButton
 @export var pauseSimulationButton: BaseButton
 @export var ControlledShipSelector : ControlledShipUI
@@ -44,6 +45,7 @@ func _ready() -> void:
 
 func Update(delta : float) -> void:
 	SonarUI.Update(delta)
+	RadarUI.Update(delta)
 
 # --- INCOMING EVENTS FROM GAME LOGIC ---
 #-----------------------------------------------------------------------------------

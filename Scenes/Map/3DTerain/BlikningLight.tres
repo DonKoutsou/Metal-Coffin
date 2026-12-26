@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dmco2senawcd8"]
+
+[sub_resource type="Shader" id="Shader_eksu5"]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx, world_vertex_coords;
+
+uniform float BlinkSpeed : hint_range(0.0, 100.0, 0.1);
+global uniform float Time;
+varying vec2 off;
+
+void vertex() {
+	off = MODEL_MATRIX[3].xz;
+}
+
+void fragment() {
+	ALBEDO = vec3(0.0);
+	ROUGHNESS = 0.0;
+	EMISSION = vec3(100.0,0.0,0.0) * clamp((sin((Time * BlinkSpeed) + off.x)), 0.0, 1.0);
+}
+"
+
+[resource]
+render_priority = 0
+shader = SubResource("Shader_eksu5")
+shader_parameter/BlinkSpeed = 10.000000149012

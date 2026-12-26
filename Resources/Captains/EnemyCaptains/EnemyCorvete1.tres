@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="Captain" format=3 uid="uid://bf4xrtdscw4m3"]
 
 [ext_resource type="Script" uid="uid://cu0lfdj4ci6bo" path="res://MetalEngineBase/Inventory/Stats/ShipStat.gd" id="1"]
-[ext_resource type="Script" uid="uid://dfaauelrksdv8" path="res://MetalEngineBase/Inventory/Scripts/ShipPartUpgrade.gd" id="2"]
 [ext_resource type="Script" uid="uid://cg2tajspojecm" path="res://MetalEngineBase/Cardfight/Card/CardStats.gd" id="3"]
 [ext_resource type="Script" uid="uid://dqled6iv7xaxp" path="res://MetalEngineBase/Inventory/Stats/Captain.gd" id="4"]
 [ext_resource type="Script" uid="uid://bwut58f7k5pk1" path="res://MetalEngineBase/Inventory/Scripts/Item.gd" id="5"]
@@ -125,12 +124,16 @@ StatName = 21
 script = ExtResource("1")
 StatName = 22
 
+[sub_resource type="Resource" id="Resource_unrym"]
+script = ExtResource("1")
+StatName = 23
+
 [resource]
 resource_local_to_scene = true
 script = ExtResource("4")
 CaptainName = "Corvete"
 hullData = "uid://4o51ulpr27l"
-CaptainStats = Array[ExtResource("1")]([SubResource("Resource_uq0r8"), SubResource("Resource_koioh"), SubResource("Resource_lh4jx"), SubResource("Resource_yl52l"), SubResource("Resource_jkd3g"), SubResource("Resource_1undj"), SubResource("Resource_qu4cj"), SubResource("Resource_66526"), SubResource("Resource_enwnd"), SubResource("Resource_uaum2"), SubResource("Resource_cbwtu"), SubResource("Resource_ak3in"), SubResource("Resource_015l8"), SubResource("Resource_gepb3"), SubResource("Resource_hwk21"), SubResource("Resource_e3dn0"), SubResource("Resource_8cnmi"), SubResource("Resource_kc2xt"), SubResource("Resource_m68jj"), SubResource("Resource_l55jq"), SubResource("Resource_gpdrm"), SubResource("Resource_mhp50"), SubResource("Resource_jjip0")])
+CaptainStats = Array[ExtResource("1")]([SubResource("Resource_uq0r8"), SubResource("Resource_koioh"), SubResource("Resource_lh4jx"), SubResource("Resource_yl52l"), SubResource("Resource_jkd3g"), SubResource("Resource_1undj"), SubResource("Resource_qu4cj"), SubResource("Resource_66526"), SubResource("Resource_enwnd"), SubResource("Resource_uaum2"), SubResource("Resource_cbwtu"), SubResource("Resource_ak3in"), SubResource("Resource_015l8"), SubResource("Resource_gepb3"), SubResource("Resource_hwk21"), SubResource("Resource_e3dn0"), SubResource("Resource_8cnmi"), SubResource("Resource_kc2xt"), SubResource("Resource_m68jj"), SubResource("Resource_l55jq"), SubResource("Resource_gpdrm"), SubResource("Resource_mhp50"), SubResource("Resource_jjip0"), SubResource("Resource_unrym")])
 ShipCallsign = "C1"
 StartingItems = Array[ExtResource("5")]([ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("8"), ExtResource("9"), ExtResource("9"), ExtResource("10"), ExtResource("10"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("7"), ExtResource("12")])
 ProvidingFunds = 25000

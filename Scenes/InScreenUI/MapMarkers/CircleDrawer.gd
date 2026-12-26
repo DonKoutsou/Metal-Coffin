@@ -131,7 +131,7 @@ func _draw():
 			#draw_polyline(poly, Col, 1 / CamZoom, true)
 	
 	for g in Lines:
-		draw_multiline(g, Col, 2 / CamZoom, false)
+		draw_multiline(g, Col, 1 / CamZoom, false)
 	
 func FromPolylineToLine(Polyline : PackedVector2Array) -> PackedVector2Array:
 	var Line : PackedVector2Array
@@ -145,7 +145,7 @@ func DrawRuller() -> void:
 	if ControlledShip == null:
 		return
 	
-	var LineW = 2 / CamZoom
+	var LineW = 1 / CamZoom
 	
 	if (ControlledShip.ShowFuelRange):
 		var FRange = ControlledShip.GetFuelRange()
@@ -166,7 +166,9 @@ func DrawRuller() -> void:
 		#$MissileLine.visible = true
 	
 	
-	var vizrange = ControlledShip.GetBiggestVisRange()
+	var vizrange = ControlledShip.GetBiggestRadarRange()
+	if (vizrange == 0):
+		return
 	#if !ControlledShip.RadarShape.Working:
 		#vizrange = MapShip.BASE_SHIP_VIZ
 		#vizrange *= WeatherManage.GetVisibilityInPosition(ControlledShipPos, WeatherManage.GetLightAmm())

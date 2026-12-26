@@ -216,7 +216,7 @@ func _process(delta: float) -> void:
 			#var visibility = WeatherManage.GetVisibilityInPosition(Ship.global_position, LightAmm)
 			#var Radius : float
 			#if (Ship.RadarWorking):
-				#Radius = max(Ship.Cpt.GetStatFinalValue(STAT_CONST.STATS.VISUAL_RANGE), 110 * visibility)
+				#Radius = max(Ship.Cpt.GetStatFinalValue(STAT_CONST.STATS.TRACKING_RANGE), 110 * visibility)
 			#else:
 				#Radius = 110 * visibility
 		

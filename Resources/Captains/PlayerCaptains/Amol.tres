@@ -120,12 +120,16 @@ StatName = 20
 script = ExtResource("1")
 StatName = 21
 
+[sub_resource type="Resource" id="Resource_q3c55"]
+script = ExtResource("1")
+StatName = 23
+
 [resource]
 script = ExtResource("4")
 CaptainName = "Amol"
 CaptainPortrait = "uid://cabyq8qd4qe5y"
 hullData = "uid://buacgc5agl1d0"
-CaptainStats = Array[ExtResource("1")]([SubResource("Resource_jvup1"), SubResource("Resource_bf8ot"), SubResource("Resource_k3tdg"), SubResource("Resource_mcdo0"), SubResource("Resource_yl52l"), SubResource("Resource_jnwut"), SubResource("Resource_dp1cv"), SubResource("Resource_raq0k"), SubResource("Resource_w5the"), SubResource("Resource_cqbt2"), SubResource("Resource_rqvt2"), SubResource("Resource_hn7lv"), SubResource("Resource_b5a3k"), SubResource("Resource_kn8fl"), SubResource("Resource_sbjrh"), SubResource("Resource_a17r0"), SubResource("Resource_m2dsq"), SubResource("Resource_smyis"), SubResource("Resource_dwmn7"), SubResource("Resource_w7d4t"), SubResource("Resource_gnrd8"), SubResource("Resource_kwi8o"), SubResource("Resource_ejmyw")])
+CaptainStats = Array[ExtResource("1")]([SubResource("Resource_jvup1"), SubResource("Resource_bf8ot"), SubResource("Resource_k3tdg"), SubResource("Resource_mcdo0"), SubResource("Resource_yl52l"), SubResource("Resource_jnwut"), SubResource("Resource_dp1cv"), SubResource("Resource_raq0k"), SubResource("Resource_w5the"), SubResource("Resource_cqbt2"), SubResource("Resource_rqvt2"), SubResource("Resource_hn7lv"), SubResource("Resource_b5a3k"), SubResource("Resource_kn8fl"), SubResource("Resource_sbjrh"), SubResource("Resource_a17r0"), SubResource("Resource_m2dsq"), SubResource("Resource_smyis"), SubResource("Resource_dwmn7"), SubResource("Resource_w7d4t"), SubResource("Resource_gnrd8"), SubResource("Resource_kwi8o"), SubResource("Resource_ejmyw"), SubResource("Resource_q3c55")])
 StartingItems = Array[ExtResource("5")]([ExtResource("6"), ExtResource("7"), ExtResource("7"), ExtResource("7"), ExtResource("6"), ExtResource("6"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("8"), ExtResource("10")])
 CheckForErrors = true
 ProvidingFunds = 20000

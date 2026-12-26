@@ -38,7 +38,7 @@ uniform float moon_rotation : hint_range(-180.0, 180.0) = 0.0;
 
 group_uniforms CLOUDS;
 uniform bool add_clouds = true;
-uniform sampler2D cloud_noise : filter_linear_mipmap, repeat_enable;
+uniform sampler2D cloud_noise : filter_nearest_mipmap, repeat_enable;
 uniform float noise_texture_scale = 0.1;
 uniform float cloud_scale : hint_range(0.0, 1.0, 0.001) = 0.25;
 uniform float speed : hint_range(0.0, 100.0, 0.001) = 0.002;
@@ -49,7 +49,7 @@ uniform float cloud_alpha : hint_range(0.0, 10.0, 0.01) = 8.0;
 uniform float sky_tint : hint_range(0.0, 1.0, 0.001) = 0.5;
 uniform float height_offset : hint_range(0.0, 1.0, 0.001) = 0.2;
 uniform float sky_contribution : hint_range(0.0, 1.0, 0.1) = 0.5;
-
+uniform int dither_size : hint_range(1, 10) = 1;
 group_uniforms MOUNTAINS;
 uniform bool add_mountains = true;
 uniform float mountain_height : hint_range(0.0, 0.5) = 0.12;
@@ -85,6 +85,23 @@ float fbm(vec2 n) {
 	return total;
 }
 
+float bayer4x4(ivec2 pos)
+{
+	const float matrix[16] = {
+		 0.0,  8.0,  2.0, 10.0,
+		12.0,  4.0, 14.0,  6.0,
+		 3.0, 11.0,  1.0,  9.0,
+		15.0,  7.0, 13.0,  5.0
+	};
+
+	ivec2 scaled = pos / dither_size;
+
+	int index =
+		(scaled.y % 4) * 4 +
+		(scaled.x % 4);
+
+	return matrix[index] / 16.0;
+}
 
 vec3 draw_celestial_body(vec3 background,vec3 view_dir,vec3 light_dir,vec3 light_color,sampler2D body_texture,bool use_texture,float angular_radius,float brightness,float glow_size,float glow_strength,float glow_curve,float rotation) {
 	vec3 dir = normalize(light_dir);
@@ -316,8 +333,14 @@ void sky() {
 			sky_tint * originalSky + clouds.rgb,
 			0.0, 1.0
 		);
+		
+		ivec2 pixel_pos = ivec2(FRAGCOORD.xy);
+		float threshold = bayer4x4(pixel_pos);
 
-		COLOR = mix(COLOR, cloudcolour, clamp(clouds.a * 2.0, 0, 1.0));
+		// Dithered transparency
+		if (clouds.a > threshold && clouds.a > 0.0) {
+			COLOR = mix(COLOR, cloudcolour, clamp(clouds.a * 2.0, 0, 1.0));
+		}
 	}
 	if (add_mountains) {
 		vec3 dir = normalize(EYEDIR);

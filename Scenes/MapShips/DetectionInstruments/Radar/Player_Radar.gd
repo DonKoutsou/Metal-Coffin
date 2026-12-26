@@ -3,6 +3,7 @@ extends Radar
 class_name PlayerRadar
 
 var RadarCircle : PackedVector2Array
+var visibleContacts : PackedVector2Array
 var CurrentRadarPointToEvaluate : int = 0
 
 func _ready() -> void:
@@ -12,26 +13,39 @@ func _ready() -> void:
 
 func UpdateVizRange():
 	var NewRange : float
+	var NewRadarRange : float = 0
 	var stormP = clamp(stormCurve.sample(StormPenalty), 0, 1)
 	
 	if (!Working):
 		NewRange = MapShip.BASE_SHIP_VIZ * VisualRangePenalty * stormP
 	else:
+		NewRadarRange = max(0.0 * VisualRangePenalty, RadarStat.GetCurrentValue(true)) * stormP
 		NewRange = max(MapShip.BASE_SHIP_VIZ * VisualRangePenalty, VisStat.GetCurrentValue(true)) * stormP
 	NewRange = roundi(NewRange)
-	if (NewRange == CurrentVisualRange):
-		return
+	
+	CurrentRadarRange = NewRadarRange
 	CurrentVisualRange = NewRange
-	(collision_shape_2d.shape as CircleShape2D).radius = CurrentVisualRange
+	(collision_shape_2d.shape as CircleShape2D).radius = max(CurrentVisualRange, CurrentRadarRange)
 	VisuaLRangeChanged.emit()
 	#RadarCircle = get_circle_points(NewRange, NewRange / 5.0)
 	#CurrentRadarPointToEvaluate = wrap(CurrentRadarPointToEvaluate, 0, RadarCircle.size())
 	
 func EvaluateRadarTargets(Altitude : float) -> void:
+	visibleContacts.clear()
+	
+	var visDistSQ = CurrentVisualRange * CurrentVisualRange
+	var radarDistSQ = CurrentRadarRange * CurrentRadarRange
+	
 	for g in InsideRadar:
 		var traceData : TraceData = TopographyMap.Trace(global_position, Altitude, g.global_position, g.Altitude)
 		if (!traceData.Collided):
-			g.OnShipSeen(get_parent())
+			var dist = global_position.distance_squared_to(g.global_position)
+			
+			if (radarDistSQ > dist):
+				visibleContacts.append(g.global_position)
+			
+			if (visDistSQ > dist):
+				g.OnShipSeen(get_parent())
 		else:
 			g.OnShipUnseen(get_parent())
 

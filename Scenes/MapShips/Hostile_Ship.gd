@@ -79,7 +79,7 @@ func  _ready() -> void:
 	BodyShape.connect("area_entered", BodyEnteredBody)
 	BodyShape.connect("area_exited", BodyLeftBody)
 	Cpt.connect("ShipPartChanged", PartChanged)
-	RadarShape.VisStat = Cpt._GetStat(STAT_CONST.STATS.VISUAL_RANGE)
+	RadarShape.VisStat = Cpt._GetStat(STAT_CONST.STATS.TRACKING_RANGE)
 	ElintShape.ElintStat = Cpt._GetStat(STAT_CONST.STATS.ELINT)
 	
 	#GetDock().SquadSonarRangeChanged.connect(OnSonarRangeChanged)

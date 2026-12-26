@@ -127,7 +127,7 @@ func isPartOfFleet(target: Node2D) -> bool:
 # --- SONAR PHYSICS AND DETECTION ---
 #----------------------------------------
 func Update(_delta: float) -> void:
-	if (cap.visible):
+	if (cap.visible or SimulationManager.IsPaused()):
 		return
 	if (currentMode == MODE.SOUND):
 		if (_contactUpdateThread == null):

@@ -1,31 +1,38 @@
+
 shader_type canvas_item;
-render_mode unshaded;
-uniform vec4 line_color : source_color = vec4(0.0, 0.4, 0.0, 1.0);
 
-uniform float line_width : hint_range(0.001, 0.1) = 0.01;
+// --- Constants --- //
+const float TWO_PI = 6.28318530718;
 
-uniform bool Paused = false;
-uniform float scale_factor : hint_range(0, 2.0) = 1.0; // New scaling uniform
+// --- Uniforms --- //
+uniform float speed: hint_range(0.0, 10.0, 0.1) = 2.0;
+uniform float angle: hint_range(0.0, 360.0, 1.0) = 0.0;
 
+group_uniforms line;
+uniform vec4 line_color: source_color = vec4(0.0, 1.0, 1.0, 0.85);
 
-float greater_than(float x, float y) {
-  return max(sign(x - y), 0.0);
+group_uniforms trail;
+uniform vec4 trail_color: source_color = vec4(0.0, 1.0, 1.0, 0.20);
+uniform float trail_length: hint_range(0.0, 1.0, 0.1) = 0.10;
+
+// --- Functions --- //
+vec2 rotate(vec2 _pos, float _angle) {
+	return vec2(
+		_pos.x * cos(_angle) - _pos.y * sin(_angle),
+		_pos.x * sin(_angle) + _pos.y * cos(_angle)
+	);
 }
 
 void fragment() {
-    // Apply the scaling factor to the UV coordinates to scale the effect
-    vec2 uv = (UV * 2.0 - 1.0) / scale_factor;
-    float a = (atan(uv.y, uv.x) + 3.141592656) / 6.283185312;
-    float l = length(uv);
-    // Set base color to fully transparent
-    COLOR = vec4(0.0, 0.0, 0.0, 0.0);
+	float rotation = radians(-angle) - TIME * speed;
 
-    // Adjust line width based on scale factor
-    float scaled_line_width = (line_width / 10.0) / scale_factor;
-    // Apply lines with respective color and transparency
-    float range_line_alpha = line_color.a * greater_than(mod(l, 1.0 / 1.0) * 1.0, 1.0 - scaled_line_width * 1.0);
+	vec2 pos = rotate(UV - 0.5, rotation);
 
-    COLOR.rgb = mix(COLOR.rgb, line_color.rgb, range_line_alpha);
-    COLOR.a = max(COLOR.a, range_line_alpha);
-	COLOR.a *= greater_than(1.0, l) + float(0.0);
+	float angle_pos = (atan(pos.y, pos.x) + PI) / TWO_PI;
+	float len = step(0.5, 0.945 - distance(pos, vec2(0.0)));
+
+	COLOR *= trail_color;
+	COLOR.a *= smoothstep(1.0 - trail_length, 1.0, angle_pos);
+	COLOR = mix(COLOR, line_color, step(0.998, angle_pos));
+	COLOR *= len;
 }

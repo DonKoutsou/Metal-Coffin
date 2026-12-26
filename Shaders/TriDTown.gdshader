@@ -60,7 +60,7 @@ uniform float cell_size = 10.0;
 uniform vec2 grid_offset = vec2(0.0);
 
 float remap(float value, float in_min, float in_max, float out_min, float out_max) {
-    return out_min + (value - in_min) * (out_max - out_min) / (in_max - in_min);
+	return out_min + (value - in_min) * (out_max - out_min) / (in_max - in_min);
 }
 
 void vertex() {
@@ -70,9 +70,9 @@ void vertex() {
 	{
 		vec3 local_pos = (inverse(MODEL_MATRIX) * vec4(VERTEX, 1.0)).xyz;
 
-	    vec2 center = (floor((local_pos.xz + grid_offset) / cell_size)+ 0.5) * cell_size + grid_offset;
+		vec2 center = (floor((local_pos.xz + grid_offset) / cell_size)+ 0.5) * cell_size + grid_offset;
 
-	    origin = (MODEL_MATRIX * vec4(center.x, 0.0, center.y, 1.0)).xyz;
+		origin = (MODEL_MATRIX * vec4(center.x, 0.0, center.y, 1.0)).xyz;
 	}
 	else
 	{
@@ -178,16 +178,16 @@ void fragment() {
 	
 	float edge_dist = min(UV.x, 1.0 - UV.x);
 	float edge_blend = 1.0 - smoothstep(
-        0.0, blend_width, edge_dist
-    );
+		0.0, blend_width, edge_dist
+	);
 	edge_blend *= blend_strength;
 
-    // World up converted into view space
-    vec3 world_up = vec3(0.0, 1.0, 0.0);
-    vec3 target_normal = normalize(
-        (VIEW_MATRIX * vec4(world_up, 0.0)).xyz
-    );
+	// World up converted into view space
+	vec3 world_up = vec3(0.0, 1.0, 0.0);
+	vec3 target_normal = normalize(
+		(VIEW_MATRIX * vec4(world_up, 0.0)).xyz
+	);
 
-    // NORMAL is in view space in fragment()
-    NORMAL = normalize(mix(NORMAL,target_normal,edge_blend));
+	// NORMAL is in view space in fragment()
+	NORMAL = normalize(mix(NORMAL,target_normal,edge_blend));
 }

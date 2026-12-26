@@ -6,7 +6,7 @@
 shader = ExtResource("1_wo0vq")
 shader_parameter/res = Vector2(1280, 720)
 shader_parameter/mask_type = 1
-shader_parameter/vignette_strength = 1.1999999731775999
+shader_parameter/vignette_strength = 1.1999999731776
 shader_parameter/vignette_spread = 0.6999999843536
 shader_parameter/vignette_harshness = 32.58999927527364
 shader_parameter/vignette_roundness = 0.13999999687072

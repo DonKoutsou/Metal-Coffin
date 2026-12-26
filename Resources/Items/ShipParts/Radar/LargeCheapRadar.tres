@@ -10,8 +10,8 @@
 [sub_resource type="Resource" id="Resource_fmxhr"]
 script = ExtResource("4")
 UpgradeName = 6
-UpgradeAmmount = 125.0
-CurrentValue = 125.0
+UpgradeAmmount = 350.0
+CurrentValue = 350.0
 
 [sub_resource type="Resource" id="Resource_sloj8"]
 script = ExtResource("4")
@@ -26,9 +26,16 @@ UpgradeName = 4
 UpgradeAmmount = 30.0
 CurrentValue = 30.0
 
+[sub_resource type="Resource" id="Resource_udgm1"]
+script = ExtResource("4")
+UpgradeName = 23
+UpgradeAmmount = 600.0
+CurrentValue = 600.0
+metadata/_custom_type_script = "uid://dfaauelrksdv8"
+
 [resource]
 script = ExtResource("5")
-Upgrades = Array[ExtResource("4")]([SubResource("Resource_fmxhr"), SubResource("Resource_sloj8"), SubResource("Resource_bihgr")])
+Upgrades = Array[ExtResource("4")]([SubResource("Resource_fmxhr"), SubResource("Resource_sloj8"), SubResource("Resource_bihgr"), SubResource("Resource_udgm1")])
 UpgradeTime = 1200.0
 DispositionAmm = 0.4
 ItemName = "BT-3"

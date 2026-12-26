@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://b8qcw65lt8fkh" path="res://Scenes/ScreenUI/Pilot_Screen/Pilot_Screen_Interface/Pilot_Screen_Settings/PilotScreenSettings.gd" id="7_h6xln"]
 [ext_resource type="PackedScene" uid="uid://cwnxxystgxrjm" path="res://Scenes/ScreenUI/Pilot_Screen/Pilot_Screen_Interface/MissileTab/MissileTab.tscn" id="7_ojc6g"]
 [ext_resource type="StyleBox" uid="uid://21mi6l2i2tkk" path="res://MetalEngineBase/Theme/Buttons/NobButton_Pressed.tres" id="7_yjfdw"]
+[ext_resource type="PackedScene" uid="uid://dyq70rchhu4jm" path="res://Scenes/ScreenUI/Pilot_Screen/Pilot_Screen_Interface/Radar/Radar.tscn" id="8_55hur"]
 [ext_resource type="PackedScene" uid="uid://dwhre3xvmvjwf" path="res://Scenes/ScreenUI/Fan.tscn" id="8_bpouu"]
 [ext_resource type="PackedScene" uid="uid://cugmsxkuwcfc4" path="res://Scenes/ScreenUI/Pilot_Screen/Pilot_Screen_Interface/Map_Marker_Controls/map_marker_controls.tscn" id="9_yjfdw"]
 [ext_resource type="PackedScene" uid="uid://hiw68h8srifm" path="res://Scenes/ScreenUI/Pilot_Screen/Pilot_Screen_Interface/Steer/SteeringWheelUI.tscn" id="10_w258d"]
@@ -37,7 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://dmmhk1exrryca" path="res://Scenes/ScreenUI/Pilot_Screen/Pilot_Screen_Interface/ControlledShipUI/ControlledShipSelection.tscn" id="28_hc833"]
 [ext_resource type="PackedScene" uid="uid://7ijgqxojpl66" path="res://Scenes/ScreenUI/Chain.tscn" id="30_8mt3t"]
 
-[node name="PilotScreen" type="Control" unique_id=1109053421 node_paths=PackedStringArray("mapMarkerControls", "thrust", "elevationThrust", "steer", "pilotScreenSet", "SonarUI", "speedSimulationButton", "pauseSimulationButton", "ControlledShipSelector", "landButton", "hatchButton", "regroupButton", "inventoryButton", "zoomDial", "yDial", "xDial", "missileUI")]
+[node name="PilotScreen" type="Control" unique_id=1109053421 node_paths=PackedStringArray("mapMarkerControls", "thrust", "elevationThrust", "steer", "pilotScreenSet", "SonarUI", "RadarUI", "speedSimulationButton", "pauseSimulationButton", "ControlledShipSelector", "landButton", "hatchButton", "regroupButton", "inventoryButton", "zoomDial", "yDial", "xDial", "missileUI")]
 texture_filter = 2
 layout_mode = 3
 anchors_preset = 15
@@ -54,6 +55,7 @@ elevationThrust = NodePath("ElevationLever")
 steer = NodePath("SteeringWheel")
 pilotScreenSet = NodePath("Pilot_Screen_Settings")
 SonarUI = NodePath("InputScroll/VBoxContainer/Sonar")
+RadarUI = NodePath("InputScroll/VBoxContainer/Radar")
 speedSimulationButton = NodePath("SpeedSimulation")
 pauseSimulationButton = NodePath("SimulationButton")
 ControlledShipSelector = NodePath("InputScroll/VBoxContainer/ControledShipSelector")
@@ -119,11 +121,14 @@ theme_override_constants/separation = 0
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Missile Tab" parent="InputScroll/VBoxContainer" unique_id=1968593876 instance=ExtResource("7_ojc6g")]
+[node name="MapMarkerControls" parent="InputScroll/VBoxContainer" unique_id=329577773 instance=ExtResource("9_yjfdw")]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MapMarkerControls" parent="InputScroll/VBoxContainer" unique_id=329577773 instance=ExtResource("9_yjfdw")]
+[node name="Radar" parent="InputScroll/VBoxContainer" unique_id=677540140 instance=ExtResource("8_55hur")]
+layout_mode = 2
+
+[node name="Missile Tab" parent="InputScroll/VBoxContainer" unique_id=1968593876 instance=ExtResource("7_ojc6g")]
 layout_mode = 2
 size_flags_vertical = 3
 

@@ -5,17 +5,20 @@ class_name Radar
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @export var stormCurve : Curve
 var VisStat : ShipStat
+var RadarStat : ShipStat
 
 var Working : bool = true
 var Detectable = true
 
 var CurrentVisualRange : float = MapShip.BASE_SHIP_VIZ
+var CurrentRadarRange : float = 0
 var StormPenalty : float = 1
 var VisualRangePenalty : float = 1
 
 var InsideRadar : Array[Node2D]
 
 signal VisuaLRangeChanged
+signal RadarRangeChanged
 
 func _ready() -> void:
 	area_entered.connect(BodyEnteredRadar)

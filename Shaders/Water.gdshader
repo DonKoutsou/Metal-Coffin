@@ -8,7 +8,11 @@ uniform vec4 color_shallow : source_color; // Shallow depth color
 uniform vec4 color_bay : source_color; // Shallow depth color
 
 group_uniforms Noise;
-uniform sampler2D wave;
+uniform sampler2D wave : filter_nearest_mipmap;
+uniform sampler2D wave_normal : hint_normal, filter_nearest_mipmap;
+uniform float wave_normal_str : hint_range(0.0, 1.0, 0.1);
+uniform sampler2D wave_normal2 : hint_normal, filter_nearest_mipmap;
+uniform float wave_normal_str2 : hint_range(0.0, 1.0, 0.1);
 uniform vec2 wave_direction = vec2(2.0,0.0); // Direction of wave 1
 uniform vec2 wave_direction2 = vec2(0.0,1.0); // Direction of wave 2
 uniform float time_scale : hint_range(0.0, 0.2, 0.005) = 0.025; // Rate of movement multiplied by TIME
@@ -36,8 +40,8 @@ float edge(float depth){
 
 void vertex() {
 	float noise_value = texture(wave, vec2(VERTEX.x, VERTEX.z) * noise_scale).r;
-    float w = sin(VERTEX.x * 0.2 + VERTEX.y * 0.2 + (Time * TimeMulti) + noise_value * 10.0) * height_scale;
-    VERTEX.y += w;
+	float w = sin(VERTEX.x * 0.2 + VERTEX.y * 0.2 + (Time * TimeMulti) + noise_value * 10.0) * height_scale;
+	VERTEX.y += w;
 }
 
 void fragment() {
@@ -75,4 +79,11 @@ void fragment() {
 
 	ALBEDO = clamp(albedo + color,vec3(0.0),vec3(1.0));
 	ALPHA = clamp(pow(depth_blend, 1) * 5.0, 0, 1.0);
+	
+	float off = Time * TimeMulti * 0.01;
+	float off2 = Time * TimeMulti;
+	NORMAL_MAP = mix(texture(wave_normal, UV * 5.0 - off), texture(wave_normal2, UV * 5.0 - off), (sin(off2) + 1.0) / 2.0).rgb;
+	NORMAL_MAP_DEPTH = mix(wave_normal_str, wave_normal_str2, (sin(off2) + 1.0) / 2.0) * 2.0;
+	//ROUGHNESS = 0.5;
+	//SPECULAR = 1.0;
 }

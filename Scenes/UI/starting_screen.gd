@@ -49,7 +49,7 @@ func try_to_create_dir(path):
 		if error_code != OK:
 			printerr(DIR_ERROR % [path, error_code])
 		else:
-			"Mods Directory Created"
+			print("Mods Directory Created")
 	else:
 		print("Mods Directory Found")
 

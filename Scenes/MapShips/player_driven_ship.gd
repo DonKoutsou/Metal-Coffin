@@ -241,7 +241,7 @@ func ShipHasFuel(neededFuel : float) -> bool:
 
 func PartChanged(It : ShipPart) -> void:
 	for g in It.Upgrades:
-		if (g.UpgradeName == STAT_CONST.STATS.VISUAL_RANGE):
+		if (g.UpgradeName == STAT_CONST.STATS.TRACKING_RANGE):
 			RadarShape.UpdateVizRange()
 		else : if (g.UpgradeName == STAT_CONST.STATS.ELINT):
 			ElintShape.UpdateELINTTRange()
@@ -273,6 +273,13 @@ func GetBiggestVisRange() -> float:
 	for g : PlayerDrivenShip in GetSquad():
 		if g.RadarShape.CurrentVisualRange > Biggest:
 			Biggest = g.RadarShape.CurrentVisualRange
+	return Biggest
+
+func GetBiggestRadarRange() -> float:
+	var Biggest : float = RadarShape.CurrentRadarRange
+	for g : PlayerDrivenShip in GetSquad():
+		if g.RadarShape.CurrentVisualRange > Biggest:
+			Biggest = g.RadarShape.CurrentRadarRange
 	return Biggest
 
 func SetCurrentPort(Port : Node2D):
@@ -347,7 +354,7 @@ func _HandleAutoPilot(delta : float) -> void:
 			if (TargetLocations.size() == 0):
 				HaltShip()
 		
-		var directiontoDestination = (NextLoc - global_position).normalized().angle()
+		var directiontoDestination = (NextLoc - global_position).angle()
 		if (rotation != directiontoDestination):
 			var newrot = lerp_angle(rotation, directiontoDestination, delta)
 			ForceSteer(newrot)

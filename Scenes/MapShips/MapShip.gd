@@ -57,6 +57,7 @@ signal Teleported
 
 signal SonarRangeChanged
 signal ElintRangeChanged
+signal RadarRangeChanged
 
 var LastRecordedOffset : Vector2
 
@@ -75,11 +76,13 @@ func _ready() -> void:
 	GetDock().SquadSonarRangeChanged.connect(OnSonarRangeChanged)
 	GetDock().SquadElintRangeChanged.connect(OnElintRangeChanged)
 	ElintShape.ElintRangeChanged.connect(OnElintRangeChanged)
+	RadarShape.RadarRangeChanged.connect(OnRadarRangeChanged)
 	SonarShape.AerosonarRangeChanged.connect(OnSonarRangeChanged)
 	
 	MapPointerManager.GetInstance().AddShip(self, true)
 
-	RadarShape.VisStat = Cpt._GetStat(STAT_CONST.STATS.VISUAL_RANGE)
+	RadarShape.VisStat = Cpt._GetStat(STAT_CONST.STATS.TRACKING_RANGE)
+	RadarShape.RadarStat = Cpt._GetStat(STAT_CONST.STATS.RADAR_RANGE)
 	ElintShape.ElintStat = Cpt._GetStat(STAT_CONST.STATS.ELINT)
 	if (SonarShape != null):
 		SonarShape.SonarStat = Cpt._GetStat(STAT_CONST.STATS.AEROSONAR_RANGE)
@@ -255,7 +258,7 @@ func Install(delta :float) -> float:
 #CALLED WHEN A SHIP PART IS REMOVED OR ADDED TO INVENTORY TO UPDATE VISUAL RANGE AND ELINT RANGE
 func PartChanged(It : ShipPart) -> void:
 	for g in It.Upgrades:
-		if (g.UpgradeName == STAT_CONST.STATS.VISUAL_RANGE):
+		if (g.UpgradeName == STAT_CONST.STATS.TRACKING_RANGE):
 			RadarShape.UpdateVizRange()
 		else : if (g.UpgradeName == STAT_CONST.STATS.ELINT):
 			ElintShape.UpdateELINTTRange()
@@ -292,6 +295,9 @@ func GetClosestElintLevel() -> int:
 
 func OnElintRangeChanged() -> void:
 	ElintRangeChanged.emit()
+
+func OnRadarRangeChanged() -> void:
+	RadarRangeChanged.emit()
 
 func ToggleFuelRangeVisibility(t : bool) -> void:
 	ShowFuelRange = t

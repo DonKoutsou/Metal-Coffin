@@ -128,9 +128,11 @@ func get_mouse_world_position() -> Vector3:
 
 #---------------------------------------------------
 func _physics_process(delta: float) -> void:
-	#if (Engine.is_editor_hint()):
-		#
-		#camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
+	if (Engine.is_editor_hint()):
+		
+		camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
+		RenderingServer.global_shader_parameter_set("Time", RenderingServer.global_shader_parameter_get("Time") + delta)
+		RenderingServer.global_shader_parameter_set("Cloud_Offset", RenderingServer.global_shader_parameter_get("Cloud_Offset") + Vector2(delta * 0.02, delta * 0.02))
 	var terainRes_f = float(terainRes)
 	terain.position = Vector3(snapped(camPivot.position.x - terainSize / 2.0, terainSize / terainRes_f),0,snapped(camPivot.position.z - terainSize / 2.0, terainSize / terainRes_f))
 	
