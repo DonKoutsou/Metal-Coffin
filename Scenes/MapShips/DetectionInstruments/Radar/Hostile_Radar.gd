@@ -8,13 +8,21 @@ signal OnPlayerVisualLost(Ship : MapShip, LostBy : HostileShip)
 var Landed : bool = false
 
 func EvaluateRadarTargets(Altitude : float) -> void:
+	var visDistSQ = CurrentVisualRange * CurrentVisualRange
+	var radarDistSQ = CurrentRadarRange * CurrentRadarRange
+	
 	for g in InsideRadar:
 		var traceData : TraceData = TopographyMap.Trace(global_position, Altitude, g.global_position, g.Altitude)
 		if (!traceData.Collided):
-			if (Landed):
-				GarissonVisualContact(g)
-			else:
-				OnPlayerVisualContact.emit(g, get_parent())
+			
+			var dist = global_position.distance_squared_to(g.global_position)
+			var signature = g.GetShipRadarSignature()
+			var signatureSQ = (signature) * (signature)
+			if (visDistSQ > dist or (radarDistSQ > dist and signatureSQ > dist)):
+				if (Landed):
+					GarissonVisualContact(g)
+				else:
+					OnPlayerVisualContact.emit(g, get_parent())
 		else:
 			if (Landed):
 				GarissonLostVisualContact(g)
@@ -31,6 +39,7 @@ func BodyEnteredRadar(Body : Area2D) -> void:
 	if (Body.get_parent() is PlayerDrivenShip):
 		InsideRadar.append(Body.get_parent())
 		
+
 
 var GarrissonVisualContacts : Array[MapShip]
 var VisualContactCountdown = 20

@@ -121,12 +121,12 @@ theme_override_constants/separation = 0
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="Radar" parent="InputScroll/VBoxContainer" unique_id=677540140 instance=ExtResource("8_55hur")]
+layout_mode = 2
+
 [node name="MapMarkerControls" parent="InputScroll/VBoxContainer" unique_id=329577773 instance=ExtResource("9_yjfdw")]
 layout_mode = 2
 size_flags_vertical = 3
-
-[node name="Radar" parent="InputScroll/VBoxContainer" unique_id=677540140 instance=ExtResource("8_55hur")]
-layout_mode = 2
 
 [node name="Missile Tab" parent="InputScroll/VBoxContainer" unique_id=1968593876 instance=ExtResource("7_ojc6g")]
 layout_mode = 2

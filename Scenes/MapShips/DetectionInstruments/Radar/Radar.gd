@@ -29,20 +29,28 @@ func ToggleRadar(t : bool):
 	Working = t
 	UpdateVizRange()
 
+
 func UpdateVizRange():
 	var NewRange : float
-	var stormP = stormCurve.sample(StormPenalty)
+	var NewRadarRange : float = 0
+	var stormP = clamp(stormCurve.sample(StormPenalty), 0, 1)
 	
 	if (!Working):
 		NewRange = MapShip.BASE_SHIP_VIZ * VisualRangePenalty * stormP
 	else:
-		NewRange = max(MapShip.BASE_SHIP_VIZ * VisualRangePenalty, VisStat.GetCurrentValue(false)) * stormP
+		NewRadarRange = max(0.0 * VisualRangePenalty, RadarStat.GetCurrentValue(true)) * stormP
+		NewRange = max(MapShip.BASE_SHIP_VIZ * VisualRangePenalty, VisStat.GetCurrentValue(true)) * stormP
 	NewRange = roundi(NewRange)
-	if (NewRange == CurrentVisualRange):
-		return
-	CurrentVisualRange = NewRange
-	(collision_shape_2d.shape as CircleShape2D).radius = CurrentVisualRange
-	VisuaLRangeChanged.emit()
+	
+	if (CurrentRadarRange != NewRadarRange):
+		CurrentRadarRange = NewRadarRange
+		RadarRangeChanged.emit()
+	if (CurrentVisualRange != NewRange):
+		CurrentVisualRange = NewRange
+		VisuaLRangeChanged.emit()
+		
+	(collision_shape_2d.shape as CircleShape2D).radius = max(CurrentVisualRange, CurrentRadarRange)
+	
 
 func EvaluateRadarrPoint(_Altitude : float) -> void:
 	pass

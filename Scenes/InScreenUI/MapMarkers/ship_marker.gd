@@ -177,17 +177,17 @@ func _draw() -> void:
 			
 			draw_dashed_line(LineOrigin, topos, Col, 4, 20)
 			
-			var shipSpeed : float = CurrentShip.GetShipSpeed()
-			if (shipSpeed > 0): #Showing distance and arrival ETA
-				var sq_dist = sqrt(disttopos) 
-				var TimeToDest = Helper.FromMinutesToStringShort((sq_dist / shipSpeed * 60))
-				var pos = LineOrigin + (LineOrigin.direction_to(topos) * (sq_dist/ 2.0))
-				var string = "{0} km\n{1}".format([roundi(sq_dist), TimeToDest])
-				
-				var string_size = f.get_multiline_string_size(string, HORIZONTAL_ALIGNMENT_CENTER, -1, 20, -1)
-				pos -= string_size / 2.0
-
-				draw_multiline_string(f, pos, string, HORIZONTAL_ALIGNMENT_CENTER, -1, 20, -1, Col)
+			#var shipSpeed : float = CurrentShip.GetShipSpeed()
+			#if (shipSpeed > 0): #Showing distance and arrival ETA
+			#	var sq_dist = sqrt(disttopos) 
+			#	var TimeToDest = Helper.FromMinutesToStringShort((sq_dist / shipSpeed * 60))
+			#	var pos = LineOrigin + (LineOrigin.direction_to(topos) * (sq_dist/ 2.0))
+			#	var string = "{0} km\n{1}".format([roundi(sq_dist), TimeToDest])
+			#	
+			#	var string_size = f.get_multiline_string_size(string, HORIZONTAL_ALIGNMENT_CENTER, -1, 20, -1)
+			#	pos -= string_size / 2.0
+#
+			#	draw_multiline_string(f, pos, string, HORIZONTAL_ALIGNMENT_CENTER, -1, 20, -1, Col)
 
 		else:
 			var origin : Vector2 = position
@@ -207,17 +207,17 @@ func _draw() -> void:
 			
 			draw_dashed_line(LineOrigin, topos, Col, 1 / CurrentZoom, 10 / CurrentZoom)
 			
-			var shipSpeed : float = CurrentShip.GetShipSpeed()
-			if (shipSpeed > 0): #Showing distance and arrival ETA
-				var sq_dist = sqrt(disttopos) 
-				var TimeToDest = Helper.FromMinutesToStringShort((sq_dist / shipSpeed * 60))
-				var pos = LineOrigin + (LineOrigin.direction_to(topos) * (sq_dist/ 2.0))
-				var string = "{0} km\n{1}".format([roundi(sq_dist), TimeToDest])
-				
-				var string_size = f.get_multiline_string_size(string, HORIZONTAL_ALIGNMENT_CENTER, -1, fontsize, -1)
-				pos -= string_size / 2.0
-
-				draw_multiline_string(f, pos, string, HORIZONTAL_ALIGNMENT_CENTER, -1, fontsize, -1, Col)
+			#var shipSpeed : float = CurrentShip.GetShipSpeed()
+			#if (shipSpeed > 0): #Showing distance and arrival ETA
+			#	var sq_dist = sqrt(disttopos) 
+			#	var TimeToDest = Helper.FromMinutesToStringShort((sq_dist / shipSpeed * 60))
+			#	var pos = LineOrigin + (LineOrigin.direction_to(topos) * (sq_dist/ 2.0))
+			#	var string = "{0} km\n{1}".format([roundi(sq_dist), TimeToDest])
+			#	
+			#	var string_size = f.get_multiline_string_size(string, HORIZONTAL_ALIGNMENT_CENTER, -1, fontsize, -1)
+			#	pos -= string_size / 2.0
+#
+			#	draw_multiline_string(f, pos, string, HORIZONTAL_ALIGNMENT_CENTER, -1, fontsize, -1, Col)
 	
 	var canreach = distancetotravel < fuel_range_sq
 	if (TargetLocations.size() == 0):
@@ -518,7 +518,7 @@ func UpdateCameraZoom(NewZoom : float) -> void:
 	DetailPanel.scale = Vector2(1.0,1.0) / NewZoom
 	ShipIcon.scale = (Vector2(0.7,0.7) / NewZoom)
 
-	Line.width =  1.5 / NewZoom
+	Line.width =  1 / NewZoom
 	CurrentZoom = NewZoom
 	queue_redraw()
 

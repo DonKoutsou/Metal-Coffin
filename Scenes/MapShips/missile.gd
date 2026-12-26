@@ -53,6 +53,9 @@ func GetSpeed() -> float:
 func GetShipName() -> String:
 	return MissileName
 
+func GetShipRadarSignature() -> float:
+	return 200
+
 func _ready() -> void:
 	TargetAltitude = Altitude
 	if (Friendly):

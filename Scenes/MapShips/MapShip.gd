@@ -756,6 +756,10 @@ func GetShipName() -> String:
 	return Cpt.GetCaptainName()
 
 #-------------------------------------------------
+func GetShipRadarSignature() -> float:
+	return Cpt.GetStatFinalValue(STAT_CONST.STATS.RADAR_SIGNATURE)
+
+#-------------------------------------------------
 func GetCurrentAcceleration() -> float:
 	return Acceleration.position.x
 

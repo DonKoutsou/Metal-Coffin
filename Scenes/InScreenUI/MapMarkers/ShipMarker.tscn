@@ -14,11 +14,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rnln8"]
 content_margin_left = 2.0
 content_margin_right = 2.0
-bg_color = Color(0, 0, 0, 0.23529412)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+bg_color = Color(0, 0, 0, 0.4117647)
 corner_detail = 1
 anti_aliasing = false
 
@@ -91,7 +87,7 @@ theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_constants/outline_size = 0
 theme_override_constants/shadow_outline_size = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 text = "tests"
 vertical_alignment = 1
 uppercase = true

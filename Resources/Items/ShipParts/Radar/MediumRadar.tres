@@ -15,8 +15,8 @@
 [sub_resource type="Resource" id="Resource_g0jur"]
 script = ExtResource("8")
 UpgradeName = 6
-UpgradeAmmount = 350.0
-CurrentValue = 350.0
+UpgradeAmmount = 160.0
+CurrentValue = 160.0
 
 [sub_resource type="Resource" id="Resource_ewb3g"]
 script = ExtResource("8")
@@ -34,8 +34,8 @@ CurrentValue = 30.0
 [sub_resource type="Resource" id="Resource_nmdsm"]
 script = ExtResource("8")
 UpgradeName = 23
-UpgradeAmmount = 700.0
-CurrentValue = 700.0
+UpgradeAmmount = 450.0
+CurrentValue = 450.0
 metadata/_custom_type_script = "uid://dfaauelrksdv8"
 
 [resource]

@@ -80,7 +80,7 @@ func _HANDLE_ZOOM(zoomval : float, FromSelf : bool = true):
 	ZoomTw.set_trans(Tween.TRANS_QUART)
 	var newzoom = clamp(prevzoom * Vector2(1 + zoomval, 1 + zoomval), Vector2(MinZoom, MinZoom), Vector2(MaxZoom,MaxZoom))
 	#ZoomTw.tween_property(self, "zoom", newzoom, 1)
-	ZoomTw.tween_method(UpdateZoom, zoom, newzoom, 1)
+	ZoomTw.tween_method(UpdateZoom, zoom, newzoom, 0.25)
 
 	if (FromSelf):
 		UIEventHandle.OnZoomChangedFromScreen(zoomval)

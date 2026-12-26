@@ -118,12 +118,16 @@ StatName = 22
 script = ExtResource("1")
 StatName = 23
 
+[sub_resource type="Resource" id="Resource_106qj"]
+script = ExtResource("1")
+StatName = 24
+
 [resource]
 resource_local_to_scene = true
 script = ExtResource("4")
 CaptainName = "Land Unit"
 hullData = "uid://cpc7mh0sijh5u"
-CaptainStats = Array[ExtResource("1")]([SubResource("Resource_02d51"), SubResource("Resource_i3kn7"), SubResource("Resource_qj836"), SubResource("Resource_yl52l"), SubResource("Resource_1iiwu"), SubResource("Resource_beo32"), SubResource("Resource_66526"), SubResource("Resource_j8xsa"), SubResource("Resource_1kxyg"), SubResource("Resource_v0j1y"), SubResource("Resource_6spqc"), SubResource("Resource_yctwn"), SubResource("Resource_yduiv"), SubResource("Resource_dogpg"), SubResource("Resource_05tkb"), SubResource("Resource_dgaf7"), SubResource("Resource_ntqid"), SubResource("Resource_lvqa2"), SubResource("Resource_3g2k8"), SubResource("Resource_s8vn6"), SubResource("Resource_enqva"), SubResource("Resource_f2gx3"), SubResource("Resource_nfjer"), SubResource("Resource_018o8")])
+CaptainStats = Array[ExtResource("1")]([SubResource("Resource_02d51"), SubResource("Resource_i3kn7"), SubResource("Resource_qj836"), SubResource("Resource_yl52l"), SubResource("Resource_1iiwu"), SubResource("Resource_beo32"), SubResource("Resource_66526"), SubResource("Resource_j8xsa"), SubResource("Resource_1kxyg"), SubResource("Resource_v0j1y"), SubResource("Resource_6spqc"), SubResource("Resource_yctwn"), SubResource("Resource_yduiv"), SubResource("Resource_dogpg"), SubResource("Resource_05tkb"), SubResource("Resource_dgaf7"), SubResource("Resource_ntqid"), SubResource("Resource_lvqa2"), SubResource("Resource_3g2k8"), SubResource("Resource_s8vn6"), SubResource("Resource_enqva"), SubResource("Resource_f2gx3"), SubResource("Resource_nfjer"), SubResource("Resource_018o8"), SubResource("Resource_106qj")])
 ShipCallsign = "LP1"
 StartingItems = Array[ExtResource("5")]([ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("8"), ExtResource("9"), ExtResource("9"), ExtResource("10"), ExtResource("10"), ExtResource("10"), ExtResource("11"), ExtResource("11"), ExtResource("11")])
 ProvidingFunds = 20000

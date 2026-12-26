@@ -3,7 +3,7 @@ extends Radar
 class_name PlayerRadar
 
 var RadarCircle : PackedVector2Array
-var visibleContacts : PackedVector2Array
+var visibleContacts : Dictionary[Vector2, float]
 var CurrentRadarPointToEvaluate : int = 0
 
 func _ready() -> void:
@@ -11,25 +11,6 @@ func _ready() -> void:
 	if (RadarCircle.size() == 0):
 		RadarCircle = get_circle_points(80, 80)
 
-func UpdateVizRange():
-	var NewRange : float
-	var NewRadarRange : float = 0
-	var stormP = clamp(stormCurve.sample(StormPenalty), 0, 1)
-	
-	if (!Working):
-		NewRange = MapShip.BASE_SHIP_VIZ * VisualRangePenalty * stormP
-	else:
-		NewRadarRange = max(0.0 * VisualRangePenalty, RadarStat.GetCurrentValue(true)) * stormP
-		NewRange = max(MapShip.BASE_SHIP_VIZ * VisualRangePenalty, VisStat.GetCurrentValue(true)) * stormP
-	NewRange = roundi(NewRange)
-	
-	CurrentRadarRange = NewRadarRange
-	CurrentVisualRange = NewRange
-	(collision_shape_2d.shape as CircleShape2D).radius = max(CurrentVisualRange, CurrentRadarRange)
-	VisuaLRangeChanged.emit()
-	#RadarCircle = get_circle_points(NewRange, NewRange / 5.0)
-	#CurrentRadarPointToEvaluate = wrap(CurrentRadarPointToEvaluate, 0, RadarCircle.size())
-	
 func EvaluateRadarTargets(Altitude : float) -> void:
 	visibleContacts.clear()
 	
@@ -40,9 +21,14 @@ func EvaluateRadarTargets(Altitude : float) -> void:
 		var traceData : TraceData = TopographyMap.Trace(global_position, Altitude, g.global_position, g.Altitude)
 		if (!traceData.Collided):
 			var dist = global_position.distance_squared_to(g.global_position)
-			
-			if (radarDistSQ > dist):
-				visibleContacts.append(g.global_position)
+			var signature = g.GetShipRadarSignature()
+			var signatureSQ = (signature) * (signature)
+			if (radarDistSQ > dist and signatureSQ > dist):
+				var proximity = 1.0 - (dist / signatureSQ)
+				var detection = pow(proximity, 0.5)
+				var finalSign = signature * detection
+				visibleContacts[g.global_position] = finalSign
+				#visibleContacts.append(g.global_position)
 			
 			if (visDistSQ > dist):
 				g.OnShipSeen(get_parent())

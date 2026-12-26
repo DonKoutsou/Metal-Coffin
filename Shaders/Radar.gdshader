@@ -9,7 +9,7 @@ uniform float speed: hint_range(0.0, 10.0, 0.1) = 2.0;
 uniform float angle: hint_range(0.0, 360.0, 1.0) = 0.0;
 
 group_uniforms line;
-uniform vec4 line_color: source_color = vec4(0.0, 1.0, 1.0, 0.85);
+//uniform vec4 line_color: source_color = vec4(0.0, 1.0, 1.0, 0.85);
 
 group_uniforms trail;
 uniform vec4 trail_color: source_color = vec4(0.0, 1.0, 1.0, 0.20);
@@ -33,6 +33,6 @@ void fragment() {
 
 	COLOR *= trail_color;
 	COLOR.a *= smoothstep(1.0 - trail_length, 1.0, angle_pos);
-	COLOR = mix(COLOR, line_color, step(0.998, angle_pos));
+	//COLOR = mix(COLOR, line_color, step(0.998, angle_pos));
 	COLOR *= len;
 }

@@ -8,7 +8,7 @@ class_name RadarInterface
 @export var toggleBut : BaseButton
 
 var currentRadarRange : float = -1
-var contacts : PackedVector2Array = []
+var contacts : Dictionary[Vector2, float] = {}
 
 func _ready() -> void:
 	super()
@@ -26,7 +26,7 @@ func Update(delta: float) -> void:
 	contacts.clear()
 	
 	for target in controller.RadarShape.visibleContacts:
-		contacts.append((target - controller.global_position) / currentRadarRange)
+		contacts[(target - controller.global_position) / currentRadarRange] = controller.RadarShape.visibleContacts[target]
 	
 	line.Update(contacts, delta)
 

@@ -17,7 +17,6 @@
 shader = ExtResource("3_jndic")
 shader_parameter/speed = 0.0
 shader_parameter/angle = 180.0
-shader_parameter/line_color = Color(1, 1, 1, 0.8509804)
 shader_parameter/trail_color = Color(1, 1, 1, 0.2)
 shader_parameter/trail_length = 0.80000001192096
 
@@ -60,9 +59,9 @@ stretch_mode = 5
 
 [node name="AeroSonarLine" type="Control" parent="." unique_id=1384447880]
 anchors_preset = 0
-offset_left = 11.4999695
+offset_left = 12.4999695
 offset_top = 11.0
-offset_right = 241.49997
+offset_right = 242.49997
 offset_bottom = 241.0
 mouse_filter = 2
 script = ExtResource("3_w1iag")
