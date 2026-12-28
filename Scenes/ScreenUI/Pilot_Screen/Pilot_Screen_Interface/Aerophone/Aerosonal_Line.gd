@@ -14,11 +14,10 @@ var NoiseOffset : float = 0.0
 var Offset = 0.0
 
 signal Found(Str : float)
-
 func _ready() -> void:
 	NoiseImage = N.get_image()
 	N.changed.connect(NoiseChanged)
-
+	
 func NoiseChanged() -> void:
 	NoiseImage = N.get_image()
 

@@ -135,22 +135,16 @@ func _physics_process(delta: float) -> void:
 	if (DistanceTraveled > Distance):
 		Kill()
 	
-	
-
 	global_position += offset * SimulationManager.SimSpeed()
 	
-	
+
 	$ColorRect/TrailLine.Update(SimulatedDelta)
 	
 	activationdistance += offset.length() * SimulationManager.SimSpeed()
-	
-	
-	
+
 	if (activationdistance < 50):
 		return
-	
-	
-	
+
 	if (CurrentTarget != null):
 		HoneAtEnemy(CurrentTarget, delta)
 	

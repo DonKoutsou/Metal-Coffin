@@ -10,26 +10,31 @@ class_name RadarInterface
 var currentRadarRange : float = -1
 var contacts : Dictionary[Vector2, float] = {}
 
+#----------------------------------------------
 func _ready() -> void:
 	super()
 	uiEventHandler.RadarUpdated.connect(RadarToggled)
 	uiEventHandler.RadarButtonPressed.connect(RadarToggled)
 
+#----------------------------------------------
 func RadarToggled(t : bool) -> void:
 	l.ToggleNoAnim(true, t)
 	toggleBut.set_pressed_no_signal(t)
 
+#----------------------------------------------
 func Update(delta: float) -> void:
 	if (!controller.RadarShape.Working):
 		return
 	
 	contacts.clear()
 	
-	for target in controller.RadarShape.visibleContacts:
-		contacts[(target - controller.global_position) / currentRadarRange] = controller.RadarShape.visibleContacts[target]
+	var squadContacts = controller.GetRadarContacts()
+	for target in squadContacts:
+		contacts[(target - controller.global_position) / currentRadarRange] = squadContacts[target]
 	
 	line.Update(contacts, delta)
 
+#----------------------------------------------
 func _onControlledShipUpdated(newController: PlayerDrivenShip) -> void:
 	if (controller == newController):
 		return
@@ -41,6 +46,7 @@ func _onControlledShipUpdated(newController: PlayerDrivenShip) -> void:
 
 	CheckIfWorking()
 
+#----------------------------------------------
 func CheckIfWorking() -> void:
 	currentRadarRange = GetFleetRadarRange()
 	var hasRadar = currentRadarRange > 0
@@ -63,9 +69,11 @@ func GetFleetRadarRange() -> float:
 			radarRange = dronerange
 	return radarRange
 
-
+#----------------------------------------------
 func _on_toggle_toggled(toggled_on: bool) -> void:
 	uiEventHandler.OnRadarButtonPressed(toggled_on)
 	uiEventHandler.OnRadarUpdated(toggled_on)
 	l.ToggleNoAnim(true, toggled_on)
 	line.visible = toggled_on
+
+#----------------------------------------------

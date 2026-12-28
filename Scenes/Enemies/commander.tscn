@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://cknahlbc8ucxy" path="res://Scripts/BeehaveNodes/MissileCarrierInPosition_Condition.gd" id="12_qpqk6"]
 [ext_resource type="Script" uid="uid://ftuq6keo4muc" path="res://Scripts/BeehaveNodes/AtackOrder_Action.gd" id="13_obikj"]
 [ext_resource type="Script" uid="uid://dme5f24l0edsf" path="res://addons/beehave/blackboard.gd" id="14_ny52o"]
+[ext_resource type="Script" uid="uid://d20lxj2qa0s61" path="res://Scripts/BeehaveNodes/simulation_synced_cooldown.gd" id="16_mnn8k"]
 
 [node name="Commander" type="Node2D" unique_id=193911798]
 process_mode = 1
@@ -67,7 +68,12 @@ script = ExtResource("11_2v8ck")
 [node name="MissileCarrierInPositionCondition" type="Node" parent="BeehaveTree/SelectorComposite/SequenceComposite" unique_id=9070293]
 script = ExtResource("12_qpqk6")
 
-[node name="AtackAction" type="Node" parent="BeehaveTree/SelectorComposite/SequenceComposite" unique_id=1960177282]
+[node name="SimulationSyncedCooldownDecorator" type="Node" parent="BeehaveTree/SelectorComposite/SequenceComposite" unique_id=1626311231]
+script = ExtResource("16_mnn8k")
+wait_time = 0.5
+metadata/_custom_type_script = "uid://d20lxj2qa0s61"
+
+[node name="AtackAction" type="Node" parent="BeehaveTree/SelectorComposite/SequenceComposite/SimulationSyncedCooldownDecorator" unique_id=1960177282]
 script = ExtResource("13_obikj")
 
 [node name="Blackboard" type="Node" parent="." unique_id=438384038]

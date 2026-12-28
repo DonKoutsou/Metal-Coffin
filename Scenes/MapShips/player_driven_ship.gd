@@ -68,6 +68,14 @@ func GetSonarTargets() -> Array[Node2D]:
 		Targets.append_array(g.SonarShape.GetSonarTargets())
 	return Targets
 
+func GetRadarContacts() -> Dictionary[Vector2, float]:
+	var contacts : Dictionary[Vector2, float] = RadarShape.visibleContacts.duplicate()
+	for g : PlayerDrivenShip in GetSquad():
+		var squadMemberConctacts : Dictionary[Vector2, float] = g.RadarShape.visibleContacts
+		for contact : Vector2 in squadMemberConctacts:
+			contacts[contact] = squadMemberConctacts[contact]
+	return contacts
+
 func GetSonarTargetInfo() -> Array[SonarTargetInfo]:
 	var Targets : Array[SonarTargetInfo] = SonarShape.GetSonarTargetInfo()
 	for g : PlayerDrivenShip in GetSquad():
