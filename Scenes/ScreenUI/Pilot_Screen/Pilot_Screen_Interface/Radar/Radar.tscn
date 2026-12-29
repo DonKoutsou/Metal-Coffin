@@ -7,11 +7,13 @@
 [ext_resource type="Resource" uid="uid://daboq4ltk4k55" path="res://Scenes/EventHandlers/DroneDockEventH.tres" id="3_x751f"]
 [ext_resource type="Resource" uid="uid://dblsu2gs81rs6" path="res://Scenes/EventHandlers/UIEventH.tres" id="4_jomrv"]
 [ext_resource type="Texture2D" uid="uid://cr067u4eyx0ah" path="res://Assets/UIPiecies/Screen/Radar_FullQuality.png" id="5_jomrv"]
+[ext_resource type="AudioStream" uid="uid://bs7algrkaxlxb" path="res://Assets/Sounds/button_02.wav" id="5_rjprl"]
 [ext_resource type="Texture2D" uid="uid://d06m2rqiyiblu" path="res://Assets/UIPiecies/Screen/Buttons/Nob22.png" id="6_j3ddj"]
 [ext_resource type="Texture2D" uid="uid://tn4p1eepg00y" path="res://Assets/UIPiecies/Screen/Buttons/Nob02.png" id="7_2yr5x"]
 [ext_resource type="BitMap" uid="uid://c2ivt2vwjpttm" path="res://Assets/UIPiecies/Screen/Buttons/NobMask2.png" id="8_tmbov"]
 [ext_resource type="PackedScene" uid="uid://c812ersqwg8p1" path="res://Scenes/ScreenUI/light.tscn" id="12_4upod"]
 [ext_resource type="Texture2D" uid="uid://ckmrvfsh0gici" path="res://Assets/UIPiecies/Screen/RadarCap_FullQuality.png" id="12_jomrv"]
+[ext_resource type="Texture2D" uid="uid://vhfchowoo4b0" path="res://Assets/UIPiecies/Screen/Handle.png" id="13_jomrv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w1iag"]
 shader = ExtResource("3_jndic")
@@ -20,7 +22,8 @@ shader_parameter/angle = 180.0
 shader_parameter/trail_color = Color(1, 1, 1, 0.2)
 shader_parameter/trail_length = 0.80000001192096
 
-[node name="Radar" type="Control" unique_id=1555836270 node_paths=PackedStringArray("cap", "line", "l", "toggleBut")]
+[node name="Radar" type="Control" unique_id=1555836270 node_paths=PackedStringArray("cap", "line", "l", "toggleBut", "move_handle")]
+z_index = 1
 custom_minimum_size = Vector2(274, 250)
 custom_maximum_size = Vector2(274, 250)
 layout_mode = 3
@@ -35,6 +38,7 @@ offset_right = 144.5
 offset_bottom = 88.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 mouse_filter = 2
 script = ExtResource("1_w1iag")
 cap = NodePath("PanelContainer2")
@@ -44,6 +48,8 @@ toggleBut = NodePath("Toggle")
 controllerEventHandler = ExtResource("2_5sh1f")
 droneDockEventHandler = ExtResource("3_x751f")
 uiEventHandler = ExtResource("4_jomrv")
+move_handle = NodePath("NinePatchRect2")
+clickSound = ExtResource("5_rjprl")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1747191927]
 layout_mode = 1
@@ -122,5 +128,14 @@ mouse_filter = 2
 texture = ExtResource("12_jomrv")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="NinePatchRect2" type="TextureRect" parent="." unique_id=1745556491]
+layout_mode = 0
+offset_left = 262.5
+offset_right = 286.5
+offset_bottom = 250.0
+mouse_filter = 0
+texture = ExtResource("13_jomrv")
+expand_mode = 1
 
 [connection signal="toggled" from="Toggle" to="." method="_on_toggle_toggled"]

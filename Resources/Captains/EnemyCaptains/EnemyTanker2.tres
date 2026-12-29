@@ -82,7 +82,6 @@ StatBase = 1.0
 [sub_resource type="Resource" id="Resource_udlwg"]
 script = ExtResource("1")
 StatName = 14
-StatBase = 1.0
 
 [sub_resource type="Resource" id="Resource_i7vcv"]
 script = ExtResource("1")

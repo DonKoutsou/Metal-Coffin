@@ -83,6 +83,7 @@ func StartDogFight(PlTeam : Array[Captain], EnTeam : Array[Captain]):
 	Ingame_UIManager.GetInstance().AddUI(CardF, true, false)
 	#GetMap().GetScreenUi().ToggleControllCover(true)
 	UISoundMan.GetInstance().Refresh()
+	CardF.SetGroundOffset(Vector2(randf_range(0, 11000), randf_range(0, -11000)))
 	
 func CardFightEnded(_Survivors : Array[BattleShipStats], won : bool, _WonFUnds : float) -> void:
 	if (won):

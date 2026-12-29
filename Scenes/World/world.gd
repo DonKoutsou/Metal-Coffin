@@ -453,6 +453,7 @@ func StartDogFight(Friendlies : Array[MapShip], Enemies : Array[MapShip], Missil
 	AveragePos /= Friendlies.size() + Enemies.size()
 	
 	CardF.FightLoc = AveragePos
+	CardF.SetGroundOffset(AveragePos)
 	
 	await GetMap().GetScreenUi().ToggleCardFightUI(true)
 	Ingame_UIManager.GetInstance().AddUI(CardF, false, true)

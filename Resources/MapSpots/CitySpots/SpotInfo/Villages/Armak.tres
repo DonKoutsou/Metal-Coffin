@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("2_eytgd")
 SpotName = "Armak"
-Region = 2
+Region = 1
 PossibleServices = Array[int]([0])

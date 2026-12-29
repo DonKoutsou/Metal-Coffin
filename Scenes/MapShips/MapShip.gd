@@ -321,9 +321,9 @@ func SetSpeed(Spd : float) -> void:
 
 func _HandleLanding(delta : float) -> void:
 	if (GetShipSpeedVec().length() > 0):
-		CurrentLandAltitude = TopographyMap.GetAltitudeAtGlobalPosition(global_position) + 200
+		CurrentLandAltitude = TopographyMap.GetAltitudeAtGlobalPosition(global_position, true) + 200
 	else:
-		CurrentLandAltitude = TopographyMap.GetAltitudeAtGlobalPosition(global_position)
+		CurrentLandAltitude = TopographyMap.GetAltitudeAtGlobalPosition(global_position, true)
 		
 	var NewAltitude = clamp(TargetAltitude, CurrentLandAltitude, STAT_CONST.MAX_ALT)
 
@@ -356,7 +356,7 @@ var ParalaxMulti : float
 
 func _UpdateShipIcon(data : HullData, col : int) -> void:
 	var Tex = ResourceLoader.load(data.hullTexture)
-	ParalaxMulti = 2000 / Tex.get_size().x
+	ParalaxMulti = 1000 / Tex.get_size().x
 	var shader : ShaderMaterial = ShipSprite.material
 	shader.set_shader_parameter("color_T", col)
 	shader.set_shader_parameter("palette_texture", ResourceLoader.load(data.hull_Pallete))

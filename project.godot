@@ -673,7 +673,6 @@ locale/locale_filter_mode=1
 [physics]
 
 2d/run_on_separate_thread=true
-3d/physics_engine="Dummy"
 2d/solver/solver_iterations=4
 
 [rendering]

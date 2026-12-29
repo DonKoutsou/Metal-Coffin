@@ -104,6 +104,7 @@ func Destroy() -> void:
 	if (ShipIcon.texture is AnimatedTexture):
 		ShipIcon.texture.pause = true
 	
+	TauntLine.queue_free()
 	Shield.visible = false
 	Destroyed = true
 	var mat = ExplosionPart.process_material as ParticleProcessMaterial
@@ -162,6 +163,8 @@ func HasFallen() -> void:
 	Fell.emit()
 
 func _ready() -> void:
+	lastPos = Vector2(get_viewport_rect().size.x / 2.0, -10)
+	ShipIcon.global_position = Vector2(get_viewport_rect().size.x / 2.0, -10)
 	statContainer.visible = false
 	HullLabel.visible = false
 	ToggleFire(false)
@@ -674,6 +677,8 @@ func ToggleStatVisibility(t : bool) -> void:
 func _on_panel_container_2_mouse_exited() -> void:
 	if (tw != null):
 		tw.kill()
+	if (!$HBoxContainer/PanelContainer2):
+		return
 	tw = create_tween()
 	tw.set_ease(Tween.EASE_IN)
 	tw.set_trans(Tween.TRANS_BACK)

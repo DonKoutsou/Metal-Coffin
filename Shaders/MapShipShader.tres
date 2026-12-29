@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bdv072f4agw12"]
+
+[ext_resource type="Shader" uid="uid://cqgk0egpp8vmb" path="res://Shaders/ShipVisualTest.gdshader" id="1_dhi0v"]
+[ext_resource type="Texture2D" uid="uid://c37e3n2syiped" path="res://Assets/ShipTextures/Hull2_Palette.png" id="2_qk6oe"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_dhi0v")
+shader_parameter/ShipSize = 0.08
+shader_parameter/shadow_parallax_amount = 0.00800023788000015
+shader_parameter/palette_texture = ExtResource("2_qk6oe")
+shader_parameter/sprite_rotation = -1.57
+shader_parameter/palette_index = 4
+shader_parameter/color_T = 0.01

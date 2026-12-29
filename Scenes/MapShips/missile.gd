@@ -94,7 +94,7 @@ func _physics_process(delta: float) -> void:
 			CurrentTarget = g
 			break
 	
-	CurrentLandAltitude = TopographyMap.GetAltitudeAtGlobalPosition(global_position)
+	CurrentLandAltitude = TopographyMap.GetAltitudeAtGlobalPosition(global_position, true)
 	
 	var wantedAltitude = TargetAltitude
 	if (DisiredAltitude > - 100):

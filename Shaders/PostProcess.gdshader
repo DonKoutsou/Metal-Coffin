@@ -54,64 +54,64 @@ vec3 to_indexed_palette(vec3 color) {
 }
 
 float border_factor(vec2 uv) {
-    float d = min(
-        min(uv.x, 1.0 - uv.x),
-        min(uv.y, 1.0 - uv.y)
-    );
+	float d = min(
+		min(uv.x, 1.0 - uv.x),
+		min(uv.y, 1.0 - uv.y)
+	);
 
-    return d / 0.5;
+	return d / 0.5;
 }
 
 void fragment(){
 	vec2 texCoord = SCREEN_UV;
-    vec2 newCoord;
+	vec2 newCoord;
 
-    texCoord = (texCoord - 0.5) * z + 0.5;
+	texCoord = (texCoord - 0.5) * z + 0.5;
 
-    vec2 o;
-    o.x = radians(hfov);
-    o.y = radians(vfov);
+	vec2 o;
+	o.x = radians(hfov);
+	o.y = radians(vfov);
 
-    //float aspect = 0.5625;
+	//float aspect = 0.5625;
 	float aspect = SCREEN_PIXEL_SIZE.x / SCREEN_PIXEL_SIZE.y;
 	//float aspect = VIEWPORT_SIZE.y / VIEWPORT_SIZE.x;
 	
-    vec2 fov;
-    fov.y = o.y * vr;
-    fov.x = atan(1.0 / (aspect / tan(fov.y * 0.5))) * 2.0;
+	vec2 fov;
+	fov.y = o.y * vr;
+	fov.x = atan(1.0 / (aspect / tan(fov.y * 0.5))) * 2.0;
 
-    vec3 v;
+	vec3 v;
 
-    v.x = texCoord.x - 0.5 - (ho - 0.5);
-    v.y = (texCoord.y - 0.5) * aspect - to2 * (vo - 0.5);
-    v.z = 0.5 / tan(fov.x * 0.5);
+	v.x = texCoord.x - 0.5 - (ho - 0.5);
+	v.y = (texCoord.y - 0.5) * aspect - to2 * (vo - 0.5);
+	v.z = 0.5 / tan(fov.x * 0.5);
 
-    float ta = (0.5 - vo) * (1.0 - vr) * o.y * 2.0;
+	float ta = (0.5 - vo) * (1.0 - vr) * o.y * 2.0;
 
-    float c = cos(ta);
-    float s = sin(ta);
+	float c = cos(ta);
+	float s = sin(ta);
 
-    float tz = v.z * c - v.y * s;
-    float ty = v.z * s + v.y * c;
+	float tz = v.z * c - v.y * s;
+	float ty = v.z * s + v.y * c;
 
-    v.z = tz;
-    v.y = ty;
+	v.z = tz;
+	v.y = ty;
 
-    v = normalize(v);
+	v = normalize(v);
 
-    float lon = atan(v.x, v.z);
+	float lon = atan(v.x, v.z);
 
-    float vz2 = v.x * sin(lon) + v.z * cos(lon);
+	float vz2 = v.x * sin(lon) + v.z * cos(lon);
 
-    float lat = atan(v.y, vz2);
+	float lat = atan(v.y, vz2);
 
-    newCoord.x = lon / (o.x * hr) + 0.5;
-    newCoord.y = lat / (o.y * vr) + to * tan((1.0 - vr) * (vo - 0.5)) + 0.5;
+	newCoord.x = lon / (o.x * hr) + 0.5;
+	newCoord.y = lat / (o.y * vr) + to * tan((1.0 - vr) * (vo - 0.5)) + 0.5;
 	
 	if (any(lessThan(newCoord, vec2(0.0))) || any(greaterThan(newCoord, vec2(1.0))))
-    {
-        COLOR = vec4(0.0);
-    }
+	{
+		COLOR = vec4(0.0);
+	}
 	else
 	{
 		// Map the dither texture onto the screen pixels with tiling and repeating

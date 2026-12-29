@@ -1,26 +1,15 @@
 [gd_scene format=3 uid="uid://wtmojbpjfelb"]
 
 [ext_resource type="Script" uid="uid://b1v6aeesflsrh" path="res://Scenes/MapShips/MapShip.gd" id="1_2mwka"]
+[ext_resource type="Material" uid="uid://bdv072f4agw12" path="res://Shaders/MapShipShader.tres" id="3_hi2nu"]
 [ext_resource type="Resource" uid="uid://d02w2y7dmmv6c" path="res://Resources/Captains/EnemyCaptains/EnemyFireship1.tres" id="3_hup4s"]
-[ext_resource type="Shader" uid="uid://cqgk0egpp8vmb" path="res://Shaders/ShipVisualTest.gdshader" id="4_ql18u"]
-[ext_resource type="Texture2D" uid="uid://c37e3n2syiped" path="res://Assets/ShipTextures/Hull2_Palette.png" id="4_qvo35"]
 [ext_resource type="PackedScene" uid="uid://bhkb6xo1tkk6l" path="res://Scenes/MapShips/ShipTrailLine.tscn" id="5_hi2nu"]
 [ext_resource type="Texture2D" uid="uid://ev8n5tjqls2e" path="res://Assets/ShipTextures/Hull2.png" id="5_qvo35"]
 [ext_resource type="Script" uid="uid://7kme48vf7smt" path="res://Scenes/MapShips/DetectionInstruments/Radar/Radar.gd" id="6_ubqfg"]
 [ext_resource type="Script" uid="uid://bk57mr2q3tq7q" path="res://Scenes/MapShips/DetectionInstruments/Elint/ElintShape.gd" id="7_hi2nu"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7v2kq"]
-resource_local_to_scene = true
-shader = ExtResource("4_ql18u")
-shader_parameter/ShipSize = 0.08
-shader_parameter/shadow_parallax_amount = 0.5
-shader_parameter/palette_texture = ExtResource("4_qvo35")
-shader_parameter/sprite_rotation = -1.57
-shader_parameter/palette_index = 4
-shader_parameter/color_T = 0.01
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_jc744"]
-radius = 14.035668
+radius = 3.5
 
 [sub_resource type="Curve" id="Curve_qvo35"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.6), -4.3688793, 0.0, 0, 0]
@@ -50,7 +39,7 @@ Acceleration = NodePath("Aceleration")
 [node name="ColorRect" type="Sprite2D" parent="." unique_id=1708187202]
 z_index = -2
 texture_filter = 3
-material = SubResource("ShaderMaterial_7v2kq")
+material = ExtResource("3_hi2nu")
 rotation = -1.5708
 texture = ExtResource("5_qvo35")
 
@@ -62,7 +51,6 @@ width = 10.0
 collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ShipBody" unique_id=243368945]
-visible = false
 shape = SubResource("CircleShape2D_jc744")
 
 [node name="Radar" type="Area2D" parent="." unique_id=1177421846]

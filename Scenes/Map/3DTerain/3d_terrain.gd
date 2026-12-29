@@ -34,6 +34,10 @@ class_name DTerain
 @export var dust_Particles : GPUParticles3D
 @export var dust_cloud_Particles : GPUParticles3D
 
+@export_group("Tools")
+@export_file("*.png") var terainTexture : String = ""
+@export_tool_button("Create clutter map") var clutterMap = GenerateClutterData
+
 static var instance : DTerain
 
 var storedSteer : Vector2 = Vector2.ZERO
@@ -49,6 +53,64 @@ var isTopo : bool
 var zoom : float = 45
 var lastLightStage : float = 0
 
+func GenerateClutterData() -> void:
+	var body : StaticBody3D = StaticBody3D.new()
+	add_child(body)
+	#Create collision for each mesh
+	for g : MeshInstance3D in $Node3D.get_children():
+		var mesh = g.mesh
+		var collision : CollisionShape3D = CollisionShape3D.new()
+		collision.shape = mesh.create_trimesh_shape()
+		body.add_child(collision)
+		collision.global_transform = g.global_transform
+	
+	await get_tree().physics_frame
+	var terainImg : Texture2D = load(terainTexture) 	
+	var tx : Image = terainImg.get_image()
+	
+	if (tx.is_compressed()):
+		tx.decompress()
+
+	var dataSize : Vector2 = tx.get_size()
+
+	for x in dataSize.x:
+		for y in dataSize.y:
+			var twoDPos = Vector2((float(x) / dataSize.x), -(float(y) / dataSize.y)) * TopographyMap.SIZE
+			var triDPos = ToTriD(twoDPos)
+			var from = triDPos + Vector3(0, terainHeight, 0)
+			var to =triDPos - Vector3(0, 100, 0) 
+		#	print("From : {0}----------- To : {1}".format([from, to]))
+			var rayResault = raycast_world(from, to)
+
+			
+			var r = tx.get_pixel(x, dataSize.y - y - 1).r
+			#print(rayResault)
+			if (rayResault):
+				var world_height = rayResault.get("position").y
+				var height = world_height / terainHeight
+
+				#Reverse remap
+				height = height * 1.4 - 0.4
+
+				#Reverse normalization
+				var orig_height = height * 0.5 + 0.5
+				tx.set_pixel(x, dataSize.y - y - 1, Color(r, orig_height, 0))
+			else:
+				tx.set_pixel(x, dataSize.y - y - 1, Color(r, 0,0))
+
+	tx.save_png("res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Full_Visual_Data.png")
+	body.queue_free()
+	#cleanup:Terain
+#	body.queue_free()
+	
+func raycast_world(from: Vector3, to: Vector3) -> Dictionary:
+	var space_state = $Node3D.get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	query.collide_with_areas = true
+	query.hit_from_inside = true
+	query.collide_with_bodies = true
+	query.collision_mask = 0xFFFFFFF
+	return space_state.intersect_ray(query)
 #---------------------------------------------------
 func _ready() -> void:
 	instance = self
@@ -128,11 +190,12 @@ func get_mouse_world_position() -> Vector3:
 
 #---------------------------------------------------
 func _physics_process(delta: float) -> void:
-	#if (Engine.is_editor_hint()):
+
+	if (Engine.is_editor_hint()):
 	#	
-	#	camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
-	#	RenderingServer.global_shader_parameter_set("Time", RenderingServer.global_shader_parameter_get("Time") + delta)
-	#	RenderingServer.global_shader_parameter_set("Cloud_Offset", RenderingServer.global_shader_parameter_get("Cloud_Offset") + Vector2(delta * 0.02, delta * 0.02))
+		camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
+		RenderingServer.global_shader_parameter_set("Time", RenderingServer.global_shader_parameter_get("Time") + delta)
+		RenderingServer.global_shader_parameter_set("Cloud_Offset", RenderingServer.global_shader_parameter_get("Cloud_Offset") + Vector2(delta * 0.02, delta * 0.02))
 	var terainRes_f = float(terainRes)
 	terain.position = Vector3(snapped(camPivot.position.x - terainSize / 2.0, terainSize / terainRes_f),0,snapped(camPivot.position.z - terainSize / 2.0, terainSize / terainRes_f))
 	

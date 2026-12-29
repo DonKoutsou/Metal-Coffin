@@ -11,7 +11,7 @@ global uniform sampler2D PathMap: repeat_enable, filter_linear_mipmap;
 
 uniform sampler2D ground_dip: repeat_enable, filter_linear_mipmap;
 global uniform sampler2D TopographyVisualData: repeat_disable, filter_linear_mipmap;
-uniform sampler2D gr : filter_nearest_mipmap, repeat_disable;
+uniform sampler2D gr : filter_linear_mipmap, repeat_disable;
 uniform sampler2D maskgr : filter_linear_mipmap, repeat_disable;
 
 //uniform sampler2D NoiseTexture: repeat_enable, filter_linear_mipmap;  // Add noise texture

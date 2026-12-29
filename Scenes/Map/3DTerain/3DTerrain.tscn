@@ -218,9 +218,10 @@ spotLight = NodePath("CamPivor/CamRotPivot/Camera3D/SpotLight3D")
 rain_Particles = NodePath("CamPivor/GPUParticles3D3")
 dust_Particles = NodePath("CamPivor/WindRotPivot/GPUParticles3D")
 dust_cloud_Particles = NodePath("CamPivor/WindRotPivot/GPUParticles3D2")
+terainTexture = "uid://bee10esrew063"
 
 [node name="CamPivor" type="Node3D" parent="." unique_id=247184554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 834.88635, 118.123, 846.1079)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1299.9109, 284.4529, 20.049355)
 
 [node name="CamRotPivot" type="Node3D" parent="CamPivor" unique_id=416849353]
 
@@ -294,7 +295,7 @@ shadow_caster_mask = 4293935105
 directional_shadow_mode = 0
 
 [node name="TerainMesh" parent="." unique_id=1717089860 instance=ExtResource("14_51go2")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -3230.8, 0, -3230.8)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -2692.3333, 0, -3984.6533)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TerainMesh" unique_id=1802239248]
 cast_shadow = 0
@@ -314,6 +315,7 @@ environment = SubResource("Environment_1vivr")
 [node name="TriDUiMan" parent="." unique_id=27691116 instance=ExtResource("13_xnugn")]
 
 [node name="Node3D" type="Node3D" parent="." unique_id=655524813]
+visible = false
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D" unique_id=2112372681]
 transform = Transform3D(0.99996126, 0.0010854473, 0.00873277, -0.0010337275, 0.99998194, -0.005924831, -0.008739042, 0.0059155743, 0.9999443, 1353.233, 445.28076, -990.305)
@@ -339,11 +341,21 @@ material_override = ExtResource("23_4pghe")
 mesh = ExtResource("25_e6v7q")
 
 [node name="Rock6Lod" type="MeshInstance3D" parent="Node3D" unique_id=458237092]
-transform = Transform3D(17.85, 0, 0, 0, 17.85, 0, 0, 0, 17.85, 1548.4371, -9.462906, -1105.5703)
+transform = Transform3D(-43.459503, 0, 0, 0, 26.174654, 0, 0, 0, 54.074936, 1702.2168, -31.852592, -751.7651)
+material_override = ExtResource("23_4pghe")
+mesh = ExtResource("26_e6v7q")
+
+[node name="Rock6Lod3" type="MeshInstance3D" parent="Node3D" unique_id=361837654]
+transform = Transform3D(13.714999, 0, 0, 0, -6.6101847, -12.0169325, 0, 12.0169325, -6.6101847, 1808.7478, -17.44033, -678.9083)
+material_override = ExtResource("23_4pghe")
+mesh = ExtResource("26_e6v7q")
+
+[node name="Rock6Lod4" type="MeshInstance3D" parent="Node3D" unique_id=1731911247]
+transform = Transform3D(1.4689232, -6.5030313, 15.984505, 13.958364, 0.6843533, -1.682146, 2.4931957e-14, 13.7368555, 7.6508703, 1676.8729, -17.44033, -516.8601)
 material_override = ExtResource("23_4pghe")
 mesh = ExtResource("26_e6v7q")
 
 [node name="Rock6Lod2" type="MeshInstance3D" parent="Node3D" unique_id=877706570]
-transform = Transform3D(6.695359, 0, -16.546743, 16.468515, 1.7336572, 6.663706, 1.6070801, -17.765612, 0.65027773, 821.8425, -1.3683548, -654.064)
+transform = Transform3D(36.335445, 1.8211783, -7.1337914, 14.982921, 1.7917458, 17.139837, 3.5530074, -26.180336, 0.6767802, 783.95514, -12.308609, -621.57715)
 material_override = ExtResource("23_4pghe")
 mesh = ExtResource("26_e6v7q")

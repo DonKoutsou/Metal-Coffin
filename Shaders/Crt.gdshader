@@ -309,9 +309,9 @@ void fragment(){
 	}
 	else{
 		vec2 mask_pos = floor(pos * res);
-		COLOR.rgb = Tri(pos) * Mask(mask_pos);
-		
-		COLOR.rgb -= sin(pos.y * 800.0) * scanlines_opacity2;
+		//COLOR.rgb = Tri(pos) * Mask(mask_pos);
+		COLOR.rgb = Tri(pos);
+		COLOR.rgb -= sin(pos.x * res.x * 2.0) * scanlines_opacity2;
 		//COLOR.rgb = Tri(pos);
 		vec2 look = pos;
 		float scanline_mask = stripes(pos);

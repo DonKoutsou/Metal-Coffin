@@ -50,7 +50,11 @@ float remap(float value, float in_min, float in_max, float out_min, float out_ma
 void vertex() {
 	wUv = ((vec2(VERTEX.x, VERTEX.z)) * NoiseScale) * 0.001 + of;
 	
-	orig_height = texture(TopographyVisualData, wUv).r;
+	vec3 heightT = texture(TopographyVisualData, wUv).rgb;
+	orig_height = heightT.r;
+	
+	float clutterHeight = heightT.g;
+	orig_height = max(orig_height, clutterHeight);
 	
 	height = (orig_height - 0.5) * 2.0;
 	height = remap(height, - 0.4, 1.0, 0.0, 1.0);

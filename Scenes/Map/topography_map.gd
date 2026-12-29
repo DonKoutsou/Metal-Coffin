@@ -5,13 +5,14 @@ class_name TopographyMap
 
 
 ##Resolution of the texture used to recover data from
-const GROUND_TEXTURE_RESOLUTION : int = 1024
+const GROUND_TEXTURE_RESOLUTION : int = 512
 ##Size of map
 const SIZE : Vector2 = Vector2(12000,12000)
 ##Data texture
 @export var DataTextureFile : Texture2D
 
 static var HeightData : PackedByteArray
+static var clutterData : PackedByteArray
 static var Mat : ShaderMaterial
 
 static func SetData(data : Texture2D) -> void:
@@ -21,7 +22,7 @@ static func SetData(data : Texture2D) -> void:
 		DataTexture.decompress()
 	DataTexture.resize(GROUND_TEXTURE_RESOLUTION, GROUND_TEXTURE_RESOLUTION, Image.INTERPOLATE_BILINEAR)
 	DataTexture.clear_mipmaps()
-	DataTexture.convert(Image.FORMAT_R8)
+#	DataTexture.convert(Image.FORMAT_RG8)
 	HeightData = DataTexture.get_data()
 
 static func GetSizeModif() -> float:
@@ -39,9 +40,10 @@ func _ready() -> void:
 	var DataTexture = DataTextureFile.get_image()
 	if (DataTexture.is_compressed()):
 		DataTexture.decompress()
+		
 	DataTexture.resize(GROUND_TEXTURE_RESOLUTION, GROUND_TEXTURE_RESOLUTION, Image.INTERPOLATE_BILINEAR)
 	DataTexture.clear_mipmaps()
-	DataTexture.convert(Image.FORMAT_R8)
+#	DataTexture.convert(Image.FORMAT_RG8)
 	HeightData = DataTexture.get_data()
 	Mat = material
 
@@ -94,7 +96,8 @@ static func GetGradientAtGlobalPosition(pos : Vector2) -> Vector2:
 		var WrapedY = wrap((Normalisedy * GROUND_TEXTURE_RESOLUTION) + g.y, 0, GROUND_TEXTURE_RESOLUTION)
 		var PixelCoords = Vector2i(WrapedX, WrapedY)
 		
-		var Alt = HeightData[PixelCoords.y * GROUND_TEXTURE_RESOLUTION + PixelCoords.x] / 255.0
+		var coords = (PixelCoords.y * GROUND_TEXTURE_RESOLUTION + PixelCoords.x) * 2
+		var Alt = HeightData[coords] / 255.0
 		#Bring to -1/1 range
 		var RangedAlt = (Alt - 0.5) * 2.0
 		Altitudes.append(RangedAlt)
@@ -104,7 +107,7 @@ static func GetGradientAtGlobalPosition(pos : Vector2) -> Vector2:
 	return Grad
 
 #-----------------------------------------------------------------------------------------------------------------
-static func GetAltitudeAtGlobalPosition(pos: Vector2) -> float:
+static func GetAltitudeAtGlobalPosition(pos: Vector2, include_clutter : bool = false) -> float:
 	var cell_size := (SIZE.x) / GROUND_TEXTURE_RESOLUTION
 
 	var pixel := Vector2i(
@@ -112,14 +115,18 @@ static func GetAltitudeAtGlobalPosition(pos: Vector2) -> float:
 		floori(pos.y / cell_size)
 	)
 
-	return GetAltitudeAtPixel(pixel)
+	return GetAltitudeAtPixel(pixel, include_clutter)
 
 #-----------------------------------------------------------------------------------------------------------------
-static func GetAltitudeAtPixel(pixel: Vector2i) -> float:
+static func GetAltitudeAtPixel(pixel: Vector2i, include_clutter : bool) -> float:
 	var x := posmod(pixel.x, GROUND_TEXTURE_RESOLUTION)
 	var y := posmod(pixel.y, GROUND_TEXTURE_RESOLUTION)
 
-	var alt := HeightData[y * GROUND_TEXTURE_RESOLUTION + x] / 255.0
+	var coords = (y * GROUND_TEXTURE_RESOLUTION + x) * 2
+	var alt := HeightData[coords] / 255.0
+	if (include_clutter):
+		var clutteralt := HeightData[coords + 1] / 255.0
+		alt = max(alt, clutteralt)
 
 	var ranged_alt := (alt - 0.5) * 2.0
 	ranged_alt = Helper.mapf(ranged_alt, -0.4, 1, 0, 1)
@@ -199,7 +206,7 @@ static func Trace(radar_pos: Vector2,radar_height: float,ship_pos: Vector2,ship_
 
 		# Ignore cells touched over zero distance
 		if trace_exit > trace_enter:
-			var terrain_height := GetAltitudeAtPixel(cell)
+			var terrain_height := GetAltitudeAtPixel(cell, false)
 
 			var enter_height := lerpf(radar_height, ship_height, trace_enter)
 

@@ -29,6 +29,5 @@ script = ExtResource("6_bglly")
 txFile = "uid://bhlgeictwnfyl"
 CardName = "Bash"
 Energy = 5
-AllowDuplicates = true
 OnUseModules = Array[ExtResource("2_6sfhm")]([SubResource("Resource_rnijg")])
 UseConditions = Array[int]([4])

@@ -14,8 +14,9 @@ class_name ShipCamera
 @export var ClickSound : AudioStreamPlayer
 @export var UIEventHandle : UIEventHandler
 @export var NoiseNormalTexture : NoiseTexture2D
+@export var windDir_part : GPUParticles2D
 static var MinZoom = 0.3
-static var MaxZoom = 5.0
+static var MaxZoom = 8.0
 static var ZoomSwitchStage = 3.0
 
 static var Instance : ShipCamera
@@ -48,7 +49,7 @@ func _ready() -> void:
 	UIEventHandle.XDialMoved.connect(MoveCameraX)
 	UIEventHandle.TopoPressed.connect(ToggleTopo)
 	
-	var mat : ParticleProcessMaterial = $GPUParticles2D.process_material
+	var mat : ParticleProcessMaterial = windDir_part.process_material
 	mat.direction = Vector3(WeatherMan.WindDirection.x, WeatherMan.WindDirection.y, 0)
 	mat.initial_velocity_min = (WeatherMan.WindSpeed / WeatherManage.MAX_WIND_SPEED) * 2000 #Range it from 0 to 2
 	mat.initial_velocity_max = (WeatherMan.WindSpeed / WeatherManage.MAX_WIND_SPEED) * 2000 #Range it from 0 to 2
@@ -104,7 +105,7 @@ func UpdateZoom(Zoom : Vector2) -> void:
 	#ZoomChanged.emit(Zoom.x)
 	_UpdateMapGridVisibility()
 	UpdateCameraPos(Vector2.ZERO, false)
-	var mat : ParticleProcessMaterial = $GPUParticles2D.process_material
+	var mat : ParticleProcessMaterial = windDir_part.process_material
 	#mat.emission_box_extents = Vector3(640, 360, 1) / Zoom.x
 	mat.scale_min = lerp(1.5, 0.1, Zoom.x)
 	mat.scale_max = lerp(1.5, 0.1, Zoom.x)
@@ -118,7 +119,7 @@ func ForceZoom(Zoom : Vector2) -> void:
 	get_tree().call_group("ZoomAffected", "UpdateCameraZoom", Zoom.x)
 	#ZoomChanged.emit(Zoom.x)
 	_UpdateMapGridVisibility()
-	var mat : ParticleProcessMaterial = $GPUParticles2D.process_material
+	var mat : ParticleProcessMaterial = windDir_part.process_material
 	#mat.emission_box_extents = Vector3(640, 360, 1) / Zoom.x
 	mat.scale_min = lerp(2.0, 0.1, Zoom.x)
 	mat.scale_max = lerp(2.0, 0.1, Zoom.x)
@@ -181,7 +182,7 @@ func _UpdateMapGridVisibility():
 			Grid.show()
 		MapGridTween.finished.connect(C.hide)
 		MapGridTween.finished.connect(Ground.hide)
-		
+		MapGridTween.finished.connect(windDir_part.show)	
 		
 		GridShowing = true
 	
@@ -208,6 +209,7 @@ func _UpdateMapGridVisibility():
 				GridTween = create_tween()
 				GridTween.tween_property(Grid, "modulate", Color(1,1,1,0), 0.5)
 				GridTween.finished.connect(Grid.hide)
+				GridTween.finished.connect(windDir_part.hide)
 			GridShowing = false
 
 func MoveCameraY(value : float) -> void:
@@ -278,7 +280,7 @@ func _physics_process(delta: float) -> void:
 		CloudOffset += WeatherMan.WindDirection * (SimulationManager.SimSpeed() / 10000)
 		cloudNoise.offset.z += delta * SimulationManager.SimSpeed() / 10
 		RenderingServer.global_shader_parameter_set("Cloud_Offset", CloudOffset)
-		var mat : ParticleProcessMaterial = $GPUParticles2D.process_material
+		var mat : ParticleProcessMaterial = windDir_part.process_material
 		mat.direction = Vector3(WeatherMan.WindDirection.x, WeatherMan.WindDirection.y, 0)
 		mat.initial_velocity_min = (WeatherMan.WindSpeed / WeatherManage.MAX_WIND_SPEED) * 2000 #Range it from 0 to 2
 		mat.initial_velocity_max = (WeatherMan.WindSpeed / WeatherManage.MAX_WIND_SPEED) * 2000 #Range it from 0 to 2

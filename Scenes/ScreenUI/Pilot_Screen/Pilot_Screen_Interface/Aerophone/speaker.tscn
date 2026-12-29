@@ -60,7 +60,7 @@ offset_left = 20.0
 offset_top = -118.0
 offset_right = 60.0
 offset_bottom = -78.0
-rotation = -3.2945587e-05
+rotation = 0.002800747
 pivot_offset = Vector2(40, 20)
 script = ExtResource("1_mivq8")
 SoundFileList = Dictionary[int, ExtResource("2_4mixu")]({
@@ -77,7 +77,7 @@ SoundFileList = Dictionary[int, ExtResource("2_4mixu")]({
 10: SubResource("Resource_d63sn"),
 11: SubResource("Resource_ha8d1")
 })
-phase_offset = 4.623606083212692
+phase_offset = 5.132179082440411
 max_rotation = 0.003
 L = NodePath("Light")
 
@@ -88,6 +88,7 @@ offset_top = 32.0
 offset_right = 138.0
 offset_bottom = 330.0
 scale = Vector2(0.7, 0.7)
+mouse_filter = 2
 texture = ExtResource("13_xhvq3")
 expand_mode = 1
 flip_h = true
@@ -107,9 +108,17 @@ offset_right = 80.5
 offset_bottom = 168.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("13_xhvq3")
 expand_mode = 1
 flip_h = true
+
+[node name="Control" type="Control" parent="TextureRect/TextureRect2" unique_id=1275178493]
+anchors_preset = 0
+offset_left = 25.273094
+offset_top = 124.16055
+offset_right = 135.2758
+offset_bottom = 279.68024
 
 [node name="Light" parent="." unique_id=1806660906 instance=ExtResource("15_3b7e2")]
 layout_mode = 0
@@ -119,4 +128,4 @@ offset_right = 69.0
 offset_bottom = 163.0
 scale = Vector2(0.422, 0.422)
 
-[connection signal="gui_input" from="TextureRect" to="." method="_on_texture_rect_gui_input"]
+[connection signal="gui_input" from="TextureRect/TextureRect2/Control" to="." method="_on_texture_rect_gui_input"]

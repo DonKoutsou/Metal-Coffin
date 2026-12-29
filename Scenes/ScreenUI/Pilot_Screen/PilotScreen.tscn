@@ -37,6 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://lhupseg00i2j" path="res://Assets/UIPiecies/Screen/SidePanels/Left.png" id="28_188si"]
 [ext_resource type="PackedScene" uid="uid://dmmhk1exrryca" path="res://Scenes/ScreenUI/Pilot_Screen/Pilot_Screen_Interface/ControlledShipUI/ControlledShipSelection.tscn" id="28_hc833"]
 [ext_resource type="PackedScene" uid="uid://7ijgqxojpl66" path="res://Scenes/ScreenUI/Chain.tscn" id="30_8mt3t"]
+[ext_resource type="Script" uid="uid://bb50cpaqxbdlm" path="res://Scenes/ScreenUI/Pilot_Screen/PilotInterfaceOrganiser.gd" id="32_grh8x"]
 
 [node name="PilotScreen" type="Control" unique_id=1109053421 node_paths=PackedStringArray("mapMarkerControls", "thrust", "elevationThrust", "steer", "pilotScreenSet", "SonarUI", "RadarUI", "speedSimulationButton", "pauseSimulationButton", "ControlledShipSelector", "landButton", "hatchButton", "regroupButton", "inventoryButton", "zoomDial", "yDial", "xDial", "missileUI")]
 texture_filter = 2
@@ -101,40 +102,6 @@ position = Vector2(1003.99994, -35)
 scale = Vector2(0.757, 0.8)
 frame_progress = 0.96041
 frequency = 40.0
-
-[node name="InputScroll" type="ScrollContainer" parent="." unique_id=456856989]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_left = -274.0
-grow_vertical = 2
-horizontal_scroll_mode = 3
-vertical_scroll_mode = 3
-script = ExtResource("6_q2jn7")
-metadata/_custom_type_script = "uid://bcrnrsyr12m2a"
-
-[node name="VBoxContainer" type="VBoxContainer" parent="InputScroll" unique_id=986818194]
-layout_mode = 2
-theme_override_constants/separation = 0
-
-[node name="Sonar" parent="InputScroll/VBoxContainer" unique_id=1555836270 instance=ExtResource("11_jqinv")]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Radar" parent="InputScroll/VBoxContainer" unique_id=677540140 instance=ExtResource("8_55hur")]
-layout_mode = 2
-
-[node name="MapMarkerControls" parent="InputScroll/VBoxContainer" unique_id=329577773 instance=ExtResource("9_yjfdw")]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Missile Tab" parent="InputScroll/VBoxContainer" unique_id=1968593876 instance=ExtResource("7_ojc6g")]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="ControledShipSelector" parent="InputScroll/VBoxContainer" unique_id=397832360 instance=ExtResource("28_hc833")]
-layout_mode = 2
-size_flags_vertical = 3
 
 [node name="SpeedSimulation" type="TextureButton" parent="." unique_id=1938511727 groups=["Buttons2"]]
 layout_mode = 1
@@ -578,6 +545,47 @@ scale = Vector2(0.7198156, 0.8739407)
 position = Vector2(41, 601.8287)
 rotation = -4.712389
 scale = Vector2(0.7198156, 0.8739407)
+
+[node name="InputScroll" type="ScrollContainer" parent="." unique_id=456856989]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -274.0
+grow_vertical = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+script = ExtResource("6_q2jn7")
+metadata/_custom_type_script = "uid://bcrnrsyr12m2a"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InputScroll" unique_id=986818194]
+layout_mode = 2
+theme_override_constants/separation = 0
+script = ExtResource("32_grh8x")
+
+[node name="Sonar" parent="InputScroll/VBoxContainer" unique_id=1555836270 instance=ExtResource("11_jqinv")]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="Radar" parent="InputScroll/VBoxContainer" unique_id=677540140 instance=ExtResource("8_55hur")]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="MapMarkerControls" parent="InputScroll/VBoxContainer" unique_id=329577773 instance=ExtResource("9_yjfdw")]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="Missile Tab" parent="InputScroll/VBoxContainer" unique_id=1968593876 instance=ExtResource("7_ojc6g")]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="ControledShipSelector" parent="InputScroll/VBoxContainer" unique_id=397832360 instance=ExtResource("28_hc833")]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
 
 [node name="Chain" parent="." unique_id=1069143228 instance=ExtResource("30_8mt3t")]
 position = Vector2(88, -1)

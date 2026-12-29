@@ -5,7 +5,7 @@
 [resource]
 shader = ExtResource("1_wo0vq")
 shader_parameter/res = Vector2(1280, 720)
-shader_parameter/mask_type = 1
+shader_parameter/mask_type = 3
 shader_parameter/vignette_strength = 0.40999999083568
 shader_parameter/vignette_spread = 0.53999998792992
 shader_parameter/vignette_harshness = 21.42999952472196
@@ -16,10 +16,10 @@ shader_parameter/color_offset_multiplier = 0.002000000095
 shader_parameter/hardScan = -1.0
 shader_parameter/hardPix = -4.0
 shader_parameter/warp = Vector2(14.705, 13.505)
-shader_parameter/maskDark = 1.0
+shader_parameter/maskDark = 0.0570000027075
 shader_parameter/maskLight = 1.6650000315875
-shader_parameter/scanlines_opacity = 0.0050000002375
-shader_parameter/scanlines_opacity2 = 0.02000000095
+shader_parameter/scanlines_opacity = 0.02000000095
+shader_parameter/scanlines_opacity2 = 0.0250000011875
 shader_parameter/scanlines_speed = 0.3999999910592
 shader_parameter/scanline_thickness = 0.40999999083568
 shader_parameter/scanlines_spacing = 0.30000001192093

@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://056ui1umqqh0" path="res://Scenes/EventHandlers/ShipControllerEventHandler.tres" id="2_1kjib"]
 [ext_resource type="Resource" uid="uid://daboq4ltk4k55" path="res://Scenes/EventHandlers/DroneDockEventH.tres" id="3_cgsst"]
 [ext_resource type="FontFile" uid="uid://ble63qtuapau3" path="res://MetalEngineBase/Fonts/digital-7.ttf" id="3_qsb3g"]
+[ext_resource type="AudioStream" uid="uid://bs7algrkaxlxb" path="res://Assets/Sounds/button_02.wav" id="4_qp2m5"]
 [ext_resource type="Texture2D" uid="uid://bny1oykcpqi13" path="res://Assets/UIPiecies/Screen/selector_FullQuality.png" id="4_v8l7p"]
 [ext_resource type="FontFile" uid="uid://dpimg5va4xy40" path="res://MetalEngineBase/Fonts/P22 Typewriter Regular.ttf" id="6_6xqx0"]
 [ext_resource type="StyleBox" uid="uid://c5x3vcw8x46rj" path="res://MetalEngineBase/Theme/Buttons/ButtonRed.tres" id="6_8snke"]
@@ -13,8 +14,9 @@
 [ext_resource type="StyleBox" uid="uid://cim71fta6nvsv" path="res://MetalEngineBase/Theme/Buttons/ButtonGreen_Pressed.tres" id="9_6xqx0"]
 [ext_resource type="StyleBox" uid="uid://bvwu33dvi8506" path="res://MetalEngineBase/Theme/Buttons/ButtonRed_Pressed.tres" id="9_hcfy2"]
 [ext_resource type="Script" uid="uid://bcrnrsyr12m2a" path="res://MetalEngineBase/Utils/InputScroll.gd" id="12_h5vnd"]
+[ext_resource type="Texture2D" uid="uid://cyvpeptln5x1w" path="res://Assets/UIPiecies/Screen/Handle_Small.png" id="14_hcfy2"]
 
-[node name="ControledShipSelector" type="Control" unique_id=397832360 node_paths=PackedStringArray("captainLabel", "captainHullLabel", "captainFuelLabel", "droneLabel")]
+[node name="ControledShipSelector" type="Control" unique_id=397832360 node_paths=PackedStringArray("captainLabel", "captainHullLabel", "captainFuelLabel", "droneLabel", "move_handle")]
 custom_minimum_size = Vector2(274, 157)
 custom_maximum_size = Vector2(274, 157)
 layout_mode = 3
@@ -29,6 +31,7 @@ offset_right = 137.0
 offset_bottom = 57.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 script = ExtResource("1_5p1jf")
 captainLabel = NodePath("VBoxContainer/HBoxContainer/CaptainName")
 captainHullLabel = NodePath("VBoxContainer/HBoxContainer2/CaptainHull")
@@ -36,6 +39,8 @@ captainFuelLabel = NodePath("VBoxContainer/HBoxContainer2/CaptainFuel")
 droneLabel = NodePath("InputScroll/Captains")
 controllerEventHandler = ExtResource("2_1kjib")
 droneDockEventHandler = ExtResource("3_cgsst")
+move_handle = NodePath("NinePatchRect3")
+clickSound = ExtResource("4_qp2m5")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1397458096]
 layout_mode = 1
@@ -181,6 +186,16 @@ theme_override_fonts/font = ExtResource("3_qsb3g")
 theme_override_font_sizes/font_size = 16
 text = "Craden"
 autowrap_mode = 2
+
+[node name="NinePatchRect3" type="TextureRect" parent="." unique_id=455939051]
+layout_mode = 0
+offset_left = 262.5
+offset_top = 1.5
+offset_right = 286.5
+offset_bottom = 156.5
+mouse_filter = 0
+texture = ExtResource("14_hcfy2")
+expand_mode = 1
 
 [connection signal="pressed" from="BeforeCaptain" to="." method="_on_before_captain_pressed"]
 [connection signal="pressed" from="AfterCaptain" to="." method="_on_after_captain_pressed"]

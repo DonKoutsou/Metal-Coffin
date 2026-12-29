@@ -217,8 +217,10 @@ func _ready() -> void:
 		$PanelContainer/Label.text = "Storm Level : {0}".format([stormLevel])
 		WindAdvantage = randf_range(-1, 1)
 	
-	var Mat = $Ground.material as ShaderMaterial
-	Mat.set_shader_parameter("offset", Vector2(randf_range(-100, 100), randf_range(-100, 100)))
+	
+func SetGroundOffset(offset : Vector2) -> void:
+	var Mat : ShaderMaterial = $Ground.material
+	Mat.set_shader_parameter("offset" ,offset / 3000)
 ##----------------------------------------------------------------------##
 func _exit_tree() -> void:
 	MusicManager.GetInstance().SwitchMusic(false)
@@ -2103,7 +2105,7 @@ func CreateShipVisuals(BattleS : BattleShipStats, Friendly : bool) -> CardFightS
 	ShipVisuals.ActionUnhovered.connect(ShipActionUnhovered)
 	
 	ShipVisuals.SetStats(BattleS, Friendly)
-	
+	ShipVisuals.position.x = get_viewport_rect().size.x / 2.0
 	if (Friendly):
 		PlayerShipVisualPlecement.add_child(ShipVisuals)
 		BattleS.EnergyChanged.connect(EnergyUpdated)

@@ -96,7 +96,7 @@ func  _ready() -> void:
 		MapPointerManager.GetInstance().AddShip(self, false)
 	
 	if (!Patrol and !Convoy):
-		CurrentLandAltitude = TopographyMap.GetAltitudeAtGlobalPosition(global_position)
+		CurrentLandAltitude = TopographyMap.GetAltitudeAtGlobalPosition(global_position, true)
 		UpdateAltitude(CurrentLandAltitude)
 		RadarShape.Landed = true
 

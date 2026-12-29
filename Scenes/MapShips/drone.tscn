@@ -16,7 +16,6 @@
 [ext_resource type="Resource" uid="uid://33sxgbk0di7b" path="res://Resources/Items/ShipParts/FuelTank/HeavyFuelTank/FT-500.tres" id="10_o0thl"]
 [ext_resource type="Resource" uid="uid://bihbbkeg0k2sc" path="res://Resources/Cards/Extringuish.tres" id="11_e2mx5"]
 [ext_resource type="Resource" uid="uid://f8x3cqxrqo6s" path="res://Resources/Items/Ammo/Flares.tres" id="12_kp2wg"]
-[ext_resource type="Shader" uid="uid://cqgk0egpp8vmb" path="res://Shaders/ShipVisualTest.gdshader" id="13_2ygm8"]
 [ext_resource type="Resource" uid="uid://cnrek2mbia331" path="res://Resources/Items/Ammo/ProxyFuseAmmoMagazine100mm.tres" id="13_8huau"]
 [ext_resource type="Script" uid="uid://5xjgi2kvis2v" path="res://Scenes/MapShips/DetectionInstruments/Radar/Player_Radar.gd" id="16_2ygm8"]
 [ext_resource type="Script" uid="uid://bwvnvc0jhwiwu" path="res://Scenes/MapShips/DetectionInstruments/Elint/PlayerElintShape.gd" id="17_25k7t"]
@@ -130,15 +129,6 @@ ShipCallsign = "P1"
 StartingItems = Array[ExtResource("7_lb1bt")]([ExtResource("8_03i86"), ExtResource("9_06s8f"), ExtResource("9_06s8f"), ExtResource("10_o0thl"), SubResource("Resource_lb1bt"), SubResource("Resource_lb1bt"), SubResource("Resource_lb1bt"), ExtResource("12_kp2wg"), ExtResource("12_kp2wg"), ExtResource("12_kp2wg"), ExtResource("13_8huau"), ExtResource("13_8huau"), ExtResource("13_8huau")])
 ProvidingFunds = 25000
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_25k7t"]
-resource_local_to_scene = true
-shader = ExtResource("13_2ygm8")
-shader_parameter/ShipSize = 0.08
-shader_parameter/shadow_parallax_amount = 0.5
-shader_parameter/sprite_rotation = -1.57
-shader_parameter/palette_index = 1
-shader_parameter/color_T = 0.1
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_vq5gh"]
 resource_local_to_scene = true
 radius = 150.0
@@ -157,9 +147,6 @@ MissileD = NodePath("MissileDock")
 Cpt = SubResource("Resource_2ygm8")
 SonarShape = NodePath("Sonar")
 Dock = NodePath("DroneDock")
-
-[node name="ColorRect" parent="." index="1" unique_id=1708187202]
-material = SubResource("ShaderMaterial_25k7t")
 
 [node name="Radar" parent="." index="3" unique_id=1177421846]
 script = ExtResource("16_2ygm8")

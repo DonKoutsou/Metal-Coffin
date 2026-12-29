@@ -6,6 +6,7 @@ global uniform sampler2D TopographyVisualData: repeat_disable, filter_linear_mip
 global uniform sampler2D RegionVisualData: repeat_disable, filter_nearest_mipmap;
 uniform sampler2D pattern : repeat_enable ,filter_nearest_mipmap;
 uniform sampler2D grad : filter_nearest_mipmap;
+uniform sampler2D clutter_grad : filter_nearest_mipmap;
 uniform float RegionVis : hint_range(0.0, 1.0, 0.1);
 uniform float PatternSize : hint_range(0.0, 1.0, 0.001);
 uniform float PatternsScrollSpeed : hint_range(0.0, 1.0, 0.1);
@@ -17,9 +18,9 @@ uniform int colors : hint_range(1, 32);
 
 
 const vec3 magic = vec3(
-    0.06711056,
-    0.00583715,
-    52.9829189
+	0.06711056,
+	0.00583715,
+	52.9829189
 );
 
 
@@ -34,16 +35,18 @@ void fragment()
 	
 	//vec2 pixelCoord = floor(uv * DitherSize);
 	//float dither = fract(
-	    //52.9829189 * fract(
-	        //dot(pixelCoord, vec2(0.06711056, 0.00583715))
-	    //)
+		//52.9829189 * fract(
+			//dot(pixelCoord, vec2(0.06711056, 0.00583715))
+		//)
 	//);
-	
-	float height = 1.0 - texture(TopographyVisualData, uv).r;
-
+	vec3 heightT = texture(TopographyVisualData, uv).rgb;
+	float height = 1.0 - heightT.r;
+	float clutter = heightT.g;
 	// Sample the screen pixel
 	vec4 n = texture(grad, vec2(height, 0.0));
-
+	vec4 cluttern = texture(clutter_grad, vec2(1.0 - clutter, 0.0));
+	n = mix(n, cluttern, min(1.0, clutter * 20.0));
+	
 	float regionMask = 1.0 - height;
 	regionMask = clamp(regionMask - 0.3, 0.0, 1.0);
 	regionMask = clamp(regionMask * 500.0, 0.0, 1.0);

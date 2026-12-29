@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cvjx6yhssr224" path="res://Scenes/ScreenUI/Pilot_Screen/Pilot_Screen_Interface/Aerophone/Aerosonal_Line.gd" id="1_u0q8c"]
 [ext_resource type="Resource" uid="uid://056ui1umqqh0" path="res://Scenes/EventHandlers/ShipControllerEventHandler.tres" id="2_6e8xg"]
 [ext_resource type="Resource" uid="uid://daboq4ltk4k55" path="res://Scenes/EventHandlers/DroneDockEventH.tres" id="3_fw736"]
+[ext_resource type="AudioStream" uid="uid://bs7algrkaxlxb" path="res://Assets/Sounds/button_02.wav" id="4_h5qfi"]
 [ext_resource type="Texture2D" uid="uid://d06m2rqiyiblu" path="res://Assets/UIPiecies/Screen/Buttons/Nob22.png" id="6_8d64h"]
 [ext_resource type="PackedScene" uid="uid://b7cgarcbvixw6" path="res://Scenes/ScreenUI/Pilot_Screen/Pilot_Screen_Interface/Aerophone/speaker.tscn" id="6_jiwdy"]
 [ext_resource type="Texture2D" uid="uid://tn4p1eepg00y" path="res://Assets/UIPiecies/Screen/Buttons/Nob02.png" id="7_kirju"]
@@ -11,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://btrnh54oejepk" path="res://Assets/UIPiecies/Screen/Aero_FullQuality.png" id="9_1kri6"]
 [ext_resource type="Texture2D" uid="uid://cskwjttsnhtat" path="res://Assets/UIPiecies/Screen/MedCap_FullQuality.png" id="10_8d64h"]
 [ext_resource type="BitMap" uid="uid://c2ivt2vwjpttm" path="res://Assets/UIPiecies/Screen/Buttons/NobMask2.png" id="11_h5qfi"]
+[ext_resource type="Texture2D" uid="uid://vhfchowoo4b0" path="res://Assets/UIPiecies/Screen/Handle.png" id="12_kirju"]
 
 [sub_resource type="Gradient" id="Gradient_ioad0"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -39,7 +41,7 @@ seamless_blend_skirt = 1.0
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4wgxe"]
 light_mode = 1
 
-[node name="Aerophone" type="Control" unique_id=1555836270 node_paths=PackedStringArray("lineContainer", "gainLabel", "radioSpeaker", "cap", "ModeButton")]
+[node name="Aerophone" type="Control" unique_id=1555836270 node_paths=PackedStringArray("lineContainer", "gainLabel", "radioSpeaker", "cap", "ModeButton", "move_handle")]
 custom_minimum_size = Vector2(274, 250)
 custom_maximum_size = Vector2(274, 250)
 layout_mode = 3
@@ -49,11 +51,12 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -129.5
-offset_top = -88.0
+offset_top = -125.0
 offset_right = 144.5
-offset_bottom = 88.0
+offset_bottom = 125.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 script = ExtResource("1_5vs2h")
 lineContainer = NodePath("AeroSonarLine")
 gainLabel = NodePath("AeroSonarLine/Label")
@@ -63,6 +66,8 @@ BaseGrad = SubResource("GradientTexture2D_8d64h")
 ModeButton = NodePath("Mode")
 controllerEventHandler = ExtResource("2_6e8xg")
 droneDockEventHandler = ExtResource("3_fw736")
+move_handle = NodePath("NinePatchRect3")
+clickSound = ExtResource("4_h5qfi")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1747191927]
 layout_mode = 1
@@ -156,9 +161,18 @@ offset_left = -6.5
 offset_top = -106.0
 offset_right = 33.5
 offset_bottom = -66.0
-rotation = 0.0025554202
+rotation = 0.0005910984
 frequency = 15.0
-phase_offset = 3.749396737811339
+phase_offset = 4.105641763381426
+
+[node name="NinePatchRect3" type="TextureRect" parent="." unique_id=1541291498]
+layout_mode = 0
+offset_left = 262.5
+offset_right = 286.5
+offset_bottom = 250.0
+mouse_filter = 0
+texture = ExtResource("12_kirju")
+expand_mode = 1
 
 [connection signal="toggled" from="Mode" to="." method="_on_mode_toggled"]
 [connection signal="RangeSnappedChanged" from="DroneGas" to="." method="_on_gein_control_range_snapped_changed"]

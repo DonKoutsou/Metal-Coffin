@@ -125,12 +125,12 @@ func Update(delta: float, _unaffectedDelta : float) -> void:
 		Crosswind.emit(abs(frontDot))
 		
 	if (SimulationManager.IsPaused()):
-		#for g in TrailLines:
-			#g.call_deferred("UpdateProjected", 0, Altitude / 10000.0)
+		for g in TrailLines:
+			g.call_deferred("UpdateProjected", 0, Altitude / 10000.0)
 		return
 	
-	#for g in TrailLines:
-		#g.call_deferred("UpdateProjected", delta, Altitude / 10000.0)
+	for g in TrailLines:
+		g.call_deferred("UpdateProjected", delta, Altitude / 10000.0)
 	
 	RadarShape.EvaluateRadarTargets(Altitude)
 	

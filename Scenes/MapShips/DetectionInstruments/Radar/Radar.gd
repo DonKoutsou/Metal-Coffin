@@ -38,10 +38,12 @@ func UpdateVizRange():
 	if (!Working):
 		NewRange = MapShip.BASE_SHIP_VIZ * VisualRangePenalty * stormP
 	else:
-		NewRadarRange = max(0.0 * VisualRangePenalty, RadarStat.GetCurrentValue(true)) * stormP
-		NewRange = max(MapShip.BASE_SHIP_VIZ * VisualRangePenalty, VisStat.GetCurrentValue(true)) * stormP
+		NewRadarRange = max(0.0, RadarStat.GetCurrentValue(true)) * stormP
+		#Get either base "visual" range affected by day night. Or range from instruments
+		NewRange = max(MapShip.BASE_SHIP_VIZ * VisualRangePenalty, VisStat.GetPartCurrentValue()) * stormP
+
 	NewRange = roundi(NewRange)
-	
+		
 	if (CurrentRadarRange != NewRadarRange):
 		CurrentRadarRange = NewRadarRange
 		RadarRangeChanged.emit()

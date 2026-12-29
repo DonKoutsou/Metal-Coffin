@@ -62,7 +62,7 @@ scale_curve = SubResource("CurveTexture_s53x3")
 color = Color(1, 1, 1, 0.14509805)
 color_ramp = SubResource("GradientTexture1D_h7q0i")
 
-[node name="ShipCamera" type="Camera2D" unique_id=1015760443 node_paths=PackedStringArray("Background", "Grid", "C", "Ground", "heightBlud", "GroundMap", "WeatherMan", "ClickSound") groups=["Clock"]]
+[node name="ShipCamera" type="Camera2D" unique_id=1015760443 node_paths=PackedStringArray("Background", "Grid", "C", "Ground", "heightBlud", "GroundMap", "WeatherMan", "ClickSound", "windDir_part") groups=["Clock"]]
 zoom = Vector2(0.3, 0.3)
 process_callback = 0
 position_smoothing_speed = 20.0
@@ -79,6 +79,7 @@ WeatherMan = NodePath("WeatherManager")
 ClickSound = NodePath("AudioStreamPlayer")
 UIEventHandle = ExtResource("2_pbaxl")
 NoiseNormalTexture = ExtResource("3_1djom")
+windDir_part = NodePath("GPUParticles2D")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=743845539]
 stream = ExtResource("23_aktxw")
@@ -98,7 +99,6 @@ offset_right = 300.0
 offset_bottom = 300.0
 
 [node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1628586935]
-visible = false
 z_index = 2
 material = ExtResource("6_5ixku")
 layout_mode = 1
@@ -109,6 +109,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Clouds" parent="." unique_id=1737849489 instance=ExtResource("5_ph7p1")]
+visible = false
 offset_left = -300.0
 offset_top = -300.0
 offset_right = 300.0

@@ -1,4 +1,4 @@
-extends Control
+extends BasePilotScreenInterface
 
 class_name MapMarkerControls
 
@@ -11,6 +11,7 @@ var Working = false
 
 #-------------------------------------------------------
 func _ready() -> void:
+	move_handle.gui_input.connect(HandleInput)
 	EventHandler.MapMarkerCustomOffset.connect(CustomOffset)
 
 #-------------------------------------------------------

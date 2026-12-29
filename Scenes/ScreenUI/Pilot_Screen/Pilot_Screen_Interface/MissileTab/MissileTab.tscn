@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://dblsu2gs81rs6" path="res://Scenes/EventHandlers/UIEventH.tres" id="4_fka4o"]
 [ext_resource type="StyleBox" uid="uid://d0w8t1031og62" path="res://MetalEngineBase/Theme/Buttons/ButtonGreen.tres" id="5_fka4o"]
 [ext_resource type="StyleBox" uid="uid://cim71fta6nvsv" path="res://MetalEngineBase/Theme/Buttons/ButtonGreen_Pressed.tres" id="6_2m6j3"]
+[ext_resource type="AudioStream" uid="uid://bs7algrkaxlxb" path="res://Assets/Sounds/button_02.wav" id="6_eoxbh"]
 [ext_resource type="Texture2D" uid="uid://di7wfri7kixee" path="res://Assets/UIPiecies/Screen/MissileCover_FullQuality.png" id="6_ntf1p"]
 [ext_resource type="StyleBox" uid="uid://b132qs50nums8" path="res://MetalEngineBase/Theme/Buttons/NobButtonL.tres" id="7_a1eqg"]
 [ext_resource type="StyleBox" uid="uid://bog4o82ggjqwb" path="res://MetalEngineBase/Theme/Buttons/ButtonOrange.tres" id="7_fka4o"]
@@ -18,8 +19,9 @@
 [ext_resource type="PackedScene" uid="uid://c812ersqwg8p1" path="res://Scenes/ScreenUI/light.tscn" id="15_pknbg"]
 [ext_resource type="FontFile" uid="uid://ble63qtuapau3" path="res://MetalEngineBase/Fonts/digital-7.ttf" id="16_6ithd"]
 [ext_resource type="Texture2D" uid="uid://d08gyap6gk3up" path="res://Assets/UIPiecies/Screen/SmallCap_FullQuality.png" id="18_a1eqg"]
+[ext_resource type="Texture2D" uid="uid://cyvpeptln5x1w" path="res://Assets/UIPiecies/Screen/Handle_Small.png" id="19_ntf1p"]
 
-[node name="Missile Tab" type="Control" unique_id=1968593876 node_paths=PackedStringArray("missileSelectLight", "angleSelectLight", "rangeText", "selectedMissileText", "turnOffButton", "armButton", "dissarmButton", "launchButton", "cap", "missileDial")]
+[node name="Missile Tab" type="Control" unique_id=1968593876 node_paths=PackedStringArray("missileSelectLight", "angleSelectLight", "rangeText", "selectedMissileText", "turnOffButton", "armButton", "dissarmButton", "launchButton", "cap", "missileDial", "move_handle")]
 custom_minimum_size = Vector2(274, 157)
 custom_maximum_size = Vector2(274, 157)
 layout_mode = 3
@@ -34,7 +36,7 @@ offset_right = 137.0
 offset_bottom = 77.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+offset_transform_enabled = true
 script = ExtResource("1_2m6j3")
 missileDockEventH = ExtResource("2_uy6ab")
 uiEventH = ExtResource("4_fka4o")
@@ -50,6 +52,8 @@ cap = NodePath("PanelContainer")
 missileDial = NodePath("DroneGas2")
 controllerEventHandler = ExtResource("3_fka4o")
 droneDockEventHandler = ExtResource("4_2m6j3")
+move_handle = NodePath("NinePatchRect3")
+clickSound = ExtResource("6_eoxbh")
 
 [node name="PanelContainer2" type="TextureRect" parent="." unique_id=1853760784]
 layout_mode = 1
@@ -178,6 +182,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("18_a1eqg")
+expand_mode = 1
+
+[node name="NinePatchRect3" type="TextureRect" parent="." unique_id=1861833613]
+layout_mode = 0
+offset_left = 262.5
+offset_top = 1.5
+offset_right = 286.5
+offset_bottom = 156.5
+mouse_filter = 0
+texture = ExtResource("19_ntf1p")
 expand_mode = 1
 
 [connection signal="toggled" from="TurnOff" to="." method="_on_turn_off_toggled"]

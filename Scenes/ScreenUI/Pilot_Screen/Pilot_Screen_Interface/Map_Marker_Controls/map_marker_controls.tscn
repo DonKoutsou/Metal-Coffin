@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdyul5l380bmt" path="res://Scenes/ScreenUI/Pilot_Screen/Pilot_Screen_Interface/Map_Marker_Controls/map_marker_controls.gd" id="1_67mm3"]
 [ext_resource type="Resource" uid="uid://dblsu2gs81rs6" path="res://Scenes/EventHandlers/UIEventH.tres" id="2_djntk"]
+[ext_resource type="AudioStream" uid="uid://bs7algrkaxlxb" path="res://Assets/Sounds/button_02.wav" id="3_7xjcl"]
 [ext_resource type="Texture2D" uid="uid://ckbklcaxep2gf" path="res://Assets/UIPiecies/Screen/Marker_FullQuality.png" id="3_eviu5"]
 [ext_resource type="PackedScene" uid="uid://ox4pbwakfxs1" path="res://Scenes/ScreenUI/Dial/Dial_NoPanel.tscn" id="4_eviu5"]
 [ext_resource type="StyleBox" uid="uid://b132qs50nums8" path="res://MetalEngineBase/Theme/Buttons/NobButtonL.tres" id="5_v7o4i"]
@@ -10,8 +11,9 @@
 [ext_resource type="StyleBox" uid="uid://bxfwfq0uxu1w1" path="res://MetalEngineBase/Theme/Buttons/ButtonOrange_Pressed.tres" id="8_djntk"]
 [ext_resource type="StyleBox" uid="uid://bj8tmjsnlmj0" path="res://MetalEngineBase/Theme/Buttons/ButtonBlack.tres" id="9_gq5gp"]
 [ext_resource type="StyleBox" uid="uid://g2ic8um6hit" path="res://MetalEngineBase/Theme/Buttons/ButtonBlack_Pressed.tres" id="10_ukqae"]
+[ext_resource type="Texture2D" uid="uid://cyvpeptln5x1w" path="res://Assets/UIPiecies/Screen/Handle_Small.png" id="11_eviu5"]
 
-[node name="MapMarkerControls" type="Control" unique_id=329577773 node_paths=PackedStringArray("ToggleButton", "XSlider", "YSlider")]
+[node name="MapMarkerControls" type="Control" unique_id=329577773 node_paths=PackedStringArray("ToggleButton", "XSlider", "YSlider", "move_handle")]
 custom_minimum_size = Vector2(274, 157)
 custom_maximum_size = Vector2(274, 157)
 layout_mode = 3
@@ -26,12 +28,14 @@ offset_right = 128.0
 offset_bottom = 87.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+offset_transform_enabled = true
 script = ExtResource("1_67mm3")
 ToggleButton = NodePath("ExitMapMarker")
 EventHandler = ExtResource("2_djntk")
 XSlider = NodePath("DroneGas2")
 YSlider = NodePath("DroneGas")
+move_handle = NodePath("NinePatchRect2")
+clickSound = ExtResource("3_7xjcl")
 
 [node name="PanelContainer" type="TextureRect" parent="." unique_id=250094317]
 layout_mode = 1
@@ -111,6 +115,16 @@ theme_override_styles/hover = ExtResource("7_67mm3")
 [node name="DroneGas2" parent="." unique_id=1551212243 instance=ExtResource("4_eviu5")]
 position = Vector2(136.00002, 44)
 scale = Vector2(0.46093777, 0.5999996)
+
+[node name="NinePatchRect2" type="TextureRect" parent="." unique_id=1166888468]
+layout_mode = 0
+offset_left = 262.5
+offset_top = 1.5
+offset_right = 286.5
+offset_bottom = 156.5
+mouse_filter = 0
+texture = ExtResource("11_eviu5")
+expand_mode = 1
 
 [connection signal="RangeChanged" from="DroneGas" to="." method="_on_y_gas_range_changed"]
 [connection signal="toggled" from="ExitMapMarker" to="." method="_on_exit_map_marker_toggled"]
