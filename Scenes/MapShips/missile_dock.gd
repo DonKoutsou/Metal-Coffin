@@ -38,8 +38,8 @@ func MissileAimDirChanged(NewDir : float, Owner : Captain) -> void:
 	AimRot += NewDir
 	#$MissileLine.rotation += NewDir
 	
-func LaunchMissile(Mis : Array[MissileItem], _Owner : Captain, User : Captain, customAlt : float = -10000) -> void:
-	if (!IsOwner(User)):
+func LaunchMissile(Mis : Array[MissileItem], _Owner : MapShip, User : MapShip, customAlt : float = -10000) -> void:
+	if (!IsOwner(User.Cpt)):
 		return
 	var MissileScene : PackedScene = ResourceLoader.load(Mis[0].MissileFile)
 	var missile = MissileScene.instantiate() as Missile
