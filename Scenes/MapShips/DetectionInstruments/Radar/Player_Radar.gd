@@ -32,6 +32,8 @@ func EvaluateRadarTargets(Altitude : float) -> void:
 			
 			if (visDistSQ > dist):
 				g.OnShipSeen(get_parent())
+			else:
+				g.OnShipUnseen(get_parent())
 		else:
 			g.OnShipUnseen(get_parent())
 

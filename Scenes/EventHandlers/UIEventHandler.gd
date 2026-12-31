@@ -40,6 +40,8 @@ signal MarkerEditorYRangeChanged(NewValue : float)
 signal MarkerEditorXRangeChanged(NewVlaue : float)
 signal MapMarkerCustomOffset(offset : Vector2)
 
+signal MissileControlCustmOffset(offset : float)
+
 signal RegroupPressed()
 signal LandPressed()
 signal OpenHatchPressed()
@@ -173,6 +175,9 @@ func OnMarkerEditorXRangeChanged(NewVal : float) -> void:
 
 func OnMapMarkerCustomOffset(offset : Vector2) -> void:
 	MapMarkerCustomOffset.emit(offset)
+
+func OnMissileControlCustomOffset(offset : float) -> void:
+	MissileControlCustmOffset.emit(offset)
 
 func OnRegroupPressed() -> void:
 	RegroupPressed.emit()

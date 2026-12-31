@@ -123,6 +123,7 @@ func AddShip(Ship : Node2D, Friend : bool, notify : bool = false) -> ShipMarker:
 			Ship.Crosswind.connect(marker.PlayCounterWindNotif)
 		
 	marker.Init(Ship)
+	marker.RemoveSelf.connect(RemoveShip.bind(Ship))
 	
 	DTerain.instance.UIM.AddShip(Ship, Friend, notify)
 	
@@ -205,24 +206,13 @@ func _process(delta: float) -> void:
 	
 	var CamPos = ShipCamera.GetInstance().get_screen_center_position()
 	var d = delta
-	#if (SimulationManager.IsPaused()):
-		#d = 0
-	#var LightAmm = WeatherManage.GetLightAmm()
-	for g in _ShipMarkers.size():
+
+	for g in range(_ShipMarkers.size() - 1, -1, -1): #Durring the update function a ship marker might self destruct causing this array to shrink causing issues in the loop so we go from last to first
 		var Ship = Ships[g]
 		if (Ship is MapShip):
 			if (Ship.Friendly() and Ship.Command == null):
 				hulls.append(Ship.GetBiggestRadarCicle())
-			#var visibility = WeatherManage.GetVisibilityInPosition(Ship.global_position, LightAmm)
-			#var Radius : float
-			#if (Ship.RadarWorking):
-				#Radius = max(Ship.Cpt.GetStatFinalValue(STAT_CONST.STATS.TRACKING_RANGE), 110 * visibility)
-			#else:
-				#Radius = 110 * visibility
-		
-		#if (ShipCamera.IsTriD):
-			#_ShipMarkers[g].Update3D(Ship == ControlledShip, d)
-		#else:
+	
 		_ShipMarkers[g].Update(Ship == ControlledShip, CamPos, d)
 		
 	CircleDr.UpdatePolygons(hulls)

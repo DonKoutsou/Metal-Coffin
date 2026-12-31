@@ -44,6 +44,7 @@ class_name Map
 @export var SpawningBounds : Vector2
 @export var EnSpawner : SpawnDecider
 @export var ControllerEvH : ShipControllerEventHandler
+@export var MissileDockEventH : MissileDockEventHandler
 @export var UIEventH : UIEventHandler
 @export var TwoDView : Node2D
 @export var ThreeDView : CanvasLayer
@@ -354,9 +355,14 @@ func _MAP_INPUT(event: InputEvent) -> void:
 	if (event.is_action_pressed("Click")):
 		if (GetMapMarkerEditor().visible):
 			GetMapMarkerEditor()._OnTextButtonPressed()
+		if (GetScreenUi().PilotScreen.missileUI.armed):
+			MissileDockEventH.OnMissileCustomLaunch()
 	if (event is InputEventMouseMotion):
 		if (GetMapMarkerEditor().visible):
 			GetMapMarkerEditor().UpdatePosCustom()
+		
+		if (GetScreenUi().PilotScreen.missileUI.armed):
+			MissileDockEventH.MissileDirectionCustom()
 	
 	if (event is InputEventScreenTouch):
 		_Camera._HANDLE_TOUCH(event)

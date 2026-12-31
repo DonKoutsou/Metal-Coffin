@@ -50,6 +50,8 @@ func _ready() -> void:
 	MissileLaunched.connect(uiEventH.OnMissilgeLaunched)
 	missileDockEventH.connect("MissileAdded", missileAdded)
 	missileDockEventH.connect("MissileRemoved", missileRemoved)
+	missileDockEventH.OnMissileDirectionCustomOffset.connect(OnCustomOffset)
+	missileDockEventH.MissileCustomLaunch.connect(onLaunchPressed)
 
 # --- SHIP/EVENT MANAGEMENT ---
 
@@ -177,6 +179,9 @@ func updateSteer(relativeRot: float) -> void:
 		return
 	steeringDir = relativeRot
 	missileDockEventH.MissileDirectionChanged(steeringDir / 50, controller.Cpt)
+
+func OnCustomOffset(offset : float) -> void:
+	missileDial.addCustomMovement(offset)
 
 func updateSelected(dir: bool) -> void:
 	if not showing:

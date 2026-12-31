@@ -6,14 +6,14 @@ signal SpeedChanged(t : bool)
 signal SimulationToggled(t : bool)
 
 static var Paused : bool = true
-static var SimulationSpeed : float = 0.2
+static var SimulationSpeed : float = 0.02
 static  var Instance : SimulationManager
 
 #----------------------------------------------------------
 func _ready() -> void:
 	Instance = self
 	Paused = false
-	SimulationSpeed = 0.1
+	SimulationSpeed = 0.02
 
 #----------------------------------------------------------
 static func GetInstance() -> SimulationManager:
@@ -59,7 +59,7 @@ func SpeedToggle(t : bool) -> void:
 		SimulationSpeed = 4
 		PopUpManager.GetInstance().DoFadeNotif("Simulation speed enabled")
 	else:
-		SimulationSpeed = 0.01
+		SimulationSpeed = 0.04
 		PopUpManager.GetInstance().DoFadeNotif("Simulation speed dissabled")
 		
 	SpeedChanged.emit(t)

@@ -12,6 +12,7 @@ func _ready() -> void:
 	MissileDockEventH.connect("OnMissileArmed", MissileArmed)
 	MissileDockEventH.connect("OnMissileDissarmed", MissileDissarmed)
 	MissileDockEventH.connect("MissileLaunched", LaunchMissile)
+	MissileDockEventH.OnMissileDirectionCustom.connect(UpdateDirectionCustom)
 	#MissileDockEventH.connect("MissileAdded", AddMissile)
 	#MissileDockEventH.connect("MissileRemoved", MissileRemoved)
 
@@ -37,6 +38,13 @@ func MissileAimDirChanged(NewDir : float, Owner : Captain) -> void:
 		return
 	AimRot += NewDir
 	#$MissileLine.rotation += NewDir
+
+func UpdateDirectionCustom() -> void:
+	var newDir = global_position.direction_to(get_global_mouse_position())
+	var directionDif = angle_difference(AimRot, newDir.angle())
+	AimRot = newDir.angle()
+	
+	MissileDockEventH.MissileDirectionCustomOffset(directionDif)
 	
 func LaunchMissile(Mis : Array[MissileItem], _Owner : MapShip, User : MapShip, customAlt : float = -10000) -> void:
 	if (!IsOwner(User.Cpt)):

@@ -312,7 +312,7 @@ func Update(IsControlled : bool, CamPos : Vector2, delta : float) -> void:
 			else : 
 				modulate.a = 0.5
 				var timepast = Clock.GetHoursSince(CurrentShip.TimeLastSeen)
-				if (timepast > 24):
+				if (timepast > 12):
 					RemoveSelf.emit()
 				else:
 					UpdateTime(timepast)
