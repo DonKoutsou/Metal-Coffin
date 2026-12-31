@@ -20,7 +20,7 @@ translations_plugin/localistation_dir="res://Localisations"
 [application]
 
 config/name="Metal Coffin"
-config/version="0.8.19"
+config/version="0.8.21"
 run/main_scene="uid://cqxnjihcai1kd"
 config/use_custom_user_dir=true
 config/features=PackedStringArray("4.8", "Mobile")
@@ -30,6 +30,7 @@ boot_splash/show_image=false
 config/icon="res://Assets/Logos/LogoIcon.png"
 config/windows_native_icon="res://Assets/Logos/LogoIc.ico"
 config/demo=true
+config/version_fin="0.8.21"
 
 [audio]
 
@@ -73,7 +74,7 @@ version_control/autoload_on_startup=true
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/BurstParticles2D/plugin.cfg", "res://addons/beehave/plugin.cfg", "res://addons/csvedit/plugin.cfg", "res://addons/fmod/plugin.cfg")
+enabled=PackedStringArray("res://addons/BurstParticles2D/plugin.cfg", "res://addons/beehave/plugin.cfg", "res://addons/csvedit/plugin.cfg", "res://addons/fmod/plugin.cfg", "res://addons/gdscript_preprocessor/plugin.cfg")
 
 [file_customization]
 
@@ -690,7 +691,6 @@ camera/depth_of_field/depth_of_field_bokeh_shape=0
 camera/depth_of_field/depth_of_field_bokeh_quality=0
 environment/ssao/quality=0
 environment/ssil/quality=0
-viewport/hdr_2d=true
 scaling_3d/mode=5
 scaling_3d/mode.ios=5
 scaling_3d/mode.macos=5
@@ -756,4 +756,8 @@ cloud_light={
 cloud_dark={
 "type": "float",
 "value": 0.0
+}
+screen_size={
+"type": "vec2",
+"value": Vector2(1280, 720)
 }
