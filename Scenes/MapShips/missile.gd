@@ -24,7 +24,7 @@ var WindVector : Vector2
 var Killed : bool = false
 var FiredBy : MapShip
 var VisibleBy : Array[MapShip]
-
+var TimeLastSeen : float
 var CurrentLandAltitude : float
 
 signal ShipMet(FriendlyShips : Array[MapShip] , EnemyShips : Array[MapShip], Missiles : Array[Missile])
@@ -192,9 +192,9 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			bod.connect("OnShipDestroyed" ,OnShipDest)
 		else : if (bod is Missile):
 			bod.connect("OnShipDestroyed" ,OnMissDest)
-		if (Friendly):
-			if (bod is MapShip and !bod.Friendly()):
-				bod.OnShipSeen(self)
+	#	if (Friendly):
+	#		if (bod is MapShip and !bod.Friendly()):
+	#			bod.OnShipSeen(self)
 				
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	if (Killed):
@@ -303,6 +303,7 @@ func HoneAtEnemy(Ship : Node2D, delta : float):
 	var predicted_position
 	
 	if (ship_velocity == Vector2.ZERO):
+		TargetAltitude = Ship.Altitude + 100
 		predicted_position = ship_position
 	else:
 		TargetAltitude = Ship.Altitude + 100
@@ -315,7 +316,7 @@ func HoneAtEnemy(Ship : Node2D, delta : float):
 		
 	var directiontoDestination = global_position.direction_to(predicted_position).angle()
 	
-	var newrot = lerp_angle(rotation, directiontoDestination, delta * SimulationManager.SimulationSpeed)
+	var newrot = lerp_angle(rotation, directiontoDestination, delta * 2.0 * SimulationManager.SimulationSpeed)
 	rotation = newrot
 
 func GetAffectedSpeed() -> float:

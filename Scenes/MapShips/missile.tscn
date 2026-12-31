@@ -22,6 +22,8 @@ shader = ExtResource("7_0pbpk")
 shader_parameter/ShipSize = 0.08
 shader_parameter/shadow_parallax_amount = 0.5
 shader_parameter/sprite_rotation = -1.57
+shader_parameter/palette_index = 1
+shader_parameter/color_T = 0.1
 
 [sub_resource type="Curve" id="Curve_5epdn"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.997413, 0.585293), 0.0, 0.0, 0, 0]
@@ -49,7 +51,7 @@ collision_layer = 0
 monitorable = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=49434935]
-polygon = PackedVector2Array(14, 0, 200, 100, 220, 0, 200, -100)
+polygon = PackedVector2Array(6, 0, 65, 35, 77, 0, 65, -35)
 
 [node name="MissileBody" type="Area2D" parent="." unique_id=879877514]
 
