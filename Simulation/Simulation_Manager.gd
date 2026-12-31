@@ -59,7 +59,7 @@ func SpeedToggle(t : bool) -> void:
 		SimulationSpeed = 4
 		PopUpManager.GetInstance().DoFadeNotif("Simulation speed enabled")
 	else:
-		SimulationSpeed = 0.1
+		SimulationSpeed = 0.01
 		PopUpManager.GetInstance().DoFadeNotif("Simulation speed dissabled")
 		
 	SpeedChanged.emit(t)
