@@ -40,12 +40,15 @@ void fragment()
 		//)
 	//);
 	vec3 heightT = texture(TopographyVisualData, uv).rgb;
-	float height = 1.0 - heightT.r;
+	float height = heightT.r;
 	float clutter = heightT.g;
 	// Sample the screen pixel
-	vec4 n = texture(grad, vec2(height, 0.0));
-	vec4 cluttern = texture(clutter_grad, vec2(1.0 - clutter, 0.0));
-	n = mix(n, cluttern, min(1.0, clutter * 20.0));
+	vec4 height_color = texture(grad, vec2(1.0 - height, 0.0));
+	vec4 clutter_color = texture(clutter_grad, vec2(1.0 - clutter, 0.0));
+	
+	float clutter_weight = step(height, clutter) * min(clutter * 20.0, 1.0);
+	
+	vec4 n = mix(height_color, clutter_color, clutter_weight);
 	
 	float regionMask = 1.0 - height;
 	regionMask = clamp(regionMask - 0.3, 0.0, 1.0);
