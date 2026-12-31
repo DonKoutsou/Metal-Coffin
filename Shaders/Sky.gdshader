@@ -334,13 +334,13 @@ void sky() {
 			0.0, 1.0
 		);
 		
-		ivec2 pixel_pos = ivec2(FRAGCOORD.xy);
-		float threshold = bayer4x4(pixel_pos);
+		//ivec2 pixel_pos = ivec2(FRAGCOORD.xy);
+		//float threshold = bayer4x4(pixel_pos);
 
 		// Dithered transparency
-		if (clouds.a > threshold && clouds.a > 0.0) {
-			COLOR = mix(COLOR, cloudcolour, clamp(clouds.a * 2.0, 0, 1.0));
-		}
+		//if (clouds.a > threshold && clouds.a > 0.0) {
+		COLOR = mix(COLOR, cloudcolour, clamp(clouds.a * 2.0, 0, 1.0));
+		//}
 	}
 	if (add_mountains) {
 		vec3 dir = normalize(EYEDIR);

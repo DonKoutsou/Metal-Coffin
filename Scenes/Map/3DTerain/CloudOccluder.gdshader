@@ -20,6 +20,7 @@ uniform float horizon_falloff_end = 1000.0;
 uniform float fog_falloff_start : hint_range(0.0, 100000.0, 1.0) = 100.0;
 uniform float fog_falloff_end : hint_range(0.0, 100000.0, 1.0) = 1000.0;
 
+global uniform vec2 screen_size;
 global uniform float cloud_dark = 0.5;
 global uniform float cloud_light = 0.3;
 global uniform vec3 fog_color : source_color;
@@ -64,7 +65,9 @@ float fbm(vec2 n) {
 	return total;
 }
 
-float bayer4x4(ivec2 pos)
+uniform float reference_resolution = 1080.0;
+
+float bayer4x4(vec2 pos)
 {
 	const float matrix[16] = {
 		 0.0,  8.0,  2.0, 10.0,
@@ -73,11 +76,15 @@ float bayer4x4(ivec2 pos)
 		15.0,  7.0, 13.0,  5.0
 	};
 
-	ivec2 scaled = pos / dither_size;
+	float scale = screen_size.y / reference_resolution;
 
-	int index =
-		(scaled.y % 4) * 4 +
-		(scaled.x % 4);
+	ivec2 scaled = ivec2(
+		floor(pos / (float(dither_size) * scale))
+	);
+
+	ivec2 index_pos = scaled % 4;
+
+	int index = index_pos.y * 4 + index_pos.x;
 
 	return matrix[index] / 16.0;
 }
@@ -195,13 +202,13 @@ void fragment() {
 	);
 	
 	opacity *= distance_fade;
-	ivec2 pixel_pos = ivec2(FRAGCOORD.xy);
-	float threshold = bayer4x4(pixel_pos);
+	//vec2 pixel_pos = FRAGCOORD.xy;
+	//float threshold = bayer4x4(pixel_pos);
 
 	// Dithered transparency
-	if (opacity <= threshold || opacity <= 0.0) {
-		discard;
-	}
+	//if (opacity <= threshold || opacity <= 0.0) {
+	//	discard;
+	//}
 	
 	float fog = 1.0 - smoothstep(
 		fog_falloff_start,
