@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://be7e88egssi03" path="res://Scenes/UI/credits.gd" id="2_xelri"]
 [ext_resource type="Script" uid="uid://bcrnrsyr12m2a" path="res://MetalEngineBase/Utils/InputScroll.gd" id="4_1wbrc"]
 [ext_resource type="Texture2D" uid="uid://cfhxio5jbr8r1" path="res://Assets/Logos/ΜΧΨLogoTrans.png" id="4_803yc"]
+[ext_resource type="Texture2D" uid="uid://yufakdoucuf8" path="res://Assets/Creds/logo_large_monochrome_dark.png" id="5_fdv4u"]
 [ext_resource type="Texture2D" uid="uid://i0ngh8uftjja" path="res://Assets/Creds/burstpart.svg" id="6_7emq5"]
 [ext_resource type="Texture2D" uid="uid://3ry1vwlq8lr7" path="res://Assets/Creds/AmbientCGLOGO.png" id="6_uah1q"]
 [ext_resource type="FontFile" uid="uid://d3evvotf2wqa3" path="res://MetalEngineBase/Fonts/Play-Bold.ttf" id="7_803yc"]
@@ -78,6 +79,27 @@ layout_mode = 2
 texture = ExtResource("4_803yc")
 expand_mode = 1
 stretch_mode = 3
+
+[node name="Panel7" type="Panel" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=314998863]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8vrlf")
+
+[node name="LinkButton7" type="LinkButton" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=5526835]
+custom_minimum_size = Vector2(224, 190)
+layout_mode = 2
+uri = "https://godotengine.org/"
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/ScrollContainer/VBoxContainer/LinkButton7" unique_id=393265638]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_fdv4u")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Panel2" type="Panel" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=635348441]
 custom_minimum_size = Vector2(0, 2)
