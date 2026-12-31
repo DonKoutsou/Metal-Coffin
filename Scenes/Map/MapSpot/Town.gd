@@ -37,7 +37,7 @@ func GenerateCity(Type : MapSpotType, Data : MapSpotCustomData_CompleteInfo) -> 
 
 func SetSize() -> void:
 	var SizeThing = ( Spot.Population / 150000.0) as float
-	$ColorRect.scale = lerp(Vector2(0.1,0.1), Vector2(1.5,1.5),SizeThing)
+	$ColorRect.scale = lerp(Vector2(0.05,0.05), Vector2(0.75,0.75),SizeThing)
 
 func IsEnemy() -> bool:
 	return Spot.EnemyCity
