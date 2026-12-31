@@ -46,14 +46,22 @@ func _get_export_options(_platform: EditorExportPlatform) -> Array[Dictionary]:
 	]
 
 
-func _export_begin(
-		features: PackedStringArray,
-		is_debug: bool,
-		_path: String,
-		_flags: int,
-) -> void:
+func _export_begin(features: PackedStringArray, is_debug: bool, _path: String, _flags: int,) -> void:
 	_preprocessor.features = features
 	_preprocessor.is_debug = is_debug
+	
+	#increment version
+	var ver : String = ProjectSettings.get_setting("application/config/version")
+
+	var commit_count := _git_output(["rev-list", "--count", "HEAD"])
+	var commit_hash := _git_output(["rev-parse", "--short", "HEAD"])
+	var version := "%s-dev.%s+%s" % [
+    	ver,
+        commit_count,
+        commit_hash
+    ]
+	ProjectSettings.set_setting("application/config/version_fin", version)
+
 
 	var regex: String
 	if is_debug:
@@ -74,6 +82,34 @@ func _export_begin(
 	var tags: String = get_option(&"gdscript_preprocessor/dynamic_feature_tags")
 	_preprocessor.set_dynamic_feature_tags(tags.split(","))
 
+func combine_versions(version: String, inc: String) -> String:
+	var v = version.split(".")
+	var i = inc.split(".")
+
+	if (v.size() != 3 or i.size() !=3):
+		push_error("Invalid version format")
+		return version
+	
+	var major = int(v[0]) + int(i[0])
+	var minor = int(v[1]) + int(i[1])
+	var patch = int(v[2]) + int(i[2])
+
+	return ("{0}.{1}.{2}".format([major, minor, patch]))
+
+func _git_output(arguments: PackedStringArray) -> String:
+	var output: Array = []
+
+	var exit_code := OS.execute(
+        "git",
+        arguments,
+        output,
+        true
+    )
+	
+	if exit_code != 0 or output.is_empty():
+		return ""
+
+	return str(output[0]).strip_edges()
 
 func _export_file(path: String, type: String, _features: PackedStringArray) -> void:
 	if type != "GDScript":
