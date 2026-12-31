@@ -94,7 +94,7 @@ func DrawRuller() -> void:
 		#var l = (g - center).length()
 		var rectSize = Vector2.ONE * (dots[g] * 12)
 		var r : Rect2 = Rect2(g - (rectSize / 2.0), rectSize)
-		draw_texture_rect(tex, r, false, Color(10.0 , 10.0, 10.0, dots[g] * 0.1))
+		draw_texture_rect(tex, r, false, Color(10.0 , 10.0, 10.0, dots[g]))
 		#draw_texture(tex, g - s, Color(10.0 , 10.0, 10.0, dots[g] * 0.1))
 		#draw_arc(center, l , center.angle_to_point(g) - (dots[g] * 0.1), center.angle_to_point(g) + (dots[g] * 0.1), 6, Color(10.0 , 0.322, 0.0, dots[g]), dots[g], true)
 		#draw_circle(g, dots[g], Color(1,1,1,dots[g]), true)
