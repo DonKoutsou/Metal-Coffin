@@ -44,6 +44,7 @@ Icons = {
 AlarmVisual = ExtResource("7_auelk")
 
 [node name="Radar_Range" parent="." unique_id=1883689889 instance=ExtResource("8_5yb4x")]
+z_index = 0
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1290798982]
 texture_filter = 3
@@ -83,8 +84,8 @@ use_parent_material = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_constants/line_spacing = -3
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_constants/outline_size = 0
 theme_override_constants/shadow_outline_size = 2
 theme_override_font_sizes/font_size = 14

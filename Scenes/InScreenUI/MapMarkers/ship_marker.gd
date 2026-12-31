@@ -23,6 +23,7 @@ var ShipSpeedText : String = ""
 var TimeSeenText : String = ""
 var FuelText : String = ""
 var HullText : String = ""
+var DestinationText : String = ""
 
 var CurrentZoom : float #Current camera zoom
 
@@ -207,17 +208,17 @@ func _draw() -> void:
 			
 			draw_dashed_line(LineOrigin, topos, Col, 1 / CurrentZoom, 10 / CurrentZoom)
 			
-			#var shipSpeed : float = CurrentShip.GetShipSpeed()
-			#if (shipSpeed > 0): #Showing distance and arrival ETA
+			#var shipspeed : float = currentship.getshipspeed()
+			#if (shipspeed > 0): #showing distance and arrival eta
 			#	var sq_dist = sqrt(disttopos) 
-			#	var TimeToDest = Helper.FromMinutesToStringShort((sq_dist / shipSpeed * 60))
-			#	var pos = LineOrigin + (LineOrigin.direction_to(topos) * (sq_dist/ 2.0))
-			#	var string = "{0} km\n{1}".format([roundi(sq_dist), TimeToDest])
+			#	var timetodest = helper.fromminutestostringshort((sq_dist / shipspeed * 60))
+			#	var pos = lineorigin + (lineorigin.direction_to(topos) * (sq_dist/ 2.0))
+			#	var string = "{0} km\n{1}".format([roundi(sq_dist), timetodest])
 			#	
-			#	var string_size = f.get_multiline_string_size(string, HORIZONTAL_ALIGNMENT_CENTER, -1, fontsize, -1)
+			#	var string_size = f.get_multiline_string_size(string, horizontal_alignment_center, -1, fontsize, -1)
 			#	pos -= string_size / 2.0
 #
-			#	draw_multiline_string(f, pos, string, HORIZONTAL_ALIGNMENT_CENTER, -1, fontsize, -1, Col)
+			#	draw_multiline_string(f, pos, string, horizontal_alignment_center, -1, fontsize, -1, col)
 	
 	var canreach = distancetotravel < fuel_range_sq
 	if (TargetLocations.size() == 0):
@@ -334,7 +335,28 @@ func Update(IsControlled : bool, CamPos : Vector2, delta : float) -> void:
 			UpdateTrajectory(CurrentShip.LastRecordedOffset.angle())
 			UpdateSpeed(CurrentShip.GetShipSpeed())
 			ToggleShipDetails(IsControlled)
+			var shipspeed : float = CurrentShip.GetShipSpeed()
+		
+			if (TargetLocations.size() > 0 and shipspeed > 0):
+				var distancetotravel : float = 0
+				for g in TargetLocations.size():
+					var origin : Vector2 = position
+					var LineOrigin : Vector2 = position
+					var topos : Vector2 = TargetLocations[g]
+					if (g > 0):
+						origin = TargetLocations[g - 1]
+					LineOrigin = origin
 			
+					var disttopos = (origin - Paralax_Offset).distance_squared_to(topos)
+					distancetotravel += disttopos
+
+				var sq_dist = sqrt(distancetotravel)
+				var timetodest = Helper.FromMonitesToStringSimple(Clock.GetInstance().TimeAfterInMinutes(sq_dist / shipspeed * 60), true)
+				var string = "ETA : {1}".format([roundi(sq_dist), timetodest])
+
+				DestinationText = string
+			else:
+				DestinationText = ""
 			#ALTITUDE
 			if (LandingNotif != null):
 				UpdateAltitude(CurrentShip.Altitude)
@@ -388,6 +410,8 @@ func UpdateTexts() -> void:
 		T += "\n" + FuelText
 	if (HullText != ""):
 		T += "\n" + HullText
+	if (DestinationText != ""):
+		T += "\n" + DestinationText
 	ShipDetailLabel.text = T
 
 #----------------------------------------------------
@@ -403,6 +427,7 @@ func PlayHostileShipNotif(text : String) -> void:
 #----------------------------------------------------
 ##Called from `Crosswind` signal on ship
 func PlayCounterWindNotif(windAmm : float) -> void:
+	return
 	if (is_instance_valid(windNotif)):
 		return
 	var actualWind = windAmm * WeatherManage.WindSpeed
@@ -616,7 +641,7 @@ func SetSpeedUnknown() -> void:
 func UpdateSpeed(Spd : float):
 	Direction.visible = Spd > 0
 	var spd = roundi(Spd)
-	ShipSpeedText = "VELOCITY " + var_to_str(spd).replace(".0", "")
+	ShipSpeedText = "SPEED " + var_to_str(spd).replace(".0", "") + " km/h"
 
 #----------------------------------------------------
 func GetSaveData() -> SD_ShipMarker:
