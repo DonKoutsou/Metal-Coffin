@@ -428,6 +428,7 @@ func StartDogFight(Friendlies : Array[MapShip], Enemies : Array[MapShip], Missil
 			for g in EnemyMissiles:
 				FBattleStats.append(g.GetBattleStats())
 	
+	var actualDir = WeatherManage.WindDirection.rotated(-availbableFriendly.global_rotation)
 	#Screen transition
 	await GetMap().GetScreenUi().CloseScreen()
 	GetMap().HideWorld(true)
@@ -442,7 +443,6 @@ func StartDogFight(Friendlies : Array[MapShip], Enemies : Array[MapShip], Missil
 	CardF.EnemyReserves = EBattleStats
 	CardF.WindAdvantage = dot
 	
-	var actualDir = WeatherManage.WindDirection.rotated(-availbableFriendly.global_rotation)
 	CardF.ActualWindDir = actualDir
 	#Store location of fight to add the location at the ending screen
 	var AveragePos : Vector2 = Vector2.ZERO
