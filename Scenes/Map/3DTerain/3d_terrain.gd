@@ -79,24 +79,21 @@ func GenerateClutterData() -> void:
 			var triDPos = ToTriD(twoDPos)
 			var from = triDPos + Vector3(0, terainHeight, 0)
 			var to =triDPos - Vector3(0, 100, 0) 
-		#	print("From : {0}----------- To : {1}".format([from, to]))
 			var rayResault = raycast_world(from, to)
 
-			
 			var r = tx.get_pixel(x, dataSize.y - y - 1).r
-			#print(rayResault)
+			var finCol : Color = Color(r,0,0)
 			if (rayResault):
 				var world_height = rayResault.get("position").y
 				var height = world_height / terainHeight
-
-				#Reverse remap
 				height = height * 1.4 - 0.4
-
-				#Reverse normalization
 				var orig_height = height * 0.5 + 0.5
-				tx.set_pixel(x, dataSize.y - y - 1, Color(r, orig_height, 0))
-			else:
-				tx.set_pixel(x, dataSize.y - y - 1, Color(r, 0,0))
+				finCol = Color(r, orig_height, 0)
+			#	tx.set_pixel(x, dataSize.y - y - 1, Color(r, orig_height, 0))
+		
+			tx.set_pixel(x, dataSize.y - y - 1, finCol)
+
+			#Helper.DrawWrappedCircle(tx, Vector2i(x, dataSize.y - y - 1), 4, finCol, false)
 
 	tx.save_png("res://Scenes/Map/WeatherMan/Noises/Topography/TEX_Topo_Noise_Full_Visual_Data.png")
 	body.queue_free()
@@ -136,7 +133,7 @@ func SetTerainSize(newSize : Vector2) -> void:
 #---------------------------------------------------
 func ToggleSimulation(t : bool) -> void:
 	if (!t):
-		UpdateParticleSpeed(SimulationManager.SimSpeed() * 5.0)
+		UpdateParticleSpeed(SimulationManager.SimSpeed() * 50.0)
 	else:
 		UpdateParticleSpeed(0)
 
@@ -144,7 +141,7 @@ func ToggleSimulation(t : bool) -> void:
 func SimulationSpeedChanged(_t : bool) -> void:
 	if (SimulationManager.IsPaused()):
 		return
-	UpdateParticleSpeed(SimulationManager.SimSpeed() * 5.0)
+	UpdateParticleSpeed(SimulationManager.SimSpeed() * 50.0)
 
 #---------------------------------------------------
 func UpdateParticleSpeed(speed : float) -> void:
@@ -190,12 +187,12 @@ func get_mouse_world_position() -> Vector3:
 
 #---------------------------------------------------
 func _physics_process(delta: float) -> void:
-
-	if (Engine.is_editor_hint()):
-	#	
+	#~if OS.has_feature("debug")
+	if (Engine.is_editor_hint()):	
 		camPivot.global_position = EditorInterface.get_editor_viewport_3d().get_camera_3d().global_position
 		RenderingServer.global_shader_parameter_set("Time", RenderingServer.global_shader_parameter_get("Time") + delta)
 		RenderingServer.global_shader_parameter_set("Cloud_Offset", RenderingServer.global_shader_parameter_get("Cloud_Offset") + Vector2(delta * 0.02, delta * 0.02))
+	#~endif
 	var terainRes_f = float(terainRes)
 	terain.position = Vector3(snapped(camPivot.position.x - terainSize / 2.0, terainSize / terainRes_f),0,snapped(camPivot.position.z - terainSize / 2.0, terainSize / terainRes_f))
 	
