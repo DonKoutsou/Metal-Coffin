@@ -5,6 +5,7 @@ class_name MapMarkerLine
 var StartingPos : Vector2
 var LineLeangth : float = 0
 var w : float = 2
+#var a : float = 0
 
 func UpdateLine(Pos : Vector2, CamZoom : float) -> void:
 	#global_position = StartingPos
@@ -22,9 +23,12 @@ func CenterText() -> void:
 	$Label.position = MiddlePos - ($Label.size / 2)
 
 func UpdateCameraZoom(NewZoom : float) -> void:
-	width = 2 / (NewZoom)
-	w = 2 / (NewZoom)
+	width = 1 / (NewZoom)
+	w = 1 / (NewZoom)
 	$Label.scale = Vector2(1 / (NewZoom), 1 / (NewZoom))
+	visible = NewZoom < ShipCamera.ZoomSwitchStage
+#	a = max(ShipCamera.MaxZoom - NewZoom, 0.1)
+#	modulate.a = m
 	queue_redraw()
 
 func GetSaveData() -> SD_MapMarkerLine:

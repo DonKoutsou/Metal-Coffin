@@ -22,7 +22,7 @@ var CircleSize : float
 var CurrentZoom : float
 
 func _draw() -> void:
-	draw_circle(Vector2(1,1), CircleSize, Color(0,0,0, C.a), false, (2 / CurrentZoom))
+	#draw_circle(Vector2(1,1), CircleSize, Color(0,0,0, C.a), false, (2 / CurrentZoom))
 	draw_circle(Vector2.ZERO, CircleSize, C, false, 1 / CurrentZoom)
 
 func SetMarkerDetails(Spot : MapSpot, PlayAnim : bool):
@@ -40,7 +40,7 @@ func SetMarkerDetails(Spot : MapSpot, PlayAnim : bool):
 		var text = TextureRect.new()
 		text.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		text.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		text.custom_minimum_size = Vector2(18,18)
+		text.custom_minimum_size = Vector2(12,12)
 		text.texture = ResourceLoader.load(MapSpotCompleteInfo.SERVICE_ICONS[g])
 		#text.modulate.a = 0.3
 		text.mouse_filter = Control.MOUSE_FILTER_IGNORE

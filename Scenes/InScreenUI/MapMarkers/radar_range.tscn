@@ -5,11 +5,11 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_24cpb"]
 shader = ExtResource("1_hgyjg")
 shader_parameter/angle = 57.518
-shader_parameter/range = 0.55
+shader_parameter/range = 0.2
 shader_parameter/cone_origin = Vector2(0.5, 0.5)
 shader_parameter/edge_softness = 0.005
 shader_parameter/boundary_thickness = 0.9
-shader_parameter/cone_color = Color(0.983526, 0.0936426, 7.70092e-07, 1)
+shader_parameter/cone_color = Color(0.9804042, 0.09985284, 0, 0.25)
 
 [node name="Radar_Range" type="ColorRect" unique_id=1883689889 groups=["MapLines"]]
 z_index = -1
