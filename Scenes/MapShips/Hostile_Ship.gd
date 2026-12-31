@@ -657,8 +657,7 @@ func ApplyBattleStats(stats : BattleShipStats) -> void:
 	SetCondition(Cpt.GetStatCurrentValue(STAT_CONST.STATS.HULL) - stats.CurrentHull, false)
 	#for g in stats.shipParts:
 		#g.ApplyDamage()
-
-	FigureOutInventory(Cpt.GetCharacterInventory(), stats.Cards)
+	#FigureOutInventory(Cpt.GetCharacterInventory(), stats.Cards)
 	if (IsDead()):
 		DestroyEnemyDebry()
 
